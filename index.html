@@ -411,6 +411,26 @@ body.admin-mode .product-buttons .add,body.admin-mode .product-info-add,body.adm
 .admin-order-finished.is-cancelled{background:#3a2025;color:#ffabb5;border:1px solid #6d343e}
 @media(max-width:480px){.admin-order-actions{grid-template-columns:1fr}.admin-order-btn{min-height:58px}.admin-order-details{grid-template-columns:1fr}.admin-order-total{grid-column:auto}}
 
+
+/* IDENTIDADE VISUAL — CABEÇALHO BIGODE PREMIUM */
+header#main-header{min-height:82px;padding:10px clamp(16px,4.5vw,64px);gap:clamp(10px,1.8vw,24px);background:linear-gradient(112deg,#090909 0%,#151515 52%,#0d0d0d 100%);border-bottom:1px solid #40DCCB55;box-shadow:0 7px 24px #0008}
+header#main-header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#40DCCB 24%,#40DCCB 76%,transparent);opacity:.7;pointer-events:none}
+.brand{gap:12px;align-items:center}
+.brand-logo{width:58px;height:58px;object-fit:contain;display:block;flex-shrink:0;padding:4px;border-radius:15px;background:linear-gradient(145deg,#242424,#090909);border:1px solid #40DCCB88;box-shadow:0 0 0 3px #40DCCB12,0 5px 16px #0009}
+.brand-wordmark{display:flex;flex-direction:column;gap:5px;min-width:0}
+.brand-wordmark strong{color:#fff;font-size:clamp(10px,1.05vw,13px);font-weight:900;letter-spacing:1.05px;line-height:1.2;white-space:nowrap}
+.brand-wordmark span{display:block;color:#40DCCB;font-size:9px;font-weight:800;letter-spacing:4px;line-height:1}
+.header-search-box{border-color:#3c3c3c;border-radius:14px;transition:border-color .2s,box-shadow .2s,background .2s}
+.header-search-box:focus-within{border-color:#40DCCB;box-shadow:0 0 0 3px #40DCCB20}
+.theme-switch{border-color:#555;box-shadow:inset 0 1px 3px #0008}
+.theme-mustache{background:#40DCCB}
+body[data-theme="light"] header#main-header{background:linear-gradient(112deg,#fff 0%,#f5f8f7 55%,#fff 100%);border-bottom-color:#40DCCB88;box-shadow:0 5px 20px #00000012}
+body[data-theme="light"] .brand-logo{background:linear-gradient(145deg,#fff,#e9f3f1);border-color:#159e91;box-shadow:0 0 0 3px #40DCCB18,0 4px 13px #00000018}
+body[data-theme="light"] .brand-wordmark strong{color:#171717}
+body[data-theme="light"] .brand-wordmark span{color:#087f73}
+@media(max-width:650px){header#main-header{min-height:68px;padding:8px 12px;gap:8px}.brand{gap:8px}.brand-logo{width:44px;height:44px;padding:3px;border-radius:12px}.brand-wordmark{gap:4px}.brand-wordmark strong{font-size:8px;letter-spacing:.35px}.brand-wordmark span{font-size:7px;letter-spacing:2.4px}.theme-mustache{background:#40DCCB}}
+@media(max-width:430px){header#main-header{padding-left:9px;padding-right:9px;gap:6px}.brand{gap:6px}.brand-logo{width:39px;height:39px;border-radius:10px}.brand-wordmark strong{font-size:7px;letter-spacing:.1px}.brand-wordmark span{font-size:6px;letter-spacing:2px}}
+
 </style>
 </head>
 <body data-theme="dark">
@@ -422,7 +442,7 @@ body.admin-mode .product-buttons .add,body.admin-mode .product-info-add,body.adm
 
 <header id="main-header">
  <div class="brand">
-  <img class="brand-logo" src="imagens/IMG_1314.png" alt="Logo Bigode das Encomendas | Importações" onerror="this.style.display='none'">
+  <img class="brand-logo" src="imagens/IMG_1314.png" alt="Logo Bigode das Encomendas | Importações" onerror="this.style.display='none'"><div class="brand-wordmark"><strong>BIGODE DAS ENCOMENDAS</strong><span>IMPORTAÇÕES</span></div>
  </div>
  <div class="header-search-area" id="header-search-area">
   <div class="header-search-box"><span class="header-search-icon">🔎</span><input class="header-search-input" id="header-search" type="search" placeholder="Pesquisar produtos..." autocomplete="off" aria-label="Pesquisar produtos"><button class="clear-search" id="clear-header-search" type="button">×</button></div>
