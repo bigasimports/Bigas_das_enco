@@ -368,6 +368,32 @@ body[data-theme="light"] .dashboard-section{background:#fff;color:#222}body[data
 body.admin-mode .floating-cart,body.admin-mode .cart-overlay,body.admin-mode .cart-panel{display:none!important}
 body.admin-mode .product-buttons .add,body.admin-mode .product-info-add,body.admin-mode .film-add-button{display:none!important}
 .admin-catalog-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.admin-catalog-actions button{padding:10px 6px;border-radius:9px;background:#263b35;color:#b9ffe0;font-size:12px;font-weight:bold}.admin-catalog-actions .admin-catalog-delete{background:#54232a;color:#ffb4bc}.admin-edit-overlay{position:fixed;inset:0;z-index:12000;background:#000c;display:flex;align-items:center;justify-content:center;padding:15px;opacity:0;visibility:hidden;transition:.2s}.admin-edit-overlay.open{opacity:1;visibility:visible}.admin-edit-card{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:#191919;color:#fff;border:2px solid #40DCCB;border-radius:18px;padding:17px}.admin-edit-card>label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}.admin-edit-card input:not([type=checkbox]){display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #555;border-radius:9px;background:#101010;color:white}.admin-edit-card .admin-edit-check{display:flex;align-items:center;gap:9px}.admin-edit-check input{width:18px;height:18px;accent-color:#40DCCB}.admin-edit-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.admin-edit-buttons button{padding:12px;border-radius:9px;background:#333;color:#fff;font-weight:bold}.admin-edit-buttons button[type=submit]{background:#20d875;color:#101010}.admin-product-form{background:#1c1c1c;border:1px solid #40DCCB;border-radius:16px;padding:16px;margin:14px 0 22px}.admin-product-form h3{margin-bottom:12px}.admin-product-form label{display:block;font-size:12px;font-weight:bold;margin:10px 0 5px}.admin-product-form input,.admin-product-form select{width:100%;padding:11px;border-radius:9px;border:1px solid #555;background:#111;color:white}.admin-product-image-preview{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:10px;margin-top:8px}.admin-promo-note{color:#40DCCB;font-size:12px;margin-top:6px}.admin-delete{background:#54232a!important;color:#ffb4bc!important;border:1px solid #a63a49!important;margin-left:8px}.promo-old{color:#999;text-decoration:line-through;font-size:12px;margin-right:7px}.promo-current{color:#ff75b5;font-weight:900}
+
+/* AÇÕES DO PEDIDO — PAINEL ADMINISTRATIVO */
+.admin-order-card{border:1px solid #35313e;background:linear-gradient(145deg,#1b1a20,#121216);box-shadow:0 8px 24px rgba(0,0,0,.18);padding:17px}
+.admin-order-card .dashboard-heading{align-items:flex-start;gap:12px}
+.admin-order-details{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:10px}
+.admin-order-details p{margin:5px 0}
+.admin-order-total{grid-column:1/-1;padding-top:8px;border-top:1px solid #35313e;font-size:15px}
+.admin-order-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.admin-order-btn{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:62px;padding:11px 13px;border:1px solid transparent;border-radius:13px;text-align:left;cursor:pointer;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.admin-order-btn:active{transform:scale(.98)}
+.admin-order-btn>span:first-child{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;font-size:22px;font-weight:900}
+.admin-order-btn strong,.admin-order-btn small{display:block}
+.admin-order-btn strong{font-size:12px;line-height:1.3}
+.admin-order-btn small{font-size:10px;line-height:1.4;margin-top:3px;opacity:.75}
+.confirm-order{background:linear-gradient(135deg,#183c2b,#14291f);border-color:#286847;color:#a5f4c4}
+.confirm-order>span:first-child{background:#245b3d;color:#8ff0b2}
+.deliver-order{background:linear-gradient(135deg,#172e4c,#182337);border-color:#315d91;color:#b6d8ff}
+.deliver-order>span:first-child{background:#244b78;color:#b6d8ff}
+.cancel-order{background:linear-gradient(135deg,#3d2026,#2a191d);border-color:#6d343e;color:#ffb7bf}
+.cancel-order>span:first-child{background:#642d38;color:#ffc0c7}
+.admin-order-btn:hover{filter:brightness(1.14);box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.admin-order-finished{margin-top:15px;padding:12px 14px;border-radius:11px;font-size:12px;font-weight:800}
+.admin-order-finished.is-delivered{background:#143523;color:#85e6a9;border:1px solid #286847}
+.admin-order-finished.is-cancelled{background:#3a2025;color:#ffabb5;border:1px solid #6d343e}
+@media(max-width:480px){.admin-order-actions{grid-template-columns:1fr}.admin-order-btn{min-height:58px}.admin-order-details{grid-template-columns:1fr}.admin-order-total{grid-column:auto}}
+
 </style>
 </head>
 <body data-theme="dark">
@@ -1534,7 +1560,12 @@ async function loadAdminDashboard(tab){
   area.innerHTML=orders.map(o=>{
    const n=readOrderNotes(o.notes),p=profiles.find(x=>x.user_id===o.user_id)||{};
    const name=n.customer_name||p.full_name||"Cliente";
-   return "<article class='dashboard-card'><div class='dashboard-heading'><div><h3>Pedido #"+o.id.slice(0,8).toUpperCase()+"</h3><p class='dashboard-muted'>"+displayDate(o.created_at)+" · "+escapeHtml(name)+"</p></div><span class='dashboard-status "+orderStatusClass(o.status)+"'>"+orderStatusName(o.status)+"</span></div><p><strong>Telefone:</strong> "+escapeHtml(n.customer_phone||p.phone||"Não informado")+"</p><p><strong>Endereço:</strong> "+escapeHtml(n.customer_address||"Não informado")+"</p><p><strong>Pagamento:</strong> "+escapeHtml(n.payment_method||"Não informado")+"</p><p><strong>Total:</strong> "+money(o.total)+"</p>"+orderItemsHtml(items.filter(i=>i.order_id===o.id))+"<label>Atualizar situação<select onchange='updateAdminOrderStatus("+jsArg(o.id)+",this.value)'><option value='pending' "+(o.status==="pending"?"selected":"")+">Aguardando confirmação</option><option value='in_progress' "+(o.status==="in_progress"?"selected":"")+">Em andamento</option><option value='delivered' "+(o.status==="delivered"?"selected":"")+">Concluída</option><option value='cancelled' "+(o.status==="cancelled"?"selected":"")+">Cancelada</option></select></label></article>";
+   const actions=o.status==="pending"
+    ? "<div class='admin-order-actions'><button class='admin-order-btn confirm-order' type='button' onclick='updateAdminOrderStatus("+jsArg(o.id)+",\"in_progress\")'><span>✓</span><span><strong>Confirmar pedido</strong><small>Aceitar e iniciar preparação</small></span></button><button class='admin-order-btn cancel-order' type='button' onclick='updateAdminOrderStatus("+jsArg(o.id)+",\"cancelled\")'><span>×</span><span><strong>Cancelar pedido</strong><small>Recusar esta solicitação</small></span></button></div>"
+    : o.status==="in_progress"
+    ? "<div class='admin-order-actions'><button class='admin-order-btn deliver-order' type='button' onclick='updateAdminOrderStatus("+jsArg(o.id)+",\"delivered\")'><span>✓</span><span><strong>Concluir entrega</strong><small>Confirmar que chegou ao cliente</small></span></button><button class='admin-order-btn cancel-order' type='button' onclick='updateAdminOrderStatus("+jsArg(o.id)+",\"cancelled\")'><span>×</span><span><strong>Cancelar pedido</strong><small>Cancelar antes da entrega</small></span></button></div>"
+    : "<div class='admin-order-finished "+(o.status==="delivered"?"is-delivered":"is-cancelled")+"'>"+(o.status==="delivered"?"✓ Entrega concluída":"× Pedido cancelado")+"</div>";
+   return "<article class='dashboard-card admin-order-card'><div class='dashboard-heading'><div><h3>Pedido #"+o.id.slice(0,8).toUpperCase()+"</h3><p class='dashboard-muted'>"+displayDate(o.created_at)+" · "+escapeHtml(name)+"</p></div><span class='dashboard-status "+orderStatusClass(o.status)+"'>"+orderStatusName(o.status)+"</span></div><div class='admin-order-details'><p><strong>Telefone:</strong> "+escapeHtml(n.customer_phone||p.phone||"Não informado")+"</p><p><strong>Endereço:</strong> "+escapeHtml(n.customer_address||"Não informado")+"</p><p><strong>Pagamento:</strong> "+escapeHtml(n.payment_method||"Não informado")+"</p><p class='admin-order-total'><strong>Total:</strong> "+money(o.total)+"</p></div>"+orderItemsHtml(items.filter(i=>i.order_id===o.id))+actions+"</article>";
   }).join("");
  }else if(tab==="products"){
   area.innerHTML="<div class='admin-product-form'><h3>＋ Adicionar novo produto</h3><p class='dashboard-muted'>Use esta área somente para cadastrar produtos novos. Para conferir os produtos que já estão no catálogo, localize-os diretamente na loja.</p><label>Nome<input id='new-product-name' placeholder='Nome do produto'></label><label>Preço normal (R$)<input id='new-product-price' type='number' min='0' step='0.01'></label><label>Marca<select id='new-product-brand'><option>FAM</option><option>Gold</option><option>Gold Plus</option><option>One-X</option><option>H&#39;Maston</option><option>Outras</option></select></label><label>Categoria<select id='new-product-category'><option value='acessorios'>Acessórios</option><option value='cabos'>Cabos</option><option value='carregadores'>Carregadores</option><option value='fones'>Fones</option><option value='suportes'>Suportes</option></select></label><label>Garantia<input id='new-product-warranty' placeholder='Ex.: 3 meses'></label><label>Foto<input id='new-product-image' type='file' accept='image/jpeg,image/png,image/webp' onchange='previewAdminProductImage(event)'></label><img id='new-product-preview' class='admin-product-image-preview' hidden><label><input id='new-product-promo' type='checkbox' onchange='this.parentNode.nextElementSibling.hidden=!this.checked'> Este produto terá promoção?</label><div hidden><label>Preço promocional (R$)<input id='new-product-promo-price' type='number' min='0' step='0.01'></label><p class='admin-promo-note'>O preço promocional vale apenas para este produto.</p></div><button class='dashboard-action' type='button' onclick='createAdminProduct()'>Salvar novo produto</button></div><p class='dashboard-muted'>As fotos serão armazenadas no Supabase, sem precisar enviá-las ao GitHub.</p>";
@@ -1549,10 +1580,14 @@ async function loadAdminDashboard(tab){
  }
 }
 async function updateAdminOrderStatus(id,status){
- if(!isAdmin)return;
+ if(!isAdmin||!supabaseClient)return;
+ const allowed=["in_progress","delivered","cancelled"];
+ if(!allowed.includes(status)){showToast("Ação inválida.","error");return}
+ const actionText=status==="in_progress"?"confirmar este pedido":status==="delivered"?"confirmar a entrega deste pedido":"cancelar este pedido";
+ if(!confirm("Tem certeza que deseja "+actionText+"?"))return;
  const r=await supabaseClient.from("orders").update({status:status}).eq("id",id);
- if(r.error){showToast("Erro ao atualizar pedido: "+r.error.message,"error");return}
- showToast(status==="delivered"?"Pedido concluído. Pontos creditados quando aplicável.":"Situação do pedido atualizada.");
+ if(r.error){showToast("Não foi possível atualizar: "+r.error.message,"error");return}
+ showToast(status==="delivered"?"Entrega confirmada! Os pontos foram liberados ao cliente.":status==="in_progress"?"Pedido confirmado e enviado para andamento.":"Pedido cancelado.");
  loadAdminDashboard("orders");
 }
 async function saveAdminProduct(id,catalogId){
