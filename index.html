@@ -381,7 +381,7 @@ body[data-theme="light"] .dashboard-section{background:#fff;color:#222}body[data
   <div class="header-search-box"><span class="header-search-icon">🔎</span><input class="header-search-input" id="header-search" type="search" placeholder="Pesquisar produtos..." autocomplete="off" aria-label="Pesquisar produtos"><button class="clear-search" id="clear-header-search" type="button">×</button></div>
   <div class="search-suggestions" id="search-suggestions"></div>
  </div>
- <button class="mobile-search-toggle" id="mobile-search-toggle" type="button" aria-label="Abrir pesquisa" aria-expanded="false">⌕</button><div class="account-actions"><button class="account-button" id="account-button" type="button" onclick="handleAccountButton()">Entrar</button><button class="dashboard-nav-button" id="my-area-button" type="button" onclick="showDashboard(&quot;customer&quot;)">Minha conta</button><button class="dashboard-nav-button" id="admin-area-button" type="button" onclick="showDashboard(&quot;admin&quot;)">Administração</button></div>
+ <button class="mobile-search-toggle" id="mobile-search-toggle" type="button" aria-label="Abrir pesquisa" aria-expanded="false">⌕</button><div class="account-actions"><button class="account-button" id="account-button" type="button" onclick="handleAccountButton()">Entrar</button><button class="dashboard-nav-button" id="my-area-button" type="button" onclick="showDashboard(&quot;customer&quot;)">Minha conta</button><button class="dashboard-nav-button" id="admin-area-button" type="button" onclick="showDashboard(&quot;admin&quot;)">Painel administrativo</button></div>
  <div class="theme-switch" id="theme-switch" data-theme="dark" role="switch" aria-label="Alternar tema" aria-checked="true" tabindex="0">
   <span class="theme-label theme-light">Light</span><span class="theme-label theme-dark">Dark</span>
   <div class="theme-mustache"><svg viewBox="0 0 400 180"><path d="M200 83 C170 45 125 35 90 49 C54 62 35 91 10 85 C18 119 52 139 90 130 C132 120 161 99 200 91 C239 99 268 120 310 130 C348 139 382 119 390 85 C365 91 346 62 310 49 C275 35 230 45 200 83Z"/></svg></div>
@@ -530,7 +530,7 @@ function showToast(message,type="success"){
 /* AUTENTICAÇÃO */
 const SUPABASE_URL="https://fakoziqyqpqyxabcztex.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ZY6U_sMDdYyJVCIGf9tIkA_V5Ytbi24";
-function updateAccountButton(){const b=document.getElementById("account-button");if(!b)return;b.textContent=currentUser?"Sair":"Entrar";b.title=currentUser?("Conectado: "+(currentUser.email||"cliente")):"Entrar ou criar uma conta";const m=document.getElementById("my-area-button"),a=document.getElementById("admin-area-button");if(m)m.classList.toggle("visible",!!currentUser);if(a)a.classList.toggle("visible",!!currentUser&&isAdmin)}
+function updateAccountButton(){const b=document.getElementById("account-button");if(!b)return;b.textContent=currentUser?(isAdmin?"Sair · Admin":"Sair"):"Entrar";b.title=currentUser?((isAdmin?"Conta administrativa: ":"Conectado: ")+(currentUser.email||"usuário")):"Entrar ou criar uma conta";const m=document.getElementById("my-area-button"),a=document.getElementById("admin-area-button");if(m)m.classList.toggle("visible",!!currentUser&&!isAdmin);if(a)a.classList.toggle("visible",!!currentUser&&isAdmin)}
 function openAuthModal(){setAuthMode("login");document.getElementById("auth-feedback").textContent="";document.getElementById("auth-overlay").classList.add("open");document.body.style.overflow="hidden"}
 function closeAuthModal(){document.getElementById("auth-overlay").classList.remove("open");document.body.style.overflow=""}
 function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const s=authMode==="signup";document.getElementById("auth-title").textContent=s?"Criar sua conta":"Entre na sua conta";document.getElementById("auth-subtitle").textContent=s?"Cadastre seu e-mail e crie uma senha.":"Acesse para adicionar produtos ao carrinho.";document.getElementById("auth-name-field").hidden=!s;document.getElementById("auth-name").required=s;document.getElementById("auth-password").autocomplete=s?"new-password":"current-password";document.getElementById("auth-submit").textContent=s?"Criar conta":"Entrar";document.getElementById("auth-login-tab").classList.toggle("active",!s);document.getElementById("auth-signup-tab").classList.toggle("active",s);document.getElementById("auth-feedback").textContent=""}
@@ -1401,8 +1401,7 @@ async function refreshUserAccess(){
  if(currentUser&&supabaseClient){
   try{const r=await supabaseClient.from("admins").select("user_id").eq("user_id",currentUser.id).maybeSingle();isAdmin=!!(r.data&&!r.error)}catch(e){console.warn(e)}
  }
- const m=document.getElementById("my-area-button"),a=document.getElementById("admin-area-button");
- if(m)m.classList.toggle("visible",!!currentUser);if(a)a.classList.toggle("visible",!!currentUser&&isAdmin);
+ updateAccountButton();
  if(!currentUser)closeDashboards();
  await syncProductsFromDatabase();
 }
