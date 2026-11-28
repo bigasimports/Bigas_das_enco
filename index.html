@@ -137,6 +137,8 @@ body[data-theme="light"] .product-info-details{background:#f1f1f1}
 .chat-message{background:#292929;border:1px solid #393939;border-radius:16px;padding:15px;margin-bottom:15px;line-height:1.5;font-size:14px}
 .chat-message strong{display:block;color:white;margin-bottom:5px;font-size:16px}
 .cart-products-box{background:#202020;border:1px solid #353535;border-radius:16px;padding:13px}
+.cart-loyalty-box{background:#1b2922;border:1px solid #20d875;border-radius:15px;padding:13px;margin-bottom:13px}.cart-loyalty-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px}.cart-loyalty-top strong{font-size:14px;color:#20d875}.cart-loyalty-top span{font-size:11px;color:#c8d7cd}.cart-loyalty-toggle{width:100%;padding:11px;border-radius:10px;background:#20d875;color:#101010;font-weight:800;font-size:13px}.cart-loyalty-controls{margin-top:12px}.cart-loyalty-value{font-size:22px;font-weight:900;color:#20d875;text-align:center;margin:8px 0}.cart-loyalty-controls input[type=range]{width:100%;accent-color:#20d875;margin:8px 0}.cart-loyalty-scale{display:flex;justify-content:space-between;color:#aaa;font-size:10px}.cart-loyalty-remove{display:block;margin:10px auto 0;background:transparent;color:#bbb;text-decoration:underline;font-size:11px}.cart-loyalty-hint{font-size:11px;color:#aaa;line-height:1.45;margin-top:8px}.cart-total small{display:block;color:#aaa;font-size:10px;font-weight:normal;margin-top:4px}
+body[data-theme="light"] .cart-loyalty-box{background:#f0faf3;color:#222}body[data-theme="light"] .cart-loyalty-top span,body[data-theme="light"] .cart-loyalty-hint{color:#555}
 .cart-products-title{font-weight:bold;margin-bottom:12px;font-size:15px}
 .cart-products-title span{color:#d45cff}
 .cart-item{display:flex;align-items:flex-start;gap:10px;padding:13px 0;border-top:1px solid #393939}
@@ -510,6 +512,7 @@ body.admin-mode .product-buttons .add,body.admin-mode .product-info-add,body.adm
  </div>
  <div class="cart-panel-content" id="cart-panel-content">
   <div class="chat-message"><strong id="cart-greeting">Bom dia! ☀️</strong>Você chegou ao carrinho, Bigas está pronto! 😁<br><br>Sua compra está assim. Gostaria de adicionar mais alguma coisa?</div>
+  <div id="cart-loyalty-area"></div>
   <div class="cart-products-box"><div class="cart-products-title">🛒 Seus produtos · <span id="cart-items-count">0 itens</span></div><div id="cart-items"><p class="empty">Seu carrinho está vazio. 😔</p></div><div class="cart-total"><span>Total da encomenda:</span><strong id="total">R$ 0,00</strong></div></div>
   <div class="cart-actions">
    <button class="cart-action continue-shopping" type="button" onclick="closeCart()">✓ Continuar compras</button>
@@ -551,6 +554,7 @@ const STORE_WHATSAPP="5538992041456";
 const RECENT_SEARCHES_KEY="bigode-recent-searches";
 const MAX_RECENT_SEARCHES=5;
 let currentTheme="dark",toastTimer,cart=[],cancelModalMode="";
+let cartLoyaltyPoints=0,cartRedeemPoints=0,cartLoyaltyLoaded=false,cartRedeemOpen=false;
 let supabaseClient=null,currentUser=null,authMode="login";
 let currentInfoProduct=null;
 let selectedCoverColor="",filmModalCoverColor="";
@@ -1341,7 +1345,7 @@ function closeProductInfo(){document.getElementById("product-info-overlay").clas
 function handleProductInfoBackdrop(event){if(event.target.id==="product-info-overlay")closeProductInfo()}
 
 /* CARRINHO */
-function openCart(){updateGreeting();renderCart();document.getElementById("cart-panel").classList.add("open");document.getElementById("cart-overlay").classList.add("open");document.body.style.overflow="hidden"}
+function openCart(){updateGreeting();renderCart();document.getElementById("cart-panel").classList.add("open");document.getElementById("cart-overlay").classList.add("open");document.body.style.overflow="hidden";loadCartLoyalty()}
 function closeCart(){document.getElementById("cart-panel").classList.remove("open");document.getElementById("cart-overlay").classList.remove("open");document.body.style.overflow=""}
 function addToCart(id,variant=null,skipAuth=false){
  const product=productsList.find(p=>p.id===id);if(!product)return;
@@ -1376,9 +1380,17 @@ function showCancelModal(mode){
 }
 function closeCancelModal(){document.getElementById("cancel-modal-overlay").classList.remove("open");cancelModalMode=""}
 function handleCancelModalPrimary(){if(cancelModalMode==="success"||cancelModalMode==="empty"){closeCancelModal();closeCart();return}closeCancelModal()}
-function confirmCancelCart(){if(cancelModalMode!=="confirm")return;cart=[];renderCart();hideCheckoutForm();showCancelModal("success")}
+function confirmCancelCart(){if(cancelModalMode!=="confirm")return;cart=[];cartRedeemPoints=0;cartRedeemOpen=false;renderCart();hideCheckoutForm();showCancelModal("success")}
 function handleCancelModalBackdrop(event){if(event.target.id==="cancel-modal-overlay")closeCancelModal()}
 
+function getOrderSubtotal(){return cart.reduce((sum,item)=>sum+item.price*item.quantity,0)}
+function getMaxRedeemPoints(){return Math.max(0,Math.min(cartLoyaltyPoints,Math.floor(getOrderSubtotal())))}
+function getOrderTotal(){return Math.max(0,getOrderSubtotal()-cartRedeemPoints)}
+async function loadCartLoyalty(){cartLoyaltyLoaded=false;cartLoyaltyPoints=0;cartRedeemPoints=0;cartRedeemOpen=false;renderCart();if(!currentUser||!supabaseClient){cartLoyaltyLoaded=true;renderCart();return}const r=await supabaseClient.from('loyalty_accounts').select('points').eq('user_id',currentUser.id).maybeSingle();cartLoyaltyPoints=r.error?0:Number(r.data?.points||0);cartLoyaltyLoaded=true;renderCart()}
+function toggleCartRedeem(){const max=getMaxRedeemPoints();if(max<2){showToast('É preciso ter pelo menos 2 pontos e R$ 2,00 em produtos para usar o desconto.','error');return}cartRedeemOpen=!cartRedeemOpen;if(cartRedeemOpen&&cartRedeemPoints<2)cartRedeemPoints=2;if(!cartRedeemOpen)cartRedeemPoints=0;renderCart()}
+function setCartRedeemPoints(value){const max=getMaxRedeemPoints();cartRedeemPoints=Math.max(2,Math.min(max,Math.floor(Number(value)||2)));renderCart()}
+function clearCartRedeem(){cartRedeemPoints=0;cartRedeemOpen=false;renderCart()}
+function renderCartLoyalty(){const area=document.getElementById('cart-loyalty-area');if(!area)return;if(!cartLoyaltyLoaded||cartLoyaltyPoints<2){area.innerHTML='';return}const max=getMaxRedeemPoints();let controls='';if(cartRedeemOpen){controls=max>=2?'<div class="cart-loyalty-controls"><p style="font-size:12px;text-align:center">Arraste para escolher seu desconto</p><div class="cart-loyalty-value">'+cartRedeemPoints+' ponto(s) = '+money(cartRedeemPoints)+'</div><input aria-label="Quantidade de pontos para desconto" type="range" min="2" max="'+max+'" step="1" value="'+Math.max(2,Math.min(max,cartRedeemPoints||2))+'" oninput="setCartRedeemPoints(this.value)"><div class="cart-loyalty-scale"><span>2 pontos · R$ 2,00</span><span>'+max+' pontos · '+money(max)+'</span></div><button class="cart-loyalty-remove" type="button" onclick="clearCartRedeem()">Não usar pontos neste pedido</button></div>':'<p class="cart-loyalty-hint">Seu saldo é de '+cartLoyaltyPoints+' pontos, mas o desconto não pode ultrapassar o valor dos produtos. Adicione mais itens para usar seus pontos.</p>'}area.innerHTML='<section class="cart-loyalty-box"><div class="cart-loyalty-top"><strong>🎁 Resgatar desconto</strong><span>'+cartLoyaltyPoints+' pontos disponíveis</span></div><button class="cart-loyalty-toggle" type="button" onclick="toggleCartRedeem()">'+(cartRedeemOpen?'Fechar opções':cartRedeemPoints?'Alterar desconto':'Usar meus pontos')+'</button>'+controls+'<p class="cart-loyalty-hint">Cada ponto vale R$ 1,00. Resgate mínimo: 2 pontos. O desconto será validado ao registrar o pedido.</p></section>'}
 /* ATUALIZAR CARRINHO */
 function renderCart(){
  const area=document.getElementById("cart-items"),count=cart.reduce((sum,item)=>sum+item.quantity,0);
@@ -1389,8 +1401,9 @@ function renderCart(){
   const variantText=item.customCover?`Modelo: ${escapeHtml(item.model)}<br>Cor: ${escapeHtml(item.color)}`:item.screenProtector?`Modelo: ${escapeHtml(item.model)}<br>Película: ${escapeHtml(item.filmType)}<br>Versão: ${item.privacy?"Com privacidade":"Normal"}<br>${item.bundle==="bundle"?`Inclui capa promocional · Cor: ${escapeHtml(item.coverColor||"não selecionada")}`:"Somente película"}`:item.label?`Opção: ${escapeHtml(item.label)}`:"";
   return `<div class="cart-item"><div class="cart-item-image">${item.photo?`<img src="${item.photo}" alt="${escapeHtml(item.name)}">`:item.image}</div><div class="cart-item-info"><strong>${escapeHtml(item.name)}</strong>${variantText?`<small>${variantText}</small>`:""}<span class="cart-warranty">🛡️ ${escapeHtml(item.warranty||"Consultar garantia")}</span><div class="cart-price">${money(item.price*item.quantity)}</div></div><div class="cart-item-actions"><div class="quantity"><button type="button" onclick="changeQuantity('${item.variantKey}',-1)">−</button><strong>${item.quantity}</strong><button type="button" onclick="changeQuantity('${item.variantKey}',1)">+</button></div><button type="button" class="remove" onclick="removeItem('${item.variantKey}')">🗑</button></div></div>`;
  }).join("");
- const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
- document.getElementById("total").textContent=money(total);
+ renderCartLoyalty();
+ const subtotal=getOrderSubtotal(),total=getOrderTotal(),totalArea=document.getElementById("total");
+ if(cartRedeemPoints>0)totalArea.innerHTML=money(total)+"<small>Subtotal: "+money(subtotal)+" · Desconto: −"+money(cartRedeemPoints)+"</small>";else totalArea.textContent=money(total);
  document.querySelector(".finish-shopping").disabled=cart.length===0;
  document.querySelector(".finish-shopping").style.opacity=cart.length===0?".5":"1";
  if(document.getElementById("checkout-form").classList.contains("show"))renderPaymentDetails();
@@ -1401,7 +1414,6 @@ function showCheckoutForm(){if(cart.length===0){showCancelModal("empty");return}
 function hideCheckoutForm(){document.getElementById("checkout-form").classList.remove("show")}
 
 /* PAGAMENTO */
-function getOrderTotal(){return cart.reduce((sum,item)=>sum+item.price*item.quantity,0)}
 function renderPaymentDetails(){
  const method=document.getElementById("payment-method").value,area=document.getElementById("payment-details");
  if(method==="Dinheiro")area.innerHTML=`<label for="cash-change">Precisa de troco?</label><select id="cash-change" onchange="renderCashChange()"><option value="">Selecione uma opção</option><option value="nao">Não, tenho o valor exato</option><option value="sim">Sim, preciso de troco</option></select><div id="cash-change-details"></div>`;
@@ -1448,8 +1460,9 @@ async function sendOrder(){
  const orderItems=cart.map(item=>({catalog_id:item.id,quantity:item.quantity,selected_options:item.customCover?{model:item.model,color:item.color}:item.screenProtector?{model:item.model,filmType:item.filmType,bundle:item.bundle,coverColor:item.coverColor||""}:item.label?{label:item.label}:{}}));
  const sendButton=document.querySelector(".confirm");sendButton.disabled=true;sendButton.textContent="Registrando encomenda...";
  let orderId;
- try{const {data,error}=await supabaseClient.rpc("create_customer_order",{p_customer_name:nome,p_customer_phone:telefone,p_customer_address:endereco,p_payment_method:payment.method,p_payment_details:payment.description,p_shipping:0,p_items:orderItems});if(error)throw error;orderId=data}catch(error){console.error("Erro ao registrar pedido no Supabase:",error);showToast(error.message||"Não foi possível registrar a encomenda. Tente novamente.","error");sendButton.disabled=false;sendButton.textContent="Enviar solicitação pelo WhatsApp";return}
+ try{const {data,error}=await supabaseClient.rpc("create_customer_order",{p_customer_name:nome,p_customer_phone:telefone,p_customer_address:endereco,p_payment_method:payment.method,p_payment_details:payment.description,p_shipping:0,p_items:orderItems,p_points_to_redeem:cartRedeemPoints});if(error)throw error;orderId=data}catch(error){console.error("Erro ao registrar pedido no Supabase:",error);showToast(error.message||"Não foi possível registrar a encomenda. Tente novamente.","error");sendButton.disabled=false;sendButton.textContent="Enviar solicitação pelo WhatsApp";return}
  sendButton.disabled=false;sendButton.textContent="Enviar solicitação pelo WhatsApp";
+ cartRedeemPoints=0;cartRedeemOpen=false;
  let mensagem=`🛒 NOVA SOLICITAÇÃO - BIGODE DAS ENCOMENDAS
 
 👤 Cliente: ${nome}
@@ -1476,7 +1489,7 @@ Garantia: ${item.warranty||"Não informada"}
 `;
  });
  mensagem+=`
-🧾 CÓDIGO DA SOLICITAÇÃO: ${orderId}\n\n💰 TOTAL ESTIMADO: ${money(total)}
+🧾 CÓDIGO DA SOLICITAÇÃO: ${orderId}\n\n🧾 SUBTOTAL DOS PRODUTOS: ${money(getOrderSubtotal())}\n${cartRedeemPoints>0?`🎁 DESCONTO: -${cartRedeemPoints} pontos (${money(cartRedeemPoints)})\n`:""}\n💰 TOTAL ESTIMADO: ${money(total)}
 
 💳 FORMA DE PAGAMENTO: ${payment.method}
 ${payment.description}
