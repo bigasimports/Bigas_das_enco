@@ -1497,9 +1497,7 @@ ${payment.description}
 
 ⚠️ ATENÇÃO:
 Pedido aguardando confirmação de disponibilidade pelo proprietário.
-
-No caso da capa de silicone, confirmar a disponibilidade da cor e do modelo escolhidos antes de aceitar a encomenda.
-Para películas, confirmar a compatibilidade do modelo e a disponibilidade antes de aceitar a encomenda.
+${cart.some(item=>item.customCover||(item.screenProtector&&item.bundle==="bundle"))?"\nNo caso da capa, confirmar a disponibilidade da cor e do modelo escolhidos antes de aceitar a encomenda.":""}${cart.some(item=>item.screenProtector)?"\nPara películas, confirmar a compatibilidade do modelo e a disponibilidade antes de aceitar a encomenda.":""}
 
 Por favor, entre em contato com o cliente para confirmar os produtos e combinar a entrega.
 
@@ -1585,7 +1583,7 @@ async function loadAdminDashboard(tab){
   const items=ir.data||[],profiles=pr.data||[];
   area.innerHTML=orders.map(o=>{
    const n=readOrderNotes(o.notes),p=profiles.find(x=>x.user_id===o.user_id)||{};
-   const name=n.customer_name||p.full_name||"Cliente";
+   const name=n.customer_name||p.full_name||n.customer_phone||p.phone||("Conta "+String(o.user_id||"").slice(0,8));
    const actions=o.status==="pending"
     ? "<div class='admin-order-actions'><button class='admin-order-btn confirm-order' type='button' onclick='updateAdminOrderStatus("+jsArg(o.id)+",\"in_progress\")'><span>✓</span><span><strong>Confirmar pedido</strong><small>Aceitar e iniciar preparação</small></span></button><button class='admin-order-btn cancel-order' type='button' onclick='updateAdminOrderStatus("+jsArg(o.id)+",\"cancelled\")'><span>×</span><span><strong>Cancelar pedido</strong><small>Recusar esta solicitação</small></span></button></div>"
     : o.status==="in_progress"
