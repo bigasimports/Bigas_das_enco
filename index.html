@@ -1307,12 +1307,18 @@ function getPaymentInformation(){
 }
 
 /* ENVIO PELO WHATSAPP */
-function sendOrder(){
+async function sendOrder(){
  const nome=document.getElementById("nome").value.trim(),telefone=document.getElementById("telefone").value.trim(),endereco=document.getElementById("endereco").value.trim();
  if(cart.length===0){showCancelModal("empty");return}
  if(!nome||!telefone||!endereco){showToast("Preencha todos os seus dados antes de continuar.","error");return}
  const payment=getPaymentInformation();if(!payment)return;
+ if(!currentUser||!supabaseClient){openAuthModal();showToast("Entre na sua conta para registrar a encomenda.","error");return}
  const total=getOrderTotal();
+ const orderItems=cart.map(item=>({catalog_id:item.id,quantity:item.quantity,selected_options:item.customCover?{model:item.model,color:item.color}:item.screenProtector?{model:item.model,filmType:item.filmType,bundle:item.bundle,coverColor:item.coverColor||""}:item.label?{label:item.label}:{}}));
+ const sendButton=document.querySelector(".confirm");sendButton.disabled=true;sendButton.textContent="Registrando encomenda...";
+ let orderId;
+ try{const {data,error}=await supabaseClient.rpc("create_customer_order",{p_customer_name:nome,p_customer_phone:telefone,p_customer_address:endereco,p_payment_method:payment.method,p_payment_details:payment.description,p_shipping:0,p_items:orderItems});if(error)throw error;orderId=data}catch(error){console.error("Erro ao registrar pedido no Supabase:",error);showToast(error.message||"Não foi possível registrar a encomenda. Tente novamente.","error");sendButton.disabled=false;sendButton.textContent="Enviar solicitação pelo WhatsApp";return}
+ sendButton.disabled=false;sendButton.textContent="Enviar solicitação pelo WhatsApp";
  let mensagem=`🛒 NOVA SOLICITAÇÃO - BIGODE DAS ENCOMENDAS
 
 👤 Cliente: ${nome}
@@ -1339,7 +1345,7 @@ Garantia: ${item.warranty||"Não informada"}
 `;
  });
  mensagem+=`
-💰 TOTAL ESTIMADO: ${money(total)}
+🧾 CÓDIGO DA SOLICITAÇÃO: ${orderId}\n\n💰 TOTAL ESTIMADO: ${money(total)}
 
 💳 FORMA DE PAGAMENTO: ${payment.method}
 ${payment.description}
