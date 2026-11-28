@@ -366,7 +366,7 @@ body[data-theme="light"] .category-back{background:#eee;color:#222;border-color:
 body[data-theme="light"] .dashboard-section{background:#fff;color:#222}body[data-theme="light"] .dashboard-card,body[data-theme="light"] .dashboard-stat{background:#f5f5f5;border-color:#ddd}body[data-theme="light"] .dashboard-section input,body[data-theme="light"] .dashboard-section select{background:#fff;color:#222;border-color:#ccc}body[data-theme="light"] .dashboard-tabs button{background:#eee;color:#222}body[data-theme="light"] .dashboard-tabs button.active{background:#20d875;color:#101010}
 body.admin-mode .floating-cart,body.admin-mode .cart-overlay,body.admin-mode .cart-panel{display:none!important}
 body.admin-mode .product-buttons .add,body.admin-mode .product-info-add,body.admin-mode .film-add-button{display:none!important}
-.admin-product-form{background:#1c1c1c;border:1px solid #40DCCB;border-radius:16px;padding:16px;margin:14px 0 22px}.admin-product-form h3{margin-bottom:12px}.admin-product-form label{display:block;font-size:12px;font-weight:bold;margin:10px 0 5px}.admin-product-form input,.admin-product-form select{width:100%;padding:11px;border-radius:9px;border:1px solid #555;background:#111;color:white}.admin-product-image-preview{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:10px;margin-top:8px}.admin-promo-note{color:#40DCCB;font-size:12px;margin-top:6px}.admin-delete{background:#54232a!important;color:#ffb4bc!important;border:1px solid #a63a49!important;margin-left:8px}.promo-old{color:#999;text-decoration:line-through;font-size:12px;margin-right:7px}.promo-current{color:#ff75b5;font-weight:900}
+.admin-catalog-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.admin-catalog-actions button{padding:10px 6px;border-radius:9px;background:#263b35;color:#b9ffe0;font-size:12px;font-weight:bold}.admin-catalog-actions .admin-catalog-delete{background:#54232a;color:#ffb4bc}.admin-edit-overlay{position:fixed;inset:0;z-index:12000;background:#000c;display:flex;align-items:center;justify-content:center;padding:15px;opacity:0;visibility:hidden;transition:.2s}.admin-edit-overlay.open{opacity:1;visibility:visible}.admin-edit-card{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:#191919;color:#fff;border:2px solid #40DCCB;border-radius:18px;padding:17px}.admin-edit-card>label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}.admin-edit-card input:not([type=checkbox]){display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #555;border-radius:9px;background:#101010;color:white}.admin-edit-card .admin-edit-check{display:flex;align-items:center;gap:9px}.admin-edit-check input{width:18px;height:18px;accent-color:#40DCCB}.admin-edit-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.admin-edit-buttons button{padding:12px;border-radius:9px;background:#333;color:#fff;font-weight:bold}.admin-edit-buttons button[type=submit]{background:#20d875;color:#101010}.admin-product-form{background:#1c1c1c;border:1px solid #40DCCB;border-radius:16px;padding:16px;margin:14px 0 22px}.admin-product-form h3{margin-bottom:12px}.admin-product-form label{display:block;font-size:12px;font-weight:bold;margin:10px 0 5px}.admin-product-form input,.admin-product-form select{width:100%;padding:11px;border-radius:9px;border:1px solid #555;background:#111;color:white}.admin-product-image-preview{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:10px;margin-top:8px}.admin-promo-note{color:#40DCCB;font-size:12px;margin-top:6px}.admin-delete{background:#54232a!important;color:#ffb4bc!important;border:1px solid #a63a49!important;margin-left:8px}.promo-old{color:#999;text-decoration:line-through;font-size:12px;margin-right:7px}.promo-current{color:#ff75b5;font-weight:900}
 </style>
 </head>
 <body data-theme="dark">
@@ -425,6 +425,23 @@ body.admin-mode .product-buttons .add,body.admin-mode .product-info-add,body.adm
   <div class="product-info-details" id="product-info-details"></div>
   <button class="product-info-add" id="product-info-add" type="button">+ Adicionar ao carrinho</button>
  </div>
+</div>
+
+<div class="admin-edit-overlay" id="admin-edit-overlay" onclick="if(event.target===this)closeCatalogProductEditor()">
+ <form class="admin-edit-card" id="admin-edit-form" onsubmit="saveCatalogProductEditor(event)">
+  <div class="product-info-header"><h2>Editar produto do catálogo</h2><button class="close-product-info" type="button" onclick="closeCatalogProductEditor()">×</button></div>
+  <input type="hidden" id="edit-catalog-id">
+  <label>Nome do produto<input id="edit-product-name" required></label>
+  <label>Preço normal (R$)<input id="edit-product-price" type="number" min="0" step="0.01"></label>
+  <label>Marca<input id="edit-product-brand"></label>
+  <label>Garantia<input id="edit-product-warranty"></label>
+  <label class="admin-edit-check"><input id="edit-product-stock" type="checkbox"> Marcar como sem estoque</label>
+  <label class="admin-edit-check"><input id="edit-product-promo" type="checkbox" onchange="document.getElementById('edit-promo-price-wrap').hidden=!this.checked"> Ativar promoção</label>
+  <div id="edit-promo-price-wrap"><label>Preço promocional (R$)<input id="edit-product-promo-price" type="number" min="0" step="0.01"></label></div>
+  <label>Trocar foto do produto<input id="edit-product-image" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewCatalogProductImage(event)"></label>
+  <img id="edit-product-image-preview" class="admin-product-image-preview" hidden>
+  <div class="admin-edit-buttons"><button type="button" onclick="closeCatalogProductEditor()">Cancelar</button><button type="submit">Salvar alterações</button></div>
+ </form>
 </div>
 
 <button class="floating-cart" type="button" onclick="openCart()" aria-label="Abrir carrinho">
@@ -885,6 +902,7 @@ function createProductCard(product){
     <button class="product-info-button" type="button" onclick="showProductInfo(${product.id})">Informações</button>
     <button class="add" type="button" ${addDisabled?"disabled":""} onclick="${product.customCover?`showProductInfo(${product.id})`:`addToCart(${product.id})`}">${product.outOfStock?"Sem estoque":addDisabled?"Indisponível":"+ Adicionar"}</button>
    </div>
+   ${isAdmin?`<div class="admin-catalog-actions"><button type="button" onclick="openCatalogProductEditor(${product.id})">✏️ Editar produto</button><button type="button" class="admin-catalog-delete" onclick="removeCatalogProduct(${product.id})">Excluir</button></div>`:""}
   </div>
  </div>`;
 }
@@ -1512,6 +1530,44 @@ async function saveAdminProduct(id,catalogId){
  await syncProductsFromDatabase();showToast("Produto atualizado.");loadAdminDashboard("products");
 }
 
+function openCatalogProductEditor(catalogId){
+ if(!isAdmin)return;
+ const p=productsList.find(x=>Number(x.id)===Number(catalogId));if(!p)return;
+ document.getElementById("edit-catalog-id").value=String(catalogId);
+ document.getElementById("edit-product-name").value=p.name||"";
+ document.getElementById("edit-product-price").value=p.regularPrice??p.price??"";
+ document.getElementById("edit-product-brand").value=p.brand||"";
+ document.getElementById("edit-product-warranty").value=p.warranty||"";
+ document.getElementById("edit-product-stock").checked=!!p.outOfStock;
+ document.getElementById("edit-product-promo").checked=!!p.promoActive;
+ document.getElementById("edit-product-promo-price").value=p.promoPrice??"";
+ document.getElementById("edit-promo-price-wrap").hidden=!p.promoActive;
+ const img=document.getElementById("edit-product-image-preview");img.src=p.photo||"";img.hidden=!p.photo;
+ document.getElementById("edit-product-image").value="";
+ document.getElementById("admin-edit-overlay").classList.add("open");
+}
+function closeCatalogProductEditor(){document.getElementById("admin-edit-overlay")?.classList.remove("open")}
+function previewCatalogProductImage(event){const f=event.target.files?.[0],img=document.getElementById("edit-product-image-preview");if(!f||!img)return;if(f.size>5242880){event.target.value="";showToast("A foto deve ter até 5 MB.","error");return}img.src=URL.createObjectURL(f);img.hidden=false}
+async function saveCatalogProductEditor(event){
+ event.preventDefault();if(!isAdmin)return;
+ const catalogId=Number(document.getElementById("edit-catalog-id").value),p=productsList.find(x=>Number(x.id)===catalogId);
+ const name=document.getElementById("edit-product-name").value.trim(),priceText=document.getElementById("edit-product-price").value.trim(),price=priceText===""?null:Number(priceText);
+ const brand=document.getElementById("edit-product-brand").value.trim(),warranty=document.getElementById("edit-product-warranty").value.trim(),out=document.getElementById("edit-product-stock").checked,promo=document.getElementById("edit-product-promo").checked,promoText=document.getElementById("edit-product-promo-price").value.trim(),promoPrice=promoText===""?null:Number(promoText),file=document.getElementById("edit-product-image").files?.[0];
+ if(!p||!name||(price!==null&&(!Number.isFinite(price)||price<0))||(promo&&(!Number.isFinite(promoPrice)||promoPrice<=0||price===null||promoPrice>=price))){showToast("Confira o nome e os preços. A promoção precisa ser menor que o preço normal.","error");return}
+ try{
+  const patch={name,price,brand:brand||null,warranty:warranty||"Consulte a loja",out_of_stock:out,promo_active:promo,promo_price:promo?promoPrice:null,promo_label:promo?"Oferta especial":null};
+  if(file)patch.image_url=await uploadAdminProductImage(file);
+  const r=await supabaseClient.from("products").update(patch).eq("catalog_id",catalogId);
+  if(r.error)throw r.error;
+  closeCatalogProductEditor();await syncProductsFromDatabase();showToast("Produto atualizado no catálogo.");renderProducts();
+ }catch(e){console.error(e);showToast(e.message||"Não foi possível atualizar o produto.","error")}
+}
+async function removeCatalogProduct(catalogId){
+ if(!isAdmin||!confirm("Excluir este produto do catálogo? Os pedidos antigos serão preservados."))return;
+ const r=await supabaseClient.from("products").update({active:false}).eq("catalog_id",Number(catalogId));
+ if(r.error){showToast("Não foi possível excluir: "+r.error.message,"error");return}
+ await syncProductsFromDatabase();showToast("Produto removido do catálogo.");renderProducts();
+}
 async function previewAdminProductImage(event){const f=event.target.files?.[0],img=document.getElementById("new-product-preview");if(!f||!img)return;if(f.size>5242880){event.target.value="";showToast("A foto deve ter até 5 MB.","error");return}img.src=URL.createObjectURL(f);img.hidden=false}
 async function uploadAdminProductImage(file){if(!file)return null;if(!isAdmin)throw new Error("Apenas o administrador pode enviar fotos.");const ext=(file.name.split(".").pop()||"jpg").toLowerCase(),path="products/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;const u=await supabaseClient.storage.from("product-images").upload(path,file,{contentType:file.type});if(u.error)throw u.error;return supabaseClient.storage.from("product-images").getPublicUrl(path).data.publicUrl}
 async function createAdminProduct(){if(!isAdmin)return;const name=document.getElementById("new-product-name").value.trim(),price=Number(document.getElementById("new-product-price").value),brand=document.getElementById("new-product-brand").value,category=document.getElementById("new-product-category").value,warranty=document.getElementById("new-product-warranty").value.trim(),file=document.getElementById("new-product-image").files?.[0],promo=document.getElementById("new-product-promo").checked,promoPrice=Number(document.getElementById("new-product-promo-price").value);if(!name||!Number.isFinite(price)||price<=0){showToast("Informe nome e preço válido.","error");return}if(promo&&(!Number.isFinite(promoPrice)||promoPrice<=0||promoPrice>=price)){showToast("A promoção precisa ser menor que o preço normal.","error");return}try{const photo=await uploadAdminProductImage(file),mx=await supabaseClient.from("products").select("catalog_id").order("catalog_id",{ascending:false}).limit(1).maybeSingle();if(mx.error)throw mx.error;const catalogId=Number(mx.data?.catalog_id||0)+1;const ins=await supabaseClient.from("products").insert({catalog_id:catalogId,name,price,image_url:photo,brand,warranty:warranty||"Consulte a loja",category,active:true,out_of_stock:false,product_type:"standard",options:{},promo_active:promo,promo_price:promo?promoPrice:null,promo_label:promo?"Oferta especial":null}).select().single();if(ins.error)throw ins.error;showToast("Produto adicionado!");await syncProductsFromDatabase();loadAdminDashboard("products")}catch(e){console.error(e);showToast(e.message||"Erro ao cadastrar produto.","error")}}
