@@ -193,7 +193,7 @@ body[data-theme="light"] .product-info-details{background:#f1f1f1}
 footer{background:#080808;color:white;text-align:center;padding:30px 15px;margin-top:45px}
 footer p{color:#aaa;font-size:13px;margin-top:8px}
 .site-toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);width:min(90%,380px);background:#191919;color:white;border:1px solid #20d875;border-radius:13px;padding:15px 18px;z-index:10000;box-shadow:0 5px 25px #0005;opacity:0;visibility:hidden;transition:.25s;font-size:14px;line-height:1.5;text-align:center}
-.site-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.site-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}.account-button{flex-shrink:0;padding:11px 15px;border-radius:11px;background:#20d875;color:#101010;font-size:12px;font-weight:800}.auth-overlay{position:fixed;inset:0;z-index:11000;background:#000000c9;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:.2s}.auth-overlay.open{opacity:1;visibility:visible}.auth-card{width:100%;max-width:390px;background:#171717;color:#fff;border:2px solid #40DCCB;border-radius:20px;padding:20px;box-shadow:0 15px 50px #0009}.auth-header{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}.auth-header h2{font-size:21px}.auth-header p{font-size:12px;color:#aaa;margin-top:6px;line-height:1.5}.auth-close{background:none;color:#ddd;font-size:28px;line-height:1}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}.auth-tabs button{padding:11px;border-radius:9px;background:#292929;color:#ddd;font-weight:bold;font-size:13px}.auth-tabs button.active{background:#40DCCB;color:#07110f}.auth-field{margin:12px 0}.auth-field label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px}.auth-field input{width:100%;padding:13px;border-radius:9px;border:1px solid #555;background:#090909;color:#fff;outline-color:#40DCCB}.auth-feedback{min-height:20px;color:#40DCCB;font-size:12px;line-height:1.5;margin:10px 0}.auth-submit{width:100%;padding:14px;border-radius:10px;background:#20d875;color:#101010;font-weight:900}.auth-submit:disabled{opacity:.55}.auth-privacy{font-size:10px;line-height:1.5;color:#888;text-align:center;margin-top:13px}body[data-theme="light"] .auth-card{background:#fff;color:#222}body[data-theme="light"] .auth-close{color:#222}body[data-theme="light"] .auth-header p{color:#666}body[data-theme="light"] .auth-field input{background:#f8f8f8;color:#222;border-color:#ccc}@media(max-width:650px){.account-button{padding:10px 9px;font-size:11px}}
 .site-toast.error{border-color:#ff5260}
 body[data-theme="light"]{background:#f5f5f5;color:#202020}
 body[data-theme="light"] header{background:#fff;color:#111;border-bottom:1px solid #ddd}
@@ -373,7 +373,7 @@ body[data-theme="light"] .category-back{background:#eee;color:#222;border-color:
   <div class="header-search-box"><span class="header-search-icon">🔎</span><input class="header-search-input" id="header-search" type="search" placeholder="Pesquisar produtos..." autocomplete="off" aria-label="Pesquisar produtos"><button class="clear-search" id="clear-header-search" type="button">×</button></div>
   <div class="search-suggestions" id="search-suggestions"></div>
  </div>
- <button class="mobile-search-toggle" id="mobile-search-toggle" type="button" aria-label="Abrir pesquisa" aria-expanded="false">⌕</button>
+ <button class="mobile-search-toggle" id="mobile-search-toggle" type="button" aria-label="Abrir pesquisa" aria-expanded="false">⌕</button><button class="account-button" id="account-button" type="button" onclick="handleAccountButton()">Entrar</button>
  <div class="theme-switch" id="theme-switch" data-theme="dark" role="switch" aria-label="Alternar tema" aria-checked="true" tabindex="0">
   <span class="theme-label theme-light">Light</span><span class="theme-label theme-dark">Dark</span>
   <div class="theme-mustache"><svg viewBox="0 0 400 180"><path d="M200 83 C170 45 125 35 90 49 C54 62 35 91 10 85 C18 119 52 139 90 130 C132 120 161 99 200 91 C239 99 268 120 310 130 C348 139 382 119 390 85 C365 91 346 62 310 49 C275 35 230 45 200 83Z"/></svg></div>
@@ -446,14 +446,16 @@ body[data-theme="light"] .category-back{background:#eee;color:#222;border-color:
  </div>
 </div>
 
-<div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
+<div class="auth-overlay" id="auth-overlay" role="dialog" aria-modal="true"><div class="auth-card"><div class="auth-header"><div><h2 id="auth-title">Entre na sua conta</h2><p id="auth-subtitle">Acesse para adicionar produtos ao carrinho.</p></div><button class="auth-close" type="button" onclick="closeAuthModal()">×</button></div><div class="auth-tabs"><button type="button" id="auth-login-tab" class="active" onclick="setAuthMode('login')">Entrar</button><button type="button" id="auth-signup-tab" onclick="setAuthMode('signup')">Criar conta</button></div><form id="auth-form"><div class="auth-field" id="auth-name-field" hidden><label for="auth-name">Nome completo</label><input id="auth-name" type="text" autocomplete="name" placeholder="Seu nome"></div><div class="auth-field"><label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required></div><div class="auth-field"><label for="auth-password">Senha</label><input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo de 6 caracteres" required></div><p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite"></p><button class="auth-submit" id="auth-submit" type="submit">Entrar</button></form><p class="auth-privacy">Seus dados de acesso são protegidos pelo sistema de autenticação do Supabase.</p></div></div><div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* CONFIGURAÇÕES */
 const STORE_WHATSAPP="5538992041456";
 const RECENT_SEARCHES_KEY="bigode-recent-searches";
 const MAX_RECENT_SEARCHES=5;
 let currentTheme="dark",toastTimer,cart=[],cancelModalMode="";
+let supabaseClient=null,currentUser=null,authMode="login";
 let currentInfoProduct=null;
 let selectedCoverColor="",filmModalCoverColor="";
 let filmCategoryModel="",filmCardIndex=0,filmSelectedType="Vidro 3D",filmSelectedPrivacy=false,filmSelectedBundle=false,filmSelectedCoverColor="";
@@ -504,6 +506,21 @@ function showToast(message,type="success"){
  if(type==="error")toast.classList.add("error");
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),3500);
 }
+
+/* AUTENTICAÇÃO */
+const SUPABASE_URL="https://fakoziqyqpqyxabcztex.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ZY6U_sMDdYyJVCIGf9tIkA_V5Ytbi24";
+function updateAccountButton(){const b=document.getElementById("account-button");if(!b)return;b.textContent=currentUser?"Sair":"Entrar";b.title=currentUser?("Conectado: "+(currentUser.email||"cliente")):"Entrar ou criar uma conta"}
+function openAuthModal(){setAuthMode("login");document.getElementById("auth-feedback").textContent="";document.getElementById("auth-overlay").classList.add("open");document.body.style.overflow="hidden"}
+function closeAuthModal(){document.getElementById("auth-overlay").classList.remove("open");document.body.style.overflow=""}
+function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const s=authMode==="signup";document.getElementById("auth-title").textContent=s?"Criar sua conta":"Entre na sua conta";document.getElementById("auth-subtitle").textContent=s?"Cadastre seu e-mail e crie uma senha.":"Acesse para adicionar produtos ao carrinho.";document.getElementById("auth-name-field").hidden=!s;document.getElementById("auth-name").required=s;document.getElementById("auth-password").autocomplete=s?"new-password":"current-password";document.getElementById("auth-submit").textContent=s?"Criar conta":"Entrar";document.getElementById("auth-login-tab").classList.toggle("active",!s);document.getElementById("auth-signup-tab").classList.toggle("active",s);document.getElementById("auth-feedback").textContent=""}
+function handleAccountButton(){if(currentUser){if(!confirm("Deseja sair da sua conta?"))return;supabaseClient.auth.signOut().then(({error})=>{if(error){showToast("Não foi possível sair da conta.","error");return}currentUser=null;updateAccountButton();showToast("Você saiu da sua conta.")})}else openAuthModal()}
+function savePendingCartAction(id,variant){try{sessionStorage.setItem("bigode-pending-cart-action",JSON.stringify({id,variant:variant||null}))}catch(e){}}
+function resumePendingCartAction(){let p=null;try{p=JSON.parse(sessionStorage.getItem("bigode-pending-cart-action")||"null")}catch(e){}if(!p||!currentUser)return;try{sessionStorage.removeItem("bigode-pending-cart-action")}catch(e){}closeAuthModal();addToCart(p.id,p.variant,true)}
+async function initializeSupabaseAuth(){try{if(!window.supabase||!window.supabase.createClient)throw new Error("Biblioteca de autenticação indisponível.");supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;updateAccountButton();supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountButton();if(event==="SIGNED_IN"&&currentUser)setTimeout(resumePendingCartAction,0)});if(currentUser)resumePendingCartAction()}catch(error){console.error("Falha ao iniciar autenticação:",error);showToast("Não foi possível conectar ao sistema de contas. Atualize a página.","error")}}
+document.getElementById("auth-form").addEventListener("submit",async event=>{event.preventDefault();if(!supabaseClient){showToast("O sistema de contas ainda está carregando. Tente novamente.","error");return}const email=document.getElementById("auth-email").value.trim(),password=document.getElementById("auth-password").value,name=document.getElementById("auth-name").value.trim(),feedback=document.getElementById("auth-feedback"),submit=document.getElementById("auth-submit");if(authMode==="signup"&&!name){feedback.textContent="Informe seu nome completo.";return}submit.disabled=true;submit.textContent="Aguarde...";feedback.textContent="";try{if(authMode==="signup"){const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:window.location.origin+window.location.pathname}});if(error)throw error;if(data.session){currentUser=data.user;updateAccountButton();closeAuthModal();showToast("Conta criada com sucesso!");resumePendingCartAction()}else{feedback.textContent="Cadastro iniciado! Confira seu e-mail e confirme o endereço para ativar a conta. Depois, volte ao site e entre."}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;updateAccountButton();closeAuthModal();showToast("Login realizado com sucesso!");resumePendingCartAction()}}catch(error){feedback.textContent=error.message||"Não foi possível concluir. Confira os dados e tente novamente."}finally{submit.disabled=false;submit.textContent=authMode==="signup"?"Criar conta":"Entrar"}});
+document.getElementById("auth-overlay").addEventListener("click",event=>{if(event.target.id==="auth-overlay")closeAuthModal()});
+initializeSupabaseAuth();
 
 /* PRODUTOS */
 const productsList=[
@@ -1196,8 +1213,9 @@ function handleProductInfoBackdrop(event){if(event.target.id==="product-info-ove
 /* CARRINHO */
 function openCart(){updateGreeting();renderCart();document.getElementById("cart-panel").classList.add("open");document.getElementById("cart-overlay").classList.add("open");document.body.style.overflow="hidden"}
 function closeCart(){document.getElementById("cart-panel").classList.remove("open");document.getElementById("cart-overlay").classList.remove("open");document.body.style.overflow=""}
-function addToCart(id,variant=null){
+function addToCart(id,variant=null,skipAuth=false){
  const product=productsList.find(p=>p.id===id);if(!product)return;
+ if(!currentUser&&!skipAuth){savePendingCartAction(id,variant);openAuthModal();showToast("Entre ou crie uma conta para adicionar produtos.","error");return;}
  if(product.customCover&&!variant){showProductInfo(id);return}
  if(isUnknownPrice(product)){showToast("O preço deste produto ainda será definido.","error");return}
  const variantKey=variant?(variant.screenProtector?`${id}-${normalizeText(variant.model)}-${normalizeText(variant.filmType)}-${normalizeText(variant.bundle)}-${normalizeText(variant.privacy?"privacidade":"normal")}-${normalizeText(variant.coverColor||"")}`:`${id}-${normalizeText(variant.model||variant.label||"opcao")}-${normalizeText(variant.color||"")}`):String(id);
