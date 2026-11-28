@@ -356,6 +356,14 @@ body[data-theme="light"] .category-count{color:#777}
 body[data-theme="light"] .category-back{background:#eee;color:#222;border-color:#ccc}
 @media(max-width:400px){.category-grid{gap:10px}.category-image{height:120px}.category-info{padding:10px}.category-info h3{font-size:13px}}
 
+
+.account-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}.dashboard-nav-button{display:none;padding:10px 11px;border-radius:10px;background:#252525;color:#fff;border:1px solid #40DCCB;font-size:11px;font-weight:800}.dashboard-nav-button.visible{display:block}
+.dashboard-section{display:none;max-width:1100px;margin:24px auto;padding:20px 18px;border:1px solid #40DCCB;border-radius:18px;background:#171717;color:#f5f5f5}.dashboard-section.open{display:block}.dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.dashboard-heading h2{font-size:22px}.dashboard-heading p{font-size:12px;color:#aaa;margin-top:5px}.dashboard-close{background:#333;color:#fff;border:1px solid #555;border-radius:9px;padding:9px 12px}
+.dashboard-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.dashboard-tabs button{background:#292929;color:#ddd;border:1px solid #444;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:700}.dashboard-tabs button.active{background:#20d875;color:#101010;border-color:#20d875}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.dashboard-stat,.dashboard-card{background:#222;border:1px solid #3a3a3a;border-radius:13px;padding:14px;margin:10px 0}.dashboard-stat strong,.dashboard-points{display:block;color:#20d875;font-size:25px;font-weight:900;margin-top:6px}.dashboard-stat span,.dashboard-muted{font-size:11px;color:#aaa;line-height:1.6}.dashboard-card h3{font-size:15px;margin-bottom:8px;overflow-wrap:anywhere}.dashboard-card p{font-size:12px;line-height:1.6;margin:4px 0;overflow-wrap:anywhere}.dashboard-status{display:inline-block;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:800;background:#333;color:#ddd;margin:4px 0}.dashboard-status.delivered{background:#123c28;color:#70e5a2}.dashboard-status.cancelled{background:#482026;color:#ff9ba4}.dashboard-status.pending,.dashboard-status.in_progress{background:#3e3218;color:#f5d47d}.dashboard-order-items{border-top:1px solid #393939;margin-top:10px;padding-top:8px}.dashboard-order-items p{font-size:12px;color:#ddd}.dashboard-form-row{display:grid;grid-template-columns:2fr 1fr;gap:8px}.dashboard-section input,.dashboard-section select{width:100%;min-width:0;background:#111;color:#fff;border:1px solid #555;border-radius:8px;padding:10px;font-size:12px;margin:5px 0}.dashboard-section label{font-size:11px;color:#bbb;display:block;margin-top:8px}.dashboard-action{background:#20d875;color:#101010;border-radius:9px;padding:10px 12px;font-size:12px;font-weight:800;margin-top:8px}.dashboard-checks{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}.dashboard-checks label{display:flex;align-items:center;gap:6px;margin:0}.dashboard-checks input{width:auto;margin:0;accent-color:#20d875}.dashboard-empty{color:#aaa;text-align:center;padding:24px 8px;font-size:13px}.dashboard-ledger{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #393939;font-size:12px}.dashboard-ledger strong.plus{color:#70e5a2}.dashboard-ledger strong.minus{color:#ff9ba4}
+@media(max-width:700px){.account-actions{gap:4px}.dashboard-nav-button{padding:8px 7px;font-size:10px}.dashboard-section{margin:14px 9px;padding:14px 11px}.dashboard-grid{grid-template-columns:1fr 1fr}.dashboard-form-row{grid-template-columns:1fr}}
+@media(max-width:430px){header{gap:6px;padding-left:9px;padding-right:9px}.brand{gap:5px}.brand h2{font-size:10px}.brand span{font-size:8px;letter-spacing:1px}.brand svg{width:34px}.theme-switch{width:88px;height:38px}.theme-switch .theme-mustache{width:30px;height:30px}.theme-switch[data-theme="light"] .theme-mustache{transform:translateX(50px)}.account-actions{flex-direction:column;align-items:stretch}.dashboard-nav-button{padding:6px}}
+body[data-theme="light"] .dashboard-section{background:#fff;color:#222}body[data-theme="light"] .dashboard-card,body[data-theme="light"] .dashboard-stat{background:#f5f5f5;border-color:#ddd}body[data-theme="light"] .dashboard-section input,body[data-theme="light"] .dashboard-section select{background:#fff;color:#222;border-color:#ccc}body[data-theme="light"] .dashboard-tabs button{background:#eee;color:#222}body[data-theme="light"] .dashboard-tabs button.active{background:#20d875;color:#101010}
 </style>
 </head>
 <body data-theme="dark">
@@ -373,7 +381,7 @@ body[data-theme="light"] .category-back{background:#eee;color:#222;border-color:
   <div class="header-search-box"><span class="header-search-icon">🔎</span><input class="header-search-input" id="header-search" type="search" placeholder="Pesquisar produtos..." autocomplete="off" aria-label="Pesquisar produtos"><button class="clear-search" id="clear-header-search" type="button">×</button></div>
   <div class="search-suggestions" id="search-suggestions"></div>
  </div>
- <button class="mobile-search-toggle" id="mobile-search-toggle" type="button" aria-label="Abrir pesquisa" aria-expanded="false">⌕</button><button class="account-button" id="account-button" type="button" onclick="handleAccountButton()">Entrar</button>
+ <button class="mobile-search-toggle" id="mobile-search-toggle" type="button" aria-label="Abrir pesquisa" aria-expanded="false">⌕</button><div class="account-actions"><button class="account-button" id="account-button" type="button" onclick="handleAccountButton()">Entrar</button><button class="dashboard-nav-button" id="my-area-button" type="button" onclick="showDashboard(&quot;customer&quot;)">Minha conta</button><button class="dashboard-nav-button" id="admin-area-button" type="button" onclick="showDashboard(&quot;admin&quot;)">Administração</button></div>
  <div class="theme-switch" id="theme-switch" data-theme="dark" role="switch" aria-label="Alternar tema" aria-checked="true" tabindex="0">
   <span class="theme-label theme-light">Light</span><span class="theme-label theme-dark">Dark</span>
   <div class="theme-mustache"><svg viewBox="0 0 400 180"><path d="M200 83 C170 45 125 35 90 49 C54 62 35 91 10 85 C18 119 52 139 90 130 C132 120 161 99 200 91 C239 99 268 120 310 130 C348 139 382 119 390 85 C365 91 346 62 310 49 C275 35 230 45 200 83Z"/></svg></div>
@@ -381,6 +389,18 @@ body[data-theme="light"] .category-back{background:#eee;color:#222;border-color:
 </header>
 
 <section class="hero"><h1 id="greeting">Olá!</h1><p>Como posso te ajudar?</p><p><strong>Encontre seus produtos favoritos!</strong></p></section>
+<section class="dashboard-section" id="customer-dashboard">
+ <div class="dashboard-heading"><div><h2>Minha conta</h2><p>Acompanhe suas encomendas e seus pontos.</p></div><button class="dashboard-close" type="button" onclick="closeDashboards()">Fechar</button></div>
+ <div class="dashboard-tabs"><button id="customer-orders-tab" class="active" type="button" onclick="loadCustomerDashboard('orders')">Minhas compras</button><button id="customer-points-tab" type="button" onclick="loadCustomerDashboard('points')">Meus pontos</button></div>
+ <div id="customer-dashboard-content"><p class="dashboard-empty">Carregando...</p></div>
+</section>
+<section class="dashboard-section" id="admin-dashboard">
+ <div class="dashboard-heading"><div><h2>Painel administrativo</h2><p>Pedidos, produtos, clientes e fidelidade.</p></div><button class="dashboard-close" type="button" onclick="closeDashboards()">Fechar</button></div>
+ <div id="admin-dashboard-stats" class="dashboard-grid"></div>
+ <div class="dashboard-tabs"><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button></div>
+ <div id="admin-dashboard-content"><p class="dashboard-empty">Carregando...</p></div>
+</section>
+
 
 <main class="container">
  <div class="section-title"><h2>Nosso catálogo</h2><p>Escolha uma categoria para ver os modelos disponíveis.</p></div>
@@ -565,6 +585,7 @@ const productsList=[
  {id:53,name:"Película de hidrogel",price:90,image:"🛡️",warranty:"Consultar garantia",screenProtector:true,screenFilmType:"Hidrogel",screenFilmDescription:"Recomendada para celulares com tela curva. Oferece proteção semelhante à cerâmica e exige os mesmos cuidados. Tem ótima adaptação às bordas.",screenFilmBundlePrice:75}
 ];
 
+const defaultProductsList=productsList.map(p=>Object.assign({},p));
 const productDescriptions={
  51:{description:"Película 3D de vidro. Boa proteção, mas pode trincar ou quebrar em caso de impacto.",compatibility:"Disponível somente para aparelhos com tela plana.",extra:"R$ 30,00 somente a película ou R$ 40,00 na oferta de capa + película."},
  52:{description:"Película de cerâmica. Não quebra como o vidro, mas pode riscar com chaves ou objetos abrasivos.",compatibility:"Disponível somente para aparelhos com tela plana.",extra:"R$ 65,00 somente a película ou R$ 75,00 na oferta de capa + película."},
