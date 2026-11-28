@@ -562,6 +562,38 @@ function handleAccountButton(){if(currentUser){if(!confirm("Deseja sair da sua c
 function savePendingCartAction(id,variant){try{sessionStorage.setItem("bigode-pending-cart-action",JSON.stringify({id,variant:variant||null}))}catch(e){}}
 function resumePendingCartAction(){let p=null;try{p=JSON.parse(sessionStorage.getItem("bigode-pending-cart-action")||"null")}catch(e){}if(!p||!currentUser)return;try{sessionStorage.removeItem("bigode-pending-cart-action")}catch(e){}closeAuthModal();addToCart(p.id,p.variant,true)}
 async function initializeSupabaseAuth(){try{if(!window.supabase||!window.supabase.createClient)throw new Error("Biblioteca de autenticação indisponível.");supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;updateAccountButton();supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountButton();setTimeout(()=>refreshUserAccess(),0);if(event==="SIGNED_IN"&&currentUser)setTimeout(resumePendingCartAction,0)});await refreshUserAccess();if(currentUser)resumePendingCartAction()}catch(error){console.error("Falha ao iniciar autenticação:",error);showToast("Não foi possível conectar ao sistema de contas. Atualize a página.","error")}}
+
+document.getElementById("auth-form").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!supabaseClient){document.getElementById("auth-feedback").textContent="O sistema de contas ainda está conectando. Aguarde um instante e tente novamente.";return}
+ const email=document.getElementById("auth-email").value.trim();
+ const password=document.getElementById("auth-password").value;
+ const name=document.getElementById("auth-name").value.trim();
+ const feedback=document.getElementById("auth-feedback");
+ const submit=document.getElementById("auth-submit");
+ if(authMode==="signup"&&!name){feedback.textContent="Informe seu nome completo.";return}
+ submit.disabled=true;submit.textContent="Aguarde...";feedback.textContent="";
+ try{
+  if(authMode==="signup"){
+   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name}}});
+   if(error)throw error;
+   if(data.session){
+    currentUser=data.user||data.session.user;updateAccountButton();closeAuthModal();showToast("Conta criada com sucesso!");resumePendingCartAction();
+   }else{
+    closeAuthModal();showToast("Cadastro enviado. Se a confirmação de e-mail estiver desativada, entre com seu e-mail e senha.");
+   }
+  }else{
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   currentUser=data.user||data.session?.user;updateAccountButton();closeAuthModal();showToast("Login realizado com sucesso!");resumePendingCartAction();
+   await refreshUserAccess();
+  }
+ }catch(error){
+  feedback.textContent=error.message||"Não foi possível concluir. Confira o e-mail e a senha.";
+ }finally{
+  submit.disabled=false;submit.textContent=authMode==="signup"?"Criar conta":"Entrar";
+ }
+});
 document.getElementById("auth-overlay").addEventListener("click",event=>{if(event.target.id==="auth-overlay")closeAuthModal()});
 initializeSupabaseAuth();
 
