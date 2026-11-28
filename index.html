@@ -530,14 +530,14 @@ function showToast(message,type="success"){
 /* AUTENTICAÇÃO */
 const SUPABASE_URL="https://fakoziqyqpqyxabcztex.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ZY6U_sMDdYyJVCIGf9tIkA_V5Ytbi24";
-function updateAccountButton(){const b=document.getElementById("account-button");if(!b)return;b.textContent=currentUser?"Sair":"Entrar";b.title=currentUser?("Conectado: "+(currentUser.email||"cliente")):"Entrar ou criar uma conta"}
+function updateAccountButton(){const b=document.getElementById("account-button");if(!b)return;b.textContent=currentUser?"Sair":"Entrar";b.title=currentUser?("Conectado: "+(currentUser.email||"cliente")):"Entrar ou criar uma conta";const m=document.getElementById("my-area-button"),a=document.getElementById("admin-area-button");if(m)m.classList.toggle("visible",!!currentUser);if(a)a.classList.toggle("visible",!!currentUser&&isAdmin)}
 function openAuthModal(){setAuthMode("login");document.getElementById("auth-feedback").textContent="";document.getElementById("auth-overlay").classList.add("open");document.body.style.overflow="hidden"}
 function closeAuthModal(){document.getElementById("auth-overlay").classList.remove("open");document.body.style.overflow=""}
 function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const s=authMode==="signup";document.getElementById("auth-title").textContent=s?"Criar sua conta":"Entre na sua conta";document.getElementById("auth-subtitle").textContent=s?"Cadastre seu e-mail e crie uma senha.":"Acesse para adicionar produtos ao carrinho.";document.getElementById("auth-name-field").hidden=!s;document.getElementById("auth-name").required=s;document.getElementById("auth-password").autocomplete=s?"new-password":"current-password";document.getElementById("auth-submit").textContent=s?"Criar conta":"Entrar";document.getElementById("auth-login-tab").classList.toggle("active",!s);document.getElementById("auth-signup-tab").classList.toggle("active",s);document.getElementById("auth-feedback").textContent=""}
 function handleAccountButton(){if(currentUser){if(!confirm("Deseja sair da sua conta?"))return;supabaseClient.auth.signOut().then(({error})=>{if(error){showToast("Não foi possível sair da conta.","error");return}currentUser=null;updateAccountButton();showToast("Você saiu da sua conta.")})}else openAuthModal()}
 function savePendingCartAction(id,variant){try{sessionStorage.setItem("bigode-pending-cart-action",JSON.stringify({id,variant:variant||null}))}catch(e){}}
 function resumePendingCartAction(){let p=null;try{p=JSON.parse(sessionStorage.getItem("bigode-pending-cart-action")||"null")}catch(e){}if(!p||!currentUser)return;try{sessionStorage.removeItem("bigode-pending-cart-action")}catch(e){}closeAuthModal();addToCart(p.id,p.variant,true)}
-async function initializeSupabaseAuth(){try{if(!window.supabase||!window.supabase.createClient)throw new Error("Biblioteca de autenticação indisponível.");supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;updateAccountButton();supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountButton();if(event==="SIGNED_IN"&&currentUser)setTimeout(resumePendingCartAction,0)});if(currentUser)resumePendingCartAction()}catch(error){console.error("Falha ao iniciar autenticação:",error);showToast("Não foi possível conectar ao sistema de contas. Atualize a página.","error")}}
+async function initializeSupabaseAuth(){try{if(!window.supabase||!window.supabase.createClient)throw new Error("Biblioteca de autenticação indisponível.");supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;updateAccountButton();supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountButton();setTimeout(()=>refreshUserAccess(),0);if(event==="SIGNED_IN"&&currentUser)setTimeout(resumePendingCartAction,0)});await refreshUserAccess();if(currentUser)resumePendingCartAction()}catch(error){console.error("Falha ao iniciar autenticação:",error);showToast("Não foi possível conectar ao sistema de contas. Atualize a página.","error")}}
 document.getElementById("auth-form").addEventListener("submit",async event=>{event.preventDefault();if(!supabaseClient){showToast("O sistema de contas ainda está carregando. Tente novamente.","error");return}const email=document.getElementById("auth-email").value.trim(),password=document.getElementById("auth-password").value,name=document.getElementById("auth-name").value.trim(),feedback=document.getElementById("auth-feedback"),submit=document.getElementById("auth-submit");if(authMode==="signup"&&!name){feedback.textContent="Informe seu nome completo.";return}submit.disabled=true;submit.textContent="Aguarde...";feedback.textContent="";try{if(authMode==="signup"){const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:window.location.origin+window.location.pathname}});if(error)throw error;if(data.session){currentUser=data.user;updateAccountButton();closeAuthModal();showToast("Conta criada com sucesso!");resumePendingCartAction()}else{feedback.textContent="Cadastro iniciado! Confira seu e-mail e confirme o endereço para ativar a conta. Depois, volte ao site e entre."}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;updateAccountButton();closeAuthModal();showToast("Login realizado com sucesso!");resumePendingCartAction()}}catch(error){feedback.textContent=error.message||"Não foi possível concluir. Confira os dados e tente novamente."}finally{submit.disabled=false;submit.textContent=authMode==="signup"?"Criar conta":"Entrar"}});
 document.getElementById("auth-overlay").addEventListener("click",event=>{if(event.target.id==="auth-overlay")closeAuthModal()});
 initializeSupabaseAuth();
@@ -867,7 +867,7 @@ function getFilteredProducts(){
 function createProductCard(product){
  const brandSeal=createBrandSeal(product.brand);
  const priceText=getProductPriceText(product);
- const addDisabled=isUnknownPrice(product)&&!product.customCover;
+ const addDisabled=(isUnknownPrice(product)&&!product.customCover)||product.outOfStock;
  const imageHTML=product.customCover||!product.photo
   ?`<span class="fallback">${product.image}</span>`
   :`<img src="${product.photo}" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.closest('.product').remove()">`;
@@ -879,7 +879,7 @@ function createProductCard(product){
    <p class="warranty">🛡️ ${escapeHtml(product.warranty)}</p>
    <div class="product-buttons">
     <button class="product-info-button" type="button" onclick="showProductInfo(${product.id})">Informações</button>
-    <button class="add" type="button" ${addDisabled?"disabled":""} onclick="${product.customCover?`showProductInfo(${product.id})`:`addToCart(${product.id})`}">${addDisabled?"Indisponível":"+ Adicionar"}</button>
+    <button class="add" type="button" ${addDisabled?"disabled":""} onclick="${product.customCover?`showProductInfo(${product.id})`:`addToCart(${product.id})`}">${product.outOfStock?"Sem estoque":addDisabled?"Indisponível":"+ Adicionar"}</button>
    </div>
   </div>
  </div>`;
@@ -1236,6 +1236,7 @@ function openCart(){updateGreeting();renderCart();document.getElementById("cart-
 function closeCart(){document.getElementById("cart-panel").classList.remove("open");document.getElementById("cart-overlay").classList.remove("open");document.body.style.overflow=""}
 function addToCart(id,variant=null,skipAuth=false){
  const product=productsList.find(p=>p.id===id);if(!product)return;
+ if(product.outOfStock){showToast("Este produto está sem estoque no momento.","error");return}
  if(!currentUser&&!skipAuth){savePendingCartAction(id,variant);openAuthModal();showToast("Entre ou crie uma conta para adicionar produtos.","error");return;}
  if(product.customCover&&!variant){showProductInfo(id);return}
  if(isUnknownPrice(product)){showToast("O preço deste produto ainda será definido.","error");return}
@@ -1381,6 +1382,131 @@ Por favor, entre em contato com o cliente para confirmar os produtos e combinar 
 
 Pedido enviado pelo site!`;
  window.location.href="https://wa.me/"+STORE_WHATSAPP+"?text="+encodeURIComponent(mensagem);
+}
+
+
+/* FUNCIONALIDADES DAS ÁREAS DE CONTA */
+let isAdmin=false;
+function closeDashboards(){document.getElementById("customer-dashboard").classList.remove("open");document.getElementById("admin-dashboard").classList.remove("open")}
+function showDashboard(which){
+ if(!currentUser){openAuthModal();showToast("Entre na sua conta para acessar esta área.","error");return}
+ closeDashboards();
+ const section=document.getElementById(which==="admin"?"admin-dashboard":"customer-dashboard");
+ if(which==="admin"&&!isAdmin){showToast("Área exclusiva da administração.","error");return}
+ section.classList.add("open");section.scrollIntoView({behavior:"smooth",block:"start"});
+ if(which==="admin")loadAdminDashboard("orders");else loadCustomerDashboard("orders");
+}
+async function refreshUserAccess(){
+ isAdmin=false;
+ if(currentUser&&supabaseClient){
+  try{const r=await supabaseClient.from("admins").select("user_id").eq("user_id",currentUser.id).maybeSingle();isAdmin=!!(r.data&&!r.error)}catch(e){console.warn(e)}
+ }
+ const m=document.getElementById("my-area-button"),a=document.getElementById("admin-area-button");
+ if(m)m.classList.toggle("visible",!!currentUser);if(a)a.classList.toggle("visible",!!currentUser&&isAdmin);
+ if(!currentUser)closeDashboards();
+ await syncProductsFromDatabase();
+}
+async function syncProductsFromDatabase(){
+ if(!supabaseClient||typeof defaultProductsList==="undefined")return;
+ try{
+  const r=await supabaseClient.from("products").select("catalog_id,name,price,image_url,brand,warranty,active,out_of_stock,options,product_type,starting_price").eq("active",true);
+  if(r.error)throw r.error;
+  const rows=new Map((r.data||[]).map(x=>[Number(x.catalog_id),x]));
+  const next=defaultProductsList.filter(p=>rows.has(Number(p.id))).map(base=>{
+   const row=rows.get(Number(base.id)),p=Object.assign({},base);
+   p.name=row.name;p.price=row.price===null?null:Number(row.price);p.photo=row.image_url||p.photo;
+   p.brand=row.brand||p.brand;p.warranty=row.warranty||p.warranty;p.outOfStock=!!row.out_of_stock;p.startingPrice=!!row.starting_price;
+   if(row.product_type==="variants"&&Array.isArray(row.options?.variants))p.options=row.options.variants;
+   if(row.product_type==="screen_protector"){p.screenFilmType=row.options?.film_type;p.screenFilmBundlePrice=Number(row.options?.bundle_price)}
+   return p;
+  });
+  productsList.splice(0,productsList.length,...next);
+  if(typeof renderProducts==="function")renderProducts();
+ }catch(e){console.error("Falha ao sincronizar catálogo:",e)}
+}
+function orderStatusName(s){return({pending:"Aguardando confirmação",in_progress:"Em andamento",delivered:"Concluída",cancelled:"Cancelada"})[s]||s}
+function orderStatusClass(s){return s==="delivered"?"delivered":s==="cancelled"?"cancelled":s==="in_progress"?"in_progress":"pending"}
+function readOrderNotes(v){try{return typeof v==="string"?JSON.parse(v||"{}"):(v||{})}catch(e){return{}}}
+function displayDate(v){return new Date(v).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}
+function orderItemsHtml(items){
+ if(!items||!items.length)return "<p class='dashboard-muted'>Itens não disponíveis.</p>";
+ return "<div class='dashboard-order-items'>"+items.map(i=>{
+  const o=i.selected_options||{};let extra="";
+  if(o.model)extra+=" — "+escapeHtml(o.model);if(o.color)extra+=" / "+escapeHtml(o.color);if(o.label)extra+=" — "+escapeHtml(o.label);
+  return "<p>"+Number(i.quantity)+"× "+escapeHtml(i.product_name)+extra+" · "+money(Number(i.unit_price)*Number(i.quantity))+"</p>";
+ }).join("")+"</div>";
+}
+async function loadCustomerDashboard(tab){
+ if(!currentUser||!supabaseClient)return;
+ const a=document.getElementById("customer-orders-tab"),b=document.getElementById("customer-points-tab");
+ a.classList.toggle("active",tab==="orders");b.classList.toggle("active",tab==="points");
+ const area=document.getElementById("customer-dashboard-content");area.innerHTML="<p class='dashboard-empty'>Carregando...</p>";
+ if(tab==="orders"){
+  const r=await supabaseClient.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+  if(r.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar suas compras.</p>";return}
+  if(!r.data?.length){area.innerHTML="<p class='dashboard-empty'>Você ainda não fez nenhuma encomenda.</p>";return}
+  const ids=r.data.map(o=>o.id),ir=await supabaseClient.from("order_items").select("*").in("order_id",ids),items=ir.data||[];
+  area.innerHTML=r.data.map(o=>{
+   const n=readOrderNotes(o.notes),list=items.filter(i=>i.order_id===o.id);
+   return "<article class='dashboard-card'><div class='dashboard-heading'><div><h3>Pedido #"+o.id.slice(0,8).toUpperCase()+"</h3><p class='dashboard-muted'>"+displayDate(o.created_at)+"</p></div><span class='dashboard-status "+orderStatusClass(o.status)+"'>"+orderStatusName(o.status)+"</span></div><p><strong>Total estimado:</strong> "+money(o.total)+"</p><p class='dashboard-muted'>"+escapeHtml(n.price_notice||"A loja confirmará os valores e a disponibilidade.")+"</p>"+orderItemsHtml(list)+"</article>";
+  }).join("");
+ }else{
+  const [ar,lr]=await Promise.all([
+   supabaseClient.from("loyalty_accounts").select("points,spend_remainder").eq("user_id",currentUser.id).maybeSingle(),
+   supabaseClient.from("loyalty_ledger").select("points_change,description,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50)
+  ]);
+  if(ar.error||lr.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar seus pontos.</p>";return}
+  const points=ar.data?.points||0,ledger=lr.data||[];
+  area.innerHTML="<article class='dashboard-card'><p class='dashboard-muted'>Seu saldo atual</p><div class='dashboard-points'>"+points+" pontos</div><p class='dashboard-muted'>Você ganha 1 ponto a cada R$ 10,00 em compras concluídas. Os pontos são creditados quando a loja marca o pedido como concluído.</p></article><article class='dashboard-card'><h3>Extrato de pontos</h3>"+(ledger.length?ledger.map(x=>"<div class='dashboard-ledger'><span>"+escapeHtml(x.description)+"<br><small class='dashboard-muted'>"+displayDate(x.created_at)+"</small></span><strong class='"+(x.points_change>=0?"plus":"minus")+"'>"+(x.points_change>0?"+":"")+x.points_change+"</strong></div>").join(""):"<p class='dashboard-empty'>Ainda não há movimentações de pontos.</p>")+"</article>";
+ }
+}
+async function loadAdminDashboard(tab){
+ if(!currentUser||!isAdmin||!supabaseClient)return;
+ document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x.dataset.adminTab===tab));
+ const area=document.getElementById("admin-dashboard-content");area.innerHTML="<p class='dashboard-empty'>Carregando...</p>";
+ const r=await supabaseClient.from("orders").select("*").order("created_at",{ascending:false}).limit(200);
+ if(r.error){area.innerHTML="<p class='dashboard-empty'>Erro ao carregar pedidos: "+escapeHtml(r.error.message)+"</p>";return}
+ const orders=r.data||[],sum=orders.reduce((n,o)=>n+Number(o.total||0),0);
+ document.getElementById("admin-dashboard-stats").innerHTML="<div class='dashboard-stat'><span>Pedidos</span><strong>"+orders.length+"</strong></div><div class='dashboard-stat'><span>Em andamento</span><strong>"+orders.filter(o=>o.status==="pending"||o.status==="in_progress").length+"</strong></div><div class='dashboard-stat'><span>Valor solicitado</span><strong style='font-size:18px'>"+money(sum)+"</strong></div>";
+ if(tab==="orders"){
+  if(!orders.length){area.innerHTML="<p class='dashboard-empty'>Ainda não há pedidos registrados.</p>";return}
+  const ids=orders.map(o=>o.id);
+  const [ir,pr]=await Promise.all([supabaseClient.from("order_items").select("*").in("order_id",ids),supabaseClient.from("profiles").select("user_id,full_name,phone")]);
+  const items=ir.data||[],profiles=pr.data||[];
+  area.innerHTML=orders.map(o=>{
+   const n=readOrderNotes(o.notes),p=profiles.find(x=>x.user_id===o.user_id)||{};
+   const name=n.customer_name||p.full_name||"Cliente";
+   return "<article class='dashboard-card'><div class='dashboard-heading'><div><h3>Pedido #"+o.id.slice(0,8).toUpperCase()+"</h3><p class='dashboard-muted'>"+displayDate(o.created_at)+" · "+escapeHtml(name)+"</p></div><span class='dashboard-status "+orderStatusClass(o.status)+"'>"+orderStatusName(o.status)+"</span></div><p><strong>Telefone:</strong> "+escapeHtml(n.customer_phone||p.phone||"Não informado")+"</p><p><strong>Endereço:</strong> "+escapeHtml(n.customer_address||"Não informado")+"</p><p><strong>Pagamento:</strong> "+escapeHtml(n.payment_method||"Não informado")+"</p><p><strong>Total:</strong> "+money(o.total)+"</p>"+orderItemsHtml(items.filter(i=>i.order_id===o.id))+"<label>Atualizar situação<select onchange='updateAdminOrderStatus("+jsArg(o.id)+",this.value)'><option value='pending' "+(o.status==="pending"?"selected":"")+">Aguardando confirmação</option><option value='in_progress' "+(o.status==="in_progress"?"selected":"")+">Em andamento</option><option value='delivered' "+(o.status==="delivered"?"selected":"")+">Concluída</option><option value='cancelled' "+(o.status==="cancelled"?"selected":"")+">Cancelada</option></select></label></article>";
+  }).join("");
+ }else if(tab==="products"){
+  const pr=await supabaseClient.from("products").select("*").order("catalog_id");
+  if(pr.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar os produtos.</p>";return}
+  area.innerHTML="<p class='dashboard-muted'>Edite o nome, o preço e a disponibilidade. As alterações são salvas no banco e atualizadas no catálogo.</p>"+(pr.data||[]).map(p=>"<article class='dashboard-card'><h3>#"+p.catalog_id+" · "+escapeHtml(p.name)+"</h3><div class='dashboard-form-row'><label>Nome<input id='pn-"+p.id+"' value='"+escapeHtml(p.name)+"'></label><label>Preço (R$)<input id='pp-"+p.id+"' type='number' min='0' step='0.01' value='"+(p.price===null?"":p.price)+"' placeholder='A definir'></label></div><div class='dashboard-checks'><label><input id='ps-"+p.id+"' type='checkbox' "+(p.out_of_stock?"checked":"")+"> Sem estoque</label><label><input id='pa-"+p.id+"' type='checkbox' "+(p.active?"checked":"")+"> Visível no catálogo</label></div><button class='dashboard-action' type='button' onclick='saveAdminProduct("+jsArg(p.id)+","+Number(p.catalog_id)+")'>Salvar produto</button></article>").join("");
+ }else if(tab==="customers"){
+  const [pr,ar]=await Promise.all([supabaseClient.from("profiles").select("user_id,full_name,phone").order("created_at",{ascending:false}),supabaseClient.from("loyalty_accounts").select("user_id,points")]);
+  if(pr.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar clientes.</p>";return}
+  area.innerHTML=(pr.data||[]).length?pr.data.map(p=>"<article class='dashboard-card'><h3>"+escapeHtml(p.full_name||"Cliente sem nome")+"</h3><p><strong>Telefone:</strong> "+escapeHtml(p.phone||"Não informado")+"</p><p class='dashboard-muted'>"+p.user_id+"</p><p><strong>Pontos:</strong> "+Number((ar.data||[]).find(x=>x.user_id===p.user_id)?.points||0)+"</p></article>").join(""):"<p class='dashboard-empty'>Nenhum cliente cadastrado.</p>";
+ }else if(tab==="points"){
+  const [ar,pr]=await Promise.all([supabaseClient.from("loyalty_accounts").select("user_id,points,spend_remainder").order("points",{ascending:false}),supabaseClient.from("profiles").select("user_id,full_name")]);
+  if(ar.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível consultar os pontos.</p>";return}
+  area.innerHTML=(ar.data||[]).length?ar.data.map(a=>"<article class='dashboard-card'><h3>"+escapeHtml((pr.data||[]).find(x=>x.user_id===a.user_id)?.full_name||"Cliente")+"</h3><div class='dashboard-points'>"+a.points+" pontos</div><p class='dashboard-muted'>Saldo parcial de compras: "+money(a.spend_remainder||0)+"</p></article>").join(""):"<p class='dashboard-empty'>Ainda não há carteiras de pontos.</p>";
+ }
+}
+async function updateAdminOrderStatus(id,status){
+ if(!isAdmin)return;
+ const r=await supabaseClient.from("orders").update({status:status}).eq("id",id);
+ if(r.error){showToast("Erro ao atualizar pedido: "+r.error.message,"error");return}
+ showToast(status==="delivered"?"Pedido concluído. Pontos creditados quando aplicável.":"Situação do pedido atualizada.");
+ loadAdminDashboard("orders");
+}
+async function saveAdminProduct(id,catalogId){
+ if(!isAdmin)return;
+ const name=document.getElementById("pn-"+id).value.trim(),v=document.getElementById("pp-"+id).value.trim();
+ const price=v===""?null:Number(v),out=document.getElementById("ps-"+id).checked,active=document.getElementById("pa-"+id).checked;
+ if(!name||(price!==null&&(!Number.isFinite(price)||price<0))){showToast("Confira nome e preço.","error");return}
+ const r=await supabaseClient.from("products").update({name:name,price:price,out_of_stock:out,active:active}).eq("id",id);
+ if(r.error){showToast("Não foi possível salvar: "+r.error.message,"error");return}
+ await syncProductsFromDatabase();showToast("Produto atualizado.");loadAdminDashboard("products");
 }
 
 /* TECLADO E INICIALIZAÇÃO */
