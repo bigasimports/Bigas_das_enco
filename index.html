@@ -444,7 +444,7 @@ body.admin-mode .product-buttons .add,body.admin-mode .product-info-add,body.adm
 <section class="dashboard-section" id="admin-dashboard">
  <div class="dashboard-heading"><div><h2>Painel administrativo</h2><p>Pedidos, produtos, clientes e fidelidade.</p></div><button class="dashboard-close" type="button" onclick="closeDashboards()">Fechar</button></div>
  <div id="admin-dashboard-stats" class="dashboard-grid"></div>
- <div class="dashboard-tabs"><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button><button data-admin-tab="rewards" type="button" onclick="loadAdminDashboard('rewards')">Recompensas</button><button data-admin-tab="redemptions" type="button" onclick="loadAdminDashboard('redemptions')">Resgates</button></div>
+ <div class="dashboard-tabs"><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button></div>
  <div id="admin-dashboard-content"><p class="dashboard-empty">Carregando...</p></div>
 </section>
 
@@ -1393,6 +1393,7 @@ function clearCartRedeem(){cartRedeemPoints=0;cartRedeemOpen=false;renderCart()}
 function renderCartLoyalty(){const area=document.getElementById('cart-loyalty-area');if(!area)return;if(!cartLoyaltyLoaded||cartLoyaltyPoints<2){area.innerHTML='';return}const max=getMaxRedeemPoints();let controls='';if(cartRedeemOpen){controls=max>=2?'<div class="cart-loyalty-controls"><p style="font-size:12px;text-align:center">Arraste para escolher seu desconto</p><div class="cart-loyalty-value">'+cartRedeemPoints+' ponto(s) = '+money(cartRedeemPoints)+'</div><input aria-label="Quantidade de pontos para desconto" type="range" min="2" max="'+max+'" step="1" value="'+Math.max(2,Math.min(max,cartRedeemPoints||2))+'" oninput="setCartRedeemPoints(this.value)"><div class="cart-loyalty-scale"><span>2 pontos · R$ 2,00</span><span>'+max+' pontos · '+money(max)+'</span></div><button class="cart-loyalty-remove" type="button" onclick="clearCartRedeem()">Não usar pontos neste pedido</button></div>':'<p class="cart-loyalty-hint">Seu saldo é de '+cartLoyaltyPoints+' pontos, mas o desconto não pode ultrapassar o valor dos produtos. Adicione mais itens para usar seus pontos.</p>'}area.innerHTML='<section class="cart-loyalty-box"><div class="cart-loyalty-top"><strong>🎁 Resgatar desconto</strong><span>'+cartLoyaltyPoints+' pontos disponíveis</span></div><button class="cart-loyalty-toggle" type="button" onclick="toggleCartRedeem()">'+(cartRedeemOpen?'Fechar opções':cartRedeemPoints?'Alterar desconto':'Usar meus pontos')+'</button>'+controls+'<p class="cart-loyalty-hint">Cada ponto vale R$ 1,00. Resgate mínimo: 2 pontos. O desconto será validado ao registrar o pedido.</p></section>'}
 /* ATUALIZAR CARRINHO */
 function renderCart(){
+ if(cartRedeemPoints>getMaxRedeemPoints())cartRedeemPoints=getMaxRedeemPoints();if(cartRedeemPoints<2)cartRedeemPoints=0;
  const area=document.getElementById("cart-items"),count=cart.reduce((sum,item)=>sum+item.quantity,0);
  document.getElementById("cart-badge").textContent=count>0?count:"";
  document.getElementById("cart-items-count").textContent=`${count} ${count===1?"item":"itens"}`;
@@ -1456,7 +1457,7 @@ async function sendOrder(){
  if(!nome||!telefone||!endereco){showToast("Preencha todos os seus dados antes de continuar.","error");return}
  const payment=getPaymentInformation();if(!payment)return;
  if(!currentUser||!supabaseClient){openAuthModal();showToast("Entre na sua conta para registrar a encomenda.","error");return}
- const total=getOrderTotal();
+ const total=getOrderTotal(),pointsUsed=cartRedeemPoints;
  const orderItems=cart.map(item=>({catalog_id:item.id,quantity:item.quantity,selected_options:item.customCover?{model:item.model,color:item.color}:item.screenProtector?{model:item.model,filmType:item.filmType,bundle:item.bundle,coverColor:item.coverColor||""}:item.label?{label:item.label}:{}}));
  const sendButton=document.querySelector(".confirm");sendButton.disabled=true;sendButton.textContent="Registrando encomenda...";
  let orderId;
@@ -1489,7 +1490,7 @@ Garantia: ${item.warranty||"Não informada"}
 `;
  });
  mensagem+=`
-🧾 CÓDIGO DA SOLICITAÇÃO: ${orderId}\n\n🧾 SUBTOTAL DOS PRODUTOS: ${money(getOrderSubtotal())}\n${cartRedeemPoints>0?`🎁 DESCONTO: -${cartRedeemPoints} pontos (${money(cartRedeemPoints)})\n`:""}\n💰 TOTAL ESTIMADO: ${money(total)}
+🧾 CÓDIGO DA SOLICITAÇÃO: ${orderId}\n\n🧾 SUBTOTAL DOS PRODUTOS: ${money(getOrderSubtotal())}\n${pointsUsed>0?`🎁 DESCONTO: -${pointsUsed} pontos (${money(pointsUsed)})\n`:""}\n💰 TOTAL ESTIMADO: ${money(total)}
 
 💳 FORMA DE PAGAMENTO: ${payment.method}
 ${payment.description}
@@ -1561,41 +1562,14 @@ function orderItemsHtml(items){
 }
 async function loadCustomerDashboard(tab){
  if(!currentUser||!supabaseClient)return;
- const a=document.getElementById("customer-orders-tab"),b=document.getElementById("customer-points-tab");
- a.classList.toggle("active",tab==="orders");b.classList.toggle("active",tab==="points");
- const area=document.getElementById("customer-dashboard-content");area.innerHTML="<p class='dashboard-empty'>Carregando...</p>";
- if(tab==="orders"){
-  const r=await supabaseClient.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
-  if(r.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar suas compras.</p>";return}
-  if(!r.data?.length){area.innerHTML="<p class='dashboard-empty'>Você ainda não fez nenhuma encomenda.</p>";return}
-  const ids=r.data.map(o=>o.id),ir=await supabaseClient.from("order_items").select("*").in("order_id",ids),items=ir.data||[];
-  area.innerHTML=r.data.map(o=>{
-   const n=readOrderNotes(o.notes),list=items.filter(i=>i.order_id===o.id);
-   return "<article class='dashboard-card'><div class='dashboard-heading'><div><h3>Pedido #"+o.id.slice(0,8).toUpperCase()+"</h3><p class='dashboard-muted'>"+displayDate(o.created_at)+"</p></div><span class='dashboard-status "+orderStatusClass(o.status)+"'>"+orderStatusName(o.status)+"</span></div><p><strong>Total estimado:</strong> "+money(o.total)+"</p><p class='dashboard-muted'>"+escapeHtml(n.price_notice||"A loja confirmará os valores e a disponibilidade.")+"</p>"+orderItemsHtml(list)+"</article>";
-  }).join("");
+ const a=document.getElementById('customer-orders-tab'),b=document.getElementById('customer-points-tab');a.classList.toggle('active',tab==='orders');b.classList.toggle('active',tab==='points');
+ const area=document.getElementById('customer-dashboard-content');area.innerHTML='<p class="dashboard-empty">Carregando...</p>';
+ if(tab==='orders'){
+  const r=await supabaseClient.from('orders').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});if(r.error){area.innerHTML='<p class="dashboard-empty">Não foi possível carregar suas compras.</p>';return}if(!r.data?.length){area.innerHTML='<p class="dashboard-empty">Você ainda não fez nenhuma encomenda.</p>';return}const ids=r.data.map(o=>o.id),ir=await supabaseClient.from('order_items').select('*').in('order_id',ids),items=ir.data||[];area.innerHTML=r.data.map(o=>{const n=readOrderNotes(o.notes),list=items.filter(i=>i.order_id===o.id);return '<article class="dashboard-card"><div class="dashboard-heading"><div><h3>Pedido #'+o.id.slice(0,8).toUpperCase()+'</h3><p class="dashboard-muted">'+displayDate(o.created_at)+'</p></div><span class="dashboard-status '+orderStatusClass(o.status)+'">'+orderStatusName(o.status)+'</span></div><p><strong>Total estimado:</strong> '+money(o.total)+'</p>'+(Number(o.points_redeemed||0)>0?'<p class="dashboard-muted">Desconto usado: '+Number(o.points_redeemed)+' pontos ('+money(o.points_discount)+')</p>':'')+'<p class="dashboard-muted">'+escapeHtml(n.price_notice||'A loja confirmará os valores e a disponibilidade.')+'</p>'+orderItemsHtml(list)+'</article>'}).join('');
  }else{
-  const [ar,lr,wr,rr]=await Promise.all([
-   supabaseClient.from("loyalty_accounts").select("points,spend_remainder").eq("user_id",currentUser.id).maybeSingle(),
-   supabaseClient.from("loyalty_ledger").select("points_change,description,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50),
-   supabaseClient.from("rewards").select("id,name,description,image_url,points_cost").eq("active",true).order("points_cost"),
-   supabaseClient.from("redemption_requests").select("id,reward_name,points_cost,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30)
-  ]);
-  if(ar.error||lr.error||wr.error||rr.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar seus pontos e recompensas.</p>";return}
-  const points=ar.data?.points||0,ledger=lr.data||[],rewards=wr.data||[],requests=rr.data||[];
-  const reserved=requests.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.points_cost),0),available=Math.max(0,points-reserved);
-  const rewardHtml=rewards.length?rewards.map(x=>"<article class='loyalty-reward'>"+(x.image_url?"<img src='"+escapeHtml(x.image_url)+"' alt='"+escapeHtml(x.name)+"' style='width:100%;height:105px;object-fit:contain;border-radius:9px;margin-bottom:9px'>":"")+"<h3>"+escapeHtml(x.name)+"</h3><p>"+escapeHtml(x.description||"Recompensa disponível para troca.")+"</p><div class='loyalty-reward-cost'>"+Number(x.points_cost)+" pontos</div><button type='button' "+(available<Number(x.points_cost)?"disabled":"")+" onclick='requestRewardRedemption("+jsArg(x.id)+")'>"+(available<Number(x.points_cost)?"Pontos insuficientes":"Solicitar resgate")+"</button></article>").join(""):"<p class='dashboard-empty'>Ainda não há recompensas cadastradas. Volte em breve!</p>";
-  const requestHtml=requests.length?requests.map(x=>"<div class='dashboard-ledger'><span><strong>"+escapeHtml(x.reward_name)+"</strong><br><small class='dashboard-muted'>"+displayDate(x.created_at)+" · "+({pending:"Aguardando análise",approved:"Aprovado",rejected:"Recusado"}[x.status]||x.status)+"</small></span><strong>"+Number(x.points_cost)+" pts</strong></div>").join(""):"<p class='dashboard-empty'>Você ainda não solicitou nenhum resgate.</p>";
-  area.innerHTML="<article class='dashboard-card'><p class='dashboard-muted'>Seu saldo de pontos</p><div class='dashboard-points'>"+points+" pontos</div><p class='dashboard-muted'>Disponíveis para novos resgates: <strong>"+available+"</strong>"+(reserved?" · "+reserved+" reservados em solicitações pendentes":"")+"</p><p class='dashboard-muted'>Você ganha 1 ponto a cada R$ 10 completos em compras. Os pontos só entram após a loja confirmar a entrega.</p></article><h3 style='margin:18px 0 8px'>Trocar pontos por recompensas</h3><div class='loyalty-reward-grid'>"+rewardHtml+"</div><article class='dashboard-card'><h3>Meus pedidos de resgate</h3>"+requestHtml+"</article><article class='dashboard-card'><h3>Extrato de pontos</h3>"+(ledger.length?ledger.map(x=>"<div class='dashboard-ledger'><span>"+escapeHtml(x.description)+"<br><small class='dashboard-muted'>"+displayDate(x.created_at)+"</small></span><strong class='"+(x.points_change>=0?"plus":"minus")+"'>"+(x.points_change>0?"+":"")+x.points_change+"</strong></div>").join(""):"<p class='dashboard-empty'>Ainda não há movimentações de pontos.</p>")+"</article>";
+  const [ar,lr]=await Promise.all([supabaseClient.from('loyalty_accounts').select('points,spend_remainder').eq('user_id',currentUser.id).maybeSingle(),supabaseClient.from('loyalty_ledger').select('points_change,description,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50)]);if(ar.error||lr.error){area.innerHTML='<p class="dashboard-empty">Não foi possível carregar seu saldo de pontos.</p>';return}const points=Number(ar.data?.points||0),ledger=lr.data||[];area.innerHTML='<article class="dashboard-card"><p class="dashboard-muted">Seu saldo de pontos</p><div class="dashboard-points">'+points+' pontos</div><p class="dashboard-muted">Cada ponto vale R$ 1,00 em desconto no carrinho. O resgate mínimo é de 2 pontos.</p><p class="dashboard-muted">Você ganha 1 ponto a cada R$ 10,00 completos em compras, calculados sobre o valor dos produtos após descontos. Os pontos só entram após a loja confirmar a entrega.</p></article><article class="dashboard-card"><h3>Extrato de pontos</h3>'+(ledger.length?ledger.map(x=>'<div class="dashboard-ledger"><span>'+escapeHtml(x.description)+'<br><small class="dashboard-muted">'+displayDate(x.created_at)+'</small></span><strong class="'+(x.points_change>=0?'plus':'minus')+'">'+(x.points_change>0?'+':'')+x.points_change+'</strong></div>').join(''):'<p class="dashboard-empty">Ainda não há movimentações de pontos.</p>')+'</article>';
  }
 }
-async function requestRewardRedemption(id){
- if(!currentUser||!supabaseClient)return;
- const r=await supabaseClient.rpc("request_reward_redemption",{p_reward_id:id});
- if(r.error){showToast(r.error.message||"Não foi possível solicitar o resgate.","error");return}
- showToast("Solicitação enviada! Aguarde a análise da loja.");
- loadCustomerDashboard("points");
-}
-function redemptionStatusName(status){return({pending:"Aguardando análise",approved:"Aprovado",rejected:"Recusado"})[status]||status}
 async function loadAdminDashboard(tab){
  if(!currentUser||!isAdmin||!supabaseClient)return;
  document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x.dataset.adminTab===tab));
