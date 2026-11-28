@@ -571,8 +571,13 @@ function showAuthPanel(id){
 function returnToAuthForm(){showAuthPanel("auth-form");document.getElementById("auth-feedback").textContent="";document.getElementById("auth-otp-feedback").textContent="";document.getElementById("auth-recovery-feedback").textContent="";document.getElementById("auth-new-password-feedback").textContent=""}
 async function resendAuthCode(){
  const feedback=document.getElementById("auth-otp-feedback");feedback.textContent="Enviando...";
- try{const {error}=await supabaseClient.auth.resend({type:authOtpPurpose==="signup"?"signup":"email_change",email:authPendingEmail});if(error)throw error;feedback.textContent="Se o endereço puder receber a confirmação, um novo e-mail será enviado."}
- catch(e){feedback.textContent=e.message||"Não foi possível reenviar o código."}
+ try{
+  const result=authOtpPurpose==="signup"
+   ?await supabaseClient.auth.resend({type:"signup",email:authPendingEmail})
+   :await supabaseClient.auth.resetPasswordForEmail(authPendingEmail);
+  if(result.error)throw result.error;
+  feedback.textContent="Se o endereço puder receber a mensagem, um novo código será enviado.";
+ }catch(e){feedback.textContent=e.message||"Não foi possível reenviar o código."}
 }
 async function startPasswordRecovery(){
  const email=document.getElementById("auth-email").value.trim(),feedback=document.getElementById("auth-feedback");
