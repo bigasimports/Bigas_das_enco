@@ -797,6 +797,32 @@ body[data-theme="light"] .category-shortcut-count{color:#7d8983}
 @media(hover:hover) and (pointer:fine){.category-shortcut:not(:disabled):hover{transform:translateY(-2px);border-color:#40DCCB}}
 @media(max-width:600px){.category-shortcuts-wrap{margin-bottom:14px}.category-shortcut{min-height:41px;padding:8px 12px}}
 
+
+/* RELATORIO DE VENDAS DO CATALOGO */
+.sales-report-filter{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:8px 0 14px;padding:14px;background:#17171b;border:1px solid #38383e;border-radius:14px}
+.sales-report-filter>div:first-child strong{font-size:15px;color:#fff}
+.sales-report-dates{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.sales-report-dates label{font-size:11px;color:#bbb}
+.sales-report-dates input{min-width:130px;margin-top:5px}
+.sales-report-dates .dashboard-action{margin:5px 0;padding:11px 14px}
+.sales-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.sales-report-card{min-width:0;background:linear-gradient(145deg,#202025,#17171b);border:1px solid #3b3b43;border-radius:13px;padding:13px}
+.sales-report-card span,.sales-report-card small{display:block;color:#aaa;font-size:11px;line-height:1.5}
+.sales-report-card strong{display:block;color:#fff;font-size:23px;font-weight:900;margin:7px 0;overflow-wrap:anywhere}
+.sales-report-card strong.sales-report-money{color:#40DCCB;font-size:19px}
+.sales-report-products{margin-top:12px}
+.sales-product-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:11px 0;border-top:1px solid #38383e;font-size:12px}
+.sales-product-row span{overflow-wrap:anywhere}
+.sales-product-row strong{color:#40DCCB;white-space:nowrap}
+.sales-product-row small{grid-column:1/-1;color:#aaa}
+.sales-report-disclaimer{font-size:11px;line-height:1.6;color:#aaa;margin:12px 2px}
+body[data-theme="light"] .sales-report-filter{background:#f6f6f6;border-color:#ddd}
+body[data-theme="light"] .sales-report-filter>div:first-child strong{color:#222}
+body[data-theme="light"] .sales-report-card{background:#fff;border-color:#ddd}
+body[data-theme="light"] .sales-report-card strong{color:#222}
+body[data-theme="light"] .sales-report-card strong.sales-report-money{color:#087f70}
+body[data-theme="light"] .sales-product-row{border-color:#ddd}
+@media(max-width:520px){.sales-report-filter{align-items:stretch}.sales-report-dates{display:grid;grid-template-columns:1fr 1fr;width:100%}.sales-report-dates input{min-width:0}.sales-report-dates .dashboard-action{grid-column:1/-1;width:100%}.sales-report-grid{grid-template-columns:1fr 1fr}.sales-report-card{padding:11px}.sales-report-card strong{font-size:20px}}
 </style>
 </head>
 <body data-theme="dark">
@@ -831,7 +857,7 @@ body[data-theme="light"] .category-shortcut-count{color:#7d8983}
 <section class="dashboard-section" id="admin-dashboard">
  <div class="dashboard-heading"><div><h2>Painel administrativo</h2><p>Pedidos, produtos, clientes e fidelidade.</p></div><button class="dashboard-close" type="button" onclick="closeDashboards()">Fechar</button></div>
  <div id="admin-dashboard-stats" class="dashboard-grid"></div>
- <div class="dashboard-tabs"><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button><button data-admin-tab="reviews" type="button" onclick="loadAdminDashboard('reviews')">Avaliações</button></div>
+ <div class="dashboard-tabs"><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button><button data-admin-tab="reports" type="button" onclick="loadAdminDashboard('reports')">Relatórios</button><button data-admin-tab="reviews" type="button" onclick="loadAdminDashboard('reviews')">Avaliações</button></div>
  <div id="admin-dashboard-content"><p class="dashboard-empty">Carregando...</p></div>
 </section>
 
@@ -2009,10 +2035,74 @@ async function loadPublicReviews(){
  area.innerHTML="<div class='reviews-summary'><strong>"+average.toFixed(1).replace(".",",")+"</strong><span>★★★★★</span><small>média de "+rows.length+" "+(rows.length===1?"avaliação recente":"avaliações recentes")+"</small></div><div class='reviews-cards'>"+rows.map(x=>"<article class='review-card'><div class='review-stars'>"+("★".repeat(Number(x.rating))+"☆".repeat(5-Number(x.rating)))+"</div><p>"+escapeHtml(x.comment)+"</p><div class='review-card-foot'><span>Compra verificada</span><time>"+displayDate(x.created_at)+"</time></div></article>").join("")+"</div>";
 }
 
+
+function adminReportDateValue(date){
+ const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
+ return y+"-"+m+"-"+d;
+}
+async function loadAdminSalesReport(){
+ if(!currentUser||!isAdmin||!supabaseClient)return;
+ const area=document.getElementById("admin-dashboard-content");
+ const now=new Date(),today=adminReportDateValue(now);
+ const firstDay=adminReportDateValue(new Date(now.getFullYear(),now.getMonth(),1));
+ const start=document.getElementById("sales-report-start")?.value||firstDay;
+ const end=document.getElementById("sales-report-end")?.value||today;
+ if(start>end){area.innerHTML="<p class='dashboard-empty'>Confira o período selecionado.</p>";return}
+ area.innerHTML="<p class='dashboard-empty'>Calculando os resultados...</p>";
+ const fromISO=new Date(start+"T00:00:00-03:00").toISOString();
+ const until=new Date(end+"T00:00:00-03:00");until.setUTCDate(until.getUTCDate()+1);
+ const toISO=until.toISOString();
+ const result=await supabaseClient.from("orders").select("id,status,total,created_at",{count:"exact"}).gte("created_at",fromISO).lt("created_at",toISO).order("created_at",{ascending:false}).limit(1000);
+ if(result.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível gerar o relatório: "+escapeHtml(result.error.message)+"</p>";return}
+ const rows=result.data||[];
+ const pending=rows.filter(o=>o.status==="pending");
+ const confirmed=rows.filter(o=>o.status==="in_progress"||o.status==="delivered");
+ const delivered=rows.filter(o=>o.status==="delivered");
+ const cancelled=rows.filter(o=>o.status==="cancelled");
+ const sum=list=>list.reduce((total,o)=>total+Number(o.total||0),0);
+ const confirmedValue=sum(confirmed),realized=sum(delivered);
+ document.getElementById("admin-dashboard-stats").innerHTML=
+  "<div class='dashboard-stat'><span>Solicitações no período</span><strong>"+Number(result.count??rows.length)+"</strong></div>"+
+  "<div class='dashboard-stat'><span>Vendas confirmadas</span><strong>"+confirmed.length+"</strong></div>"+
+  "<div class='dashboard-stat'><span>Faturamento entregue</span><strong style='font-size:18px'>"+money(realized)+"</strong></div>";
+ const deliveredIds=delivered.map(o=>o.id);
+ let topProducts=[];
+ if(deliveredIds.length){
+  const ir=await supabaseClient.from("order_items").select("order_id,product_name,quantity,unit_price").in("order_id",deliveredIds).limit(5000);
+  if(ir.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível detalhar os produtos: "+escapeHtml(ir.error.message)+"</p>";return}
+  const grouped={};
+  (ir.data||[]).forEach(item=>{
+   const key=item.product_name||"Produto sem nome";
+   if(!grouped[key])grouped[key]={name:key,quantity:0,total:0};
+   grouped[key].quantity+=Number(item.quantity||0);
+   grouped[key].total+=Number(item.quantity||0)*Number(item.unit_price||0);
+  });
+  topProducts=Object.values(grouped).sort((a,b)=>b.quantity-a.quantity).slice(0,8);
+ }
+ const cards=[
+  ["Solicitações recebidas",rows.length,"Todos os pedidos enviados pelo catálogo"],
+  ["Aguardando confirmação",pending.length,"Dependem do atendimento da loja"],
+  ["Vendas confirmadas",confirmed.length,"Em andamento ou já entregues"],
+  ["Valor confirmado",money(confirmedValue),"Pedidos em andamento e entregues"],
+  ["Entregas concluídas",delivered.length,"Marcados como entregues"],
+  ["Faturamento realizado",money(realized),"Somente pedidos entregues"],
+  ["Cancelamentos",cancelled.length,"Não entram no faturamento"]
+ ];
+ const cardsHtml=cards.map((x,i)=>"<article class='sales-report-card'><span>"+x[0]+"</span><strong class='"+(i===5?"sales-report-money":"")+"'>"+x[1]+"</strong><small>"+x[2]+"</small></article>").join("");
+ const productsHtml=topProducts.length?topProducts.map((p,i)=>"<div class='sales-product-row'><span>"+(i+1)+". "+escapeHtml(p.name)+"</span><strong>"+p.quantity+" un.</strong><small>"+money(p.total)+"</small></div>").join(""):"<p class='dashboard-empty'>Ainda não há produtos em pedidos entregues neste período.</p>";
+ area.innerHTML=
+  "<div class='sales-report-filter'><div><strong>Desempenho do catálogo</strong><p class='dashboard-muted'>Escolha o período para conferir os resultados.</p></div><div class='sales-report-dates'><label>De<input id='sales-report-start' type='date' value='"+start+"' max='"+today+"'></label><label>Até<input id='sales-report-end' type='date' value='"+end+"' max='"+today+"'></label><button class='dashboard-action' type='button' onclick='loadAdminSalesReport()'>Aplicar período</button></div></div>"+
+  "<div class='sales-report-grid'>"+cardsHtml+"</div>"+
+  "<article class='dashboard-card sales-report-products'><h3>Produtos mais vendidos</h3><p class='dashboard-muted'>Ranking calculado apenas com pedidos entregues.</p>"+productsHtml+"</article>"+
+  "<p class='sales-report-disclaimer'>Relatório das solicitações feitas pelo site. O faturamento realizado considera somente pedidos marcados como entregues no painel administrativo. Valores são os totais registrados nos pedidos.</p>"+
+  (Number(result.count||0)>rows.length?"<p class='dashboard-empty'>Mais de 1.000 pedidos neste período. Divida o intervalo para conferir tudo.</p>":"");
+}
+
 async function loadAdminDashboard(tab){
  if(!currentUser||!isAdmin||!supabaseClient)return;
  document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x.dataset.adminTab===tab));
  const area=document.getElementById("admin-dashboard-content");area.innerHTML="<p class='dashboard-empty'>Carregando...</p>";
+ if(tab==="reports"){await loadAdminSalesReport();return}
  const r=await supabaseClient.from("orders").select("*").order("created_at",{ascending:false}).limit(200);
  if(r.error){area.innerHTML="<p class='dashboard-empty'>Erro ao carregar pedidos: "+escapeHtml(r.error.message)+"</p>";return}
  const orders=(r.data||[]).filter(o=>o.status!=="cancelled"),sum=orders.reduce((n,o)=>n+Number(o.total||0),0);
