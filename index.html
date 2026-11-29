@@ -1875,12 +1875,12 @@ async function moderateCustomerReview(reviewId,approve){
 }
 async function loadPublicReviews(){
  const area=document.getElementById("public-reviews-list");if(!area||!supabaseClient)return;
- const result=await supabaseClient.from("customer_reviews").select("rating,comment,created_at").eq("approved",true).order("created_at",{ascending:false}).limit(30);
+ const result=await supabaseClient.from("customer_reviews").select("rating,comment,created_at").eq("approved",true).order("created_at",{ascending:false}).limit(6);
  if(result.error){area.innerHTML="<p class='reviews-empty'>As avaliações estarão disponíveis em breve.</p>";console.warn("Falha ao carregar avaliações:",result.error);return}
  const rows=result.data||[];
  if(!rows.length){area.innerHTML="<p class='reviews-empty'>As avaliações dos clientes aparecerão aqui após as primeiras entregas confirmadas.</p>";return}
  const average=rows.reduce((sum,x)=>sum+Number(x.rating),0)/rows.length;
- area.innerHTML="<div class='reviews-summary'><strong>"+average.toFixed(1).replace(".",",")+"</strong><span>★★★★★</span><small>média de "+rows.length+" "+(rows.length===1?"avaliação":"avaliações")+"</small></div><div class='reviews-cards'>"+rows.map(x=>"<article class='review-card'><div class='review-stars'>"+("★".repeat(Number(x.rating))+"☆".repeat(5-Number(x.rating)))+"</div><p>"+escapeHtml(x.comment)+"</p><div class='review-card-foot'><span>Compra verificada</span><time>"+displayDate(x.created_at)+"</time></div></article>").join("")+"</div>";
+ area.innerHTML="<div class='reviews-summary'><strong>"+average.toFixed(1).replace(".",",")+"</strong><span>★★★★★</span><small>média de "+rows.length+" "+(rows.length===1?"avaliação recente":"avaliações recentes")+"</small></div><div class='reviews-cards'>"+rows.map(x=>"<article class='review-card'><div class='review-stars'>"+("★".repeat(Number(x.rating))+"☆".repeat(5-Number(x.rating)))+"</div><p>"+escapeHtml(x.comment)+"</p><div class='review-card-foot'><span>Compra verificada</span><time>"+displayDate(x.created_at)+"</time></div></article>").join("")+"</div>";
 }
 
 async function loadAdminDashboard(tab){
