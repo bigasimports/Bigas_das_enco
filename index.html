@@ -644,6 +644,25 @@ body[data-theme="light"] footer p:last-child{
  footer p:last-child{margin-top:10px}
 }
 
+
+/* ETAPA 6 — MICROANIMACOES LEVES */
+.hero-content{animation:heroContentIn .65s ease-out both}
+@keyframes heroContentIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.product{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.product-image img{transition:transform .28s ease}
+.product-buttons button,.cart-action,.confirm,.back-to-cart,.footer-whatsapp{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,background-color .18s ease}
+.footer-whatsapp{display:table;margin:12px auto 0;padding:7px 13px;border:1px solid rgba(64,220,203,.28);border-radius:999px;color:#c9f8f2;background:rgba(64,220,203,.055);font-size:11px;line-height:1.5;letter-spacing:.2px;text-decoration:none;font-weight:700}
+.footer-whatsapp span{margin-left:4px;font-size:12px}
+body[data-theme="light"] .footer-whatsapp{color:#176b63;border-color:rgba(30,150,139,.28);background:rgba(64,220,203,.10)}
+@media(hover:hover) and (pointer:fine){
+ .product:hover{transform:translateY(-4px);border-color:rgba(64,220,203,.48);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+ .product:hover .product-image img{transform:scale(1.035)}
+ .product-buttons button:hover,.cart-action:hover,.confirm:hover,.back-to-cart:hover,.footer-whatsapp:hover{transform:translateY(-2px);filter:brightness(1.08)}
+}
+.product-buttons button:active,.cart-action:active,.confirm:active,.back-to-cart:active,.footer-whatsapp:active{transform:scale(.98)}
+button:focus-visible,a:focus-visible{outline:2px solid #40DCCB;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.hero-content{animation:none}}
+
 </style>
 </head>
 <body data-theme="dark">
@@ -691,7 +710,7 @@ body[data-theme="light"] footer p:last-child{
  <div class="products" id="products"></div>
 </main>
 
-<footer><h3>BIGODE DAS ENCOMENDAS</h3><p>Importações e encomendas</p><p>Atendimento pelo WhatsApp</p></footer>
+<footer><h3>BIGODE DAS ENCOMENDAS</h3><p>Importações e encomendas</p><a class="footer-whatsapp" href="https://wa.me/5538992041456" target="_blank" rel="noopener noreferrer" aria-label="Falar com a loja pelo WhatsApp">Atendimento pelo WhatsApp <span aria-hidden="true">↗</span></a></footer>
 
 <div class="product-info-overlay" id="product-info-overlay" onclick="handleProductInfoBackdrop(event)" role="dialog" aria-modal="true">
  <div class="product-info-modal">
