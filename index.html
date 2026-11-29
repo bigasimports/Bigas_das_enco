@@ -851,6 +851,7 @@ body[data-theme="light"] .sales-product-row{border-color:#ddd}
 
 <section class="dashboard-section" id="customer-dashboard">
  <div class="dashboard-heading"><div><h2>Minha conta</h2><p>Acompanhe suas encomendas e seus pontos.</p></div><button class="dashboard-close" type="button" onclick="closeDashboards()">Fechar</button></div>
+ <div id="customer-account-code" class="dashboard-card" style="margin:16px 0"><p class="dashboard-muted">Seu ID de atendimento</p><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong id="customer-code-value" style="font-size:24px;letter-spacing:1px">Carregando...</strong><button class="dashboard-action" type="button" onclick="copyCustomerCode()">Copiar ID</button></div><p class="dashboard-muted">Informe este código à loja para localizar sua conta e seus pedidos.</p></div>
  <div class="dashboard-tabs"><button id="customer-orders-tab" class="active" type="button" onclick="loadCustomerDashboard('orders')">Minhas compras</button><button id="customer-points-tab" type="button" onclick="loadCustomerDashboard('points')">Meus pontos</button></div>
  <div id="customer-dashboard-content"><p class="dashboard-empty">Carregando...</p></div>
 </section>
@@ -2003,6 +2004,9 @@ function orderItemsHtml(items){
 }
 async function loadCustomerDashboard(tab){
  if(!currentUser||!supabaseClient)return;
+ const codeResult=await supabaseClient.from('profiles').select('customer_code').eq('user_id',currentUser.id).maybeSingle();
+ const codeNode=document.getElementById('customer-code-value');
+ if(codeNode)codeNode.textContent=codeResult.data?.customer_code||'ID indisponível';
  const a=document.getElementById('customer-orders-tab'),b=document.getElementById('customer-points-tab');a.classList.toggle('active',tab==='orders');b.classList.toggle('active',tab==='points');
  const area=document.getElementById('customer-dashboard-content');area.innerHTML='<p class="dashboard-empty">Carregando...</p>';
  if(tab==='orders'){
@@ -2010,6 +2014,11 @@ async function loadCustomerDashboard(tab){
  }else{
   const [ar,lr]=await Promise.all([supabaseClient.from('loyalty_accounts').select('points,spend_remainder').eq('user_id',currentUser.id).maybeSingle(),supabaseClient.from('loyalty_ledger').select('points_change,description,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50)]);if(ar.error||lr.error){area.innerHTML='<p class="dashboard-empty">Não foi possível carregar seu saldo de pontos.</p>';return}const points=Number(ar.data?.points||0),ledger=lr.data||[];area.innerHTML='<article class="dashboard-card"><p class="dashboard-muted">Seu saldo de pontos</p><div class="dashboard-points">'+points+' pontos</div><p class="dashboard-muted">Cada ponto vale R$ 1,00 em desconto no carrinho. O resgate mínimo é de 2 pontos.</p><p class="dashboard-muted">Você ganha 1 ponto a cada R$ 10,00 completos em compras, calculados sobre o valor dos produtos após descontos. Os pontos só entram após a loja confirmar a entrega.</p></article><article class="dashboard-card"><h3>Extrato de pontos</h3>'+(ledger.length?ledger.map(x=>'<div class="dashboard-ledger"><span>'+escapeHtml(x.description)+'<br><small class="dashboard-muted">'+displayDate(x.created_at)+'</small></span><strong class="'+(x.points_change>=0?'plus':'minus')+'">'+(x.points_change>0?'+':'')+x.points_change+'</strong></div>').join(''):'<p class="dashboard-empty">Ainda não há movimentações de pontos.</p>')+'</article>';
  }
+}
+async function copyCustomerCode(){
+ const code=document.getElementById('customer-code-value')?.textContent||'';
+ if(!/^\\d{12}$/.test(code)){showToast('Seu ID ainda não está disponível.','error');return}
+ try{await navigator.clipboard.writeText(code);showToast('ID copiado!')}catch(e){showToast('Não foi possível copiar. Selecione o ID e copie manualmente.','error')}
 }
 async function submitCustomerReview(orderId){
  if(!currentUser||!supabaseClient){openAuthModal();return}
@@ -2098,6 +2107,30 @@ async function loadAdminSalesReport(){
   (Number(result.count||0)>rows.length?"<p class='dashboard-empty'>Mais de 1.000 pedidos neste período. Divida o intervalo para conferir tudo.</p>":"");
 }
 
+function filterAdminCustomers(value){
+ const term=String(value||'').trim().toLowerCase();
+ document.querySelectorAll('#admin-customer-list .admin-customer-result').forEach(card=>{
+  const hay=(card.dataset.customerCode+' '+card.dataset.customerName+' '+card.dataset.customerPhone).toLowerCase();
+  card.style.display=!term||hay.includes(term)?'':'none';
+ });
+}
+async function showAdminCustomerOrders(userId){
+ if(!isAdmin||!supabaseClient)return;
+ const area=document.getElementById('admin-customer-orders');
+ if(!area)return;
+ area.innerHTML="<p class='dashboard-empty'>Carregando histórico do cliente...</p>";
+ const [profileResult,ordersResult]=await Promise.all([
+  supabaseClient.from('profiles').select('customer_code,full_name,phone').eq('user_id',userId).maybeSingle(),
+  supabaseClient.from('orders').select('*').eq('user_id',userId).order('created_at',{ascending:false}).limit(200)
+ ]);
+ if(profileResult.error||ordersResult.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar o histórico deste cliente.</p>";return}
+ const profile=profileResult.data||{},orders=ordersResult.data||[];
+ if(!orders.length){area.innerHTML="<article class='dashboard-card'><h3>"+escapeHtml(profile.full_name||'Cliente')+"</h3><p><strong>ID:</strong> "+escapeHtml(profile.customer_code||'')+"</p><p><strong>Telefone:</strong> "+escapeHtml(profile.phone||'Não informado')+"</p><p class='dashboard-empty'>Este cliente ainda não possui pedidos.</p></article>";return}
+ const ids=orders.map(o=>o.id),itemsResult=await supabaseClient.from('order_items').select('*').in('order_id',ids);
+ if(itemsResult.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar os itens dos pedidos.</p>";return}
+ const items=itemsResult.data||[];
+ area.innerHTML="<article class='dashboard-card'><h3>"+escapeHtml(profile.full_name||'Cliente')+"</h3><p><strong>ID:</strong> "+escapeHtml(profile.customer_code||'')+"</p><p><strong>Telefone:</strong> "+escapeHtml(profile.phone||'Não informado')+"</p><p><strong>Pedidos encontrados:</strong> "+orders.length+"</p></article>"+orders.map(o=>"<article class='dashboard-card'><div class='dashboard-heading'><div><h3>Pedido #"+o.id.slice(0,8).toUpperCase()+"</h3><p class='dashboard-muted'>"+displayDate(o.created_at)+"</p></div><span class='dashboard-status "+orderStatusClass(o.status)+"'>"+orderStatusName(o.status)+"</span></div><p><strong>Total:</strong> "+money(o.total)+"</p>"+orderItemsHtml(items.filter(i=>i.order_id===o.id))+"</article>").join("");
+}
 async function loadAdminDashboard(tab){
  if(!currentUser||!isAdmin||!supabaseClient)return;
  document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x.dataset.adminTab===tab));
@@ -2128,7 +2161,7 @@ async function loadAdminDashboard(tab){
   area.innerHTML="<div class='admin-product-form'><h3>＋ Adicionar novo produto</h3><p class='dashboard-muted'>Use esta área somente para cadastrar produtos novos. Para conferir os produtos que já estão no catálogo, localize-os diretamente na loja.</p><label>Nome<input id='new-product-name' placeholder='Nome do produto'></label><label>Preço normal (R$)<input id='new-product-price' type='number' min='0' step='0.01'></label><label>Marca<select id='new-product-brand'><option>FAM</option><option>Gold</option><option>Gold Plus</option><option>One-X</option><option>H&#39;Maston</option><option>Outras</option></select></label><label>Categoria<select id='new-product-category'><option value='acessorios'>Acessórios</option><option value='cabos'>Cabos</option><option value='carregadores'>Carregadores</option><option value='fones'>Fones</option><option value='suportes'>Suportes</option></select></label><label>Garantia<input id='new-product-warranty' placeholder='Ex.: 3 meses'></label><label>Foto<input id='new-product-image' type='file' accept='image/jpeg,image/png,image/webp' onchange='previewAdminProductImage(event)'></label><img id='new-product-preview' class='admin-product-image-preview' hidden><label><input id='new-product-promo' type='checkbox' onchange='this.parentNode.nextElementSibling.hidden=!this.checked'> Este produto terá promoção?</label><div hidden><label>Preço promocional (R$)<input id='new-product-promo-price' type='number' min='0' step='0.01'></label><p class='admin-promo-note'>O preço promocional vale apenas para este produto.</p></div><button class='dashboard-action' type='button' onclick='createAdminProduct()'>Salvar novo produto</button></div><p class='dashboard-muted'>As fotos serão armazenadas no Supabase, sem precisar enviá-las ao GitHub.</p>";
  }else if(tab==="customers"){
   const [pr,ar,admins]=await Promise.all([
-   supabaseClient.from("profiles").select("user_id,full_name,phone,created_at").order("created_at",{ascending:false}),
+   supabaseClient.from("profiles").select("user_id,customer_code,full_name,phone,created_at").order("created_at",{ascending:false}),
    supabaseClient.from("loyalty_accounts").select("user_id,points"),
    supabaseClient.from("admins").select("user_id")
   ]);
@@ -2136,7 +2169,7 @@ async function loadAdminDashboard(tab){
   if(admins.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível identificar as contas administrativas. Tente novamente.</p>";return}
   const adminIds=new Set((admins.data||[]).map(x=>x.user_id));
   const clients=(pr.data||[]).filter(p=>!adminIds.has(p.user_id));
-  area.innerHTML=clients.length?clients.map(p=>"<article class='dashboard-card'><h3>"+escapeHtml(p.full_name||"Cliente sem nome")+"</h3><p><strong>Telefone:</strong> "+escapeHtml(p.phone||"Não informado")+"</p><p class='dashboard-muted'>"+p.user_id+"</p><p><strong>Pontos:</strong> "+Number((ar.data||[]).find(x=>x.user_id===p.user_id)?.points||0)+"</p></article>").join(""):"<p class='dashboard-empty'>Nenhum cliente cadastrado.</p>";
+  area.innerHTML="<article class='dashboard-card'><h3>Localizar cliente</h3><input id='admin-customer-search' type='search' placeholder='Digite o ID de 12 números' inputmode='numeric' maxlength='12' oninput='filterAdminCustomers(this.value)' style='width:100%;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text)'><p class='dashboard-muted'>Pesquise pelo ID para encontrar o cadastro e consultar os pedidos.</p></article><div id='admin-customer-list'>"+(clients.length?clients.map(p=>"<article class='dashboard-card admin-customer-result' data-customer-code='"+escapeHtml(p.customer_code||"")+"' data-customer-name='"+escapeHtml(p.full_name||"")+"' data-customer-phone='"+escapeHtml(p.phone||"")+"' ><h3>"+escapeHtml(p.full_name||"Cliente sem nome")+"</h3><p><strong>ID:</strong> <span style='font-weight:700;letter-spacing:1px'>"+escapeHtml(p.customer_code||"Não gerado")+"</span></p><p><strong>Telefone:</strong> "+escapeHtml(p.phone||"Não informado")+"</p><p class='dashboard-muted'>"+p.user_id+"</p><p><strong>Pontos:</strong> "+Number((ar.data||[]).find(x=>x.user_id===p.user_id)?.points||0)+"</p><button type='button' class='dashboard-action' onclick='showAdminCustomerOrders("+jsArg(p.user_id)+")'>Ver pedidos e histórico</button></article>").join(""):"<p class='dashboard-empty'>Nenhum cliente cadastrado.</p>")+"</div><div id='admin-customer-orders'></div>";
  }else if(tab==="reviews"){
   const rv=await supabaseClient.from("customer_reviews").select("id,order_id,user_id,rating,comment,approved,created_at").order("created_at",{ascending:false}).limit(100);
   if(rv.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar avaliações: "+escapeHtml(rv.error.message)+"</p>";return}
