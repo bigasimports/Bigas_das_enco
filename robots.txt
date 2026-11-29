@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bigasimports.github.io/Bigas_das_enco/sitemap.xml
