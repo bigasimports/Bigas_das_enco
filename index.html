@@ -591,6 +591,28 @@ body[data-theme="light"] .floating-cart{background:linear-gradient(145deg,#21142
 }
 
 
+/* ETAPA 7 — SECAO COMO FUNCIONA */
+.how-it-works{max-width:1100px;margin:34px auto 42px;padding:0 18px}
+.how-inner{position:relative;overflow:hidden;padding:28px;border:1px solid rgba(64,220,203,.18);border-radius:22px;background:radial-gradient(ellipse at 50% 0%,rgba(64,220,203,.08),transparent 65%),linear-gradient(145deg,#151515,#0d0d0d);box-shadow:0 12px 35px rgba(0,0,0,.13)}
+.how-heading{text-align:center;max-width:570px;margin:0 auto 24px}
+.how-heading>span{color:#40DCCB;font-size:10px;font-weight:900;letter-spacing:2px}
+.how-heading h2{margin:7px 0;color:#fff;font-size:clamp(22px,4vw,29px);font-weight:900;letter-spacing:-.5px}
+.how-heading p{margin:0;color:#aaa;font-size:13px;line-height:1.6}
+.how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.how-step{min-width:0;padding:17px;border:1px solid #ffffff12;border-radius:16px;background:linear-gradient(145deg,#202020,#171717)}
+.how-step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.how-step-number{color:#40DCCB;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.how-step-icon{display:grid;place-items:center;width:39px;height:39px;border:1px solid rgba(64,220,203,.22);border-radius:12px;background:rgba(64,220,203,.08);font-size:19px}
+.how-step h3{margin:0 0 7px;color:#fff;font-size:15px;font-weight:850}
+.how-step p{margin:0;color:#aaa;font-size:12px;line-height:1.65}
+.how-note{display:flex;align-items:flex-start;justify-content:center;gap:8px;margin:18px auto 0;max-width:760px;color:#aaa;font-size:11px;line-height:1.6;text-align:center}
+.how-note span{color:#40DCCB;font-weight:900}
+body[data-theme="light"] .how-inner{background:radial-gradient(ellipse at 50% 0%,rgba(64,220,203,.13),transparent 65%),linear-gradient(145deg,#fff,#f3f5f4);border-color:rgba(30,150,139,.2)}
+body[data-theme="light"] .how-heading h2,body[data-theme="light"] .how-step h3{color:#202020}
+body[data-theme="light"] .how-heading p,body[data-theme="light"] .how-step p,body[data-theme="light"] .how-note{color:#666}
+body[data-theme="light"] .how-step{background:linear-gradient(145deg,#fff,#f7f7f7);border-color:#e5e5e5}
+@media(max-width:650px){.how-it-works{margin:25px auto 32px;padding:0 13px}.how-inner{padding:21px 15px;border-radius:18px}.how-heading{margin-bottom:18px}.how-heading p{font-size:12px}.how-steps{grid-template-columns:1fr;gap:9px}.how-step{display:grid;grid-template-columns:43px 1fr;column-gap:11px;padding:13px}.how-step-top{grid-row:1 / span 2;display:flex;flex-direction:column;justify-content:flex-start;gap:7px;margin:0}.how-step-icon{width:37px;height:37px}.how-step h3{align-self:end;font-size:14px}.how-step p{font-size:11px}.how-note{font-size:10px;margin-top:14px}}
+
 /* ETAPA 5 — ACABAMENTO DO RODAPÉ */
 footer{
  position:relative;
@@ -748,6 +770,7 @@ body[data-theme="light"] .category-shortcut-count{color:#7d8983}
 </header>
 
 <section class="hero"><div class="hero-content"><span class="hero-kicker">Bigode das Encomendas · Importações</span><h1 id="greeting">Olá!</h1><p class="hero-subtitle">Tudo para <strong>proteger, cuidar e valorizar</strong> seu celular. Encontre acessórios selecionados para preservar seu aparelho no dia a dia.</p><div class="hero-benefits"><span>Proteção</span><span>Praticidade</span><span>Qualidade</span></div></div></section>
+<section class="how-it-works" id="como-funciona" aria-labelledby="how-it-works-title"><div class="how-inner"><div class="how-heading"><span>É SIMPLES E FÁCIL</span><h2 id="how-it-works-title">Como funciona?</h2><p>Do catálogo até a confirmação da sua encomenda, tudo com atendimento direto.</p></div><div class="how-steps"><article class="how-step"><div class="how-step-top"><span class="how-step-number">01</span><span class="how-step-icon" aria-hidden="true">🛍️</span></div><h3>Escolha seus produtos</h3><p>Explore o catálogo, confira os detalhes e adicione ao carrinho o que deseja encomendar.</p></article><article class="how-step"><div class="how-step-top"><span class="how-step-number">02</span><span class="how-step-icon" aria-hidden="true">💬</span></div><h3>Envie sua solicitação</h3><p>Finalize o pedido pelo WhatsApp para conversar diretamente com a nossa equipe.</p></article><article class="how-step"><div class="how-step-top"><span class="how-step-number">03</span><span class="how-step-icon" aria-hidden="true">🤝</span></div><h3>Aguarde a confirmação</h3><p>Confirmamos disponibilidade, valores e condições de entrega antes de fechar a encomenda.</p></article></div><p class="how-note"><span aria-hidden="true">ⓘ</span> O envio da solicitação não confirma automaticamente a compra. A encomenda só é confirmada após nosso atendimento.</p></div></section>
 <section class="dashboard-section" id="customer-dashboard">
  <div class="dashboard-heading"><div><h2>Minha conta</h2><p>Acompanhe suas encomendas e seus pontos.</p></div><button class="dashboard-close" type="button" onclick="closeDashboards()">Fechar</button></div>
  <div class="dashboard-tabs"><button id="customer-orders-tab" class="active" type="button" onclick="loadCustomerDashboard('orders')">Minhas compras</button><button id="customer-points-tab" type="button" onclick="loadCustomerDashboard('points')">Meus pontos</button></div>
