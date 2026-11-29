@@ -590,6 +590,60 @@ body[data-theme="light"] .floating-cart{background:linear-gradient(145deg,#21142
  .cart-products-box{padding:10px}
 }
 
+
+/* ETAPA 5 — ACABAMENTO DO RODAPÉ */
+footer{
+ position:relative;
+ overflow:hidden;
+ margin-top:58px;
+ padding:38px 18px 32px;
+ text-align:center;
+ border-top:1px solid rgba(64,220,203,.28);
+ background:radial-gradient(ellipse at 50% 0%,rgba(64,220,203,.075),transparent 58%),linear-gradient(180deg,#0c0c0c,#070707);
+}
+footer h3{
+ margin:0 auto 9px;
+ color:#fff;
+ font-size:clamp(16px,3vw,19px);
+ font-weight:900;
+ letter-spacing:1.7px;
+ line-height:1.35;
+}
+footer p{
+ margin:6px auto 0;
+ color:#aaa;
+ font-size:12px;
+ line-height:1.65;
+ letter-spacing:.2px;
+}
+footer p:last-child{
+ display:table;
+ margin:12px auto 0;
+ padding:6px 12px;
+ border:1px solid rgba(64,220,203,.22);
+ border-radius:999px;
+ color:#c9f8f2;
+ background:rgba(64,220,203,.055);
+ font-size:11px;
+}
+body[data-theme="light"] footer{
+ background:radial-gradient(ellipse at 50% 0%,rgba(64,220,203,.12),transparent 60%),linear-gradient(180deg,#f5f5f5,#eaeaea);
+ border-top-color:rgba(30,150,139,.28);
+}
+body[data-theme="light"] footer h3{color:#171717}
+body[data-theme="light"] footer p{color:#666}
+body[data-theme="light"] footer p:last-child{
+ color:#176b63;
+ border-color:rgba(30,150,139,.25);
+ background:rgba(64,220,203,.10);
+}
+@media(max-width:650px){
+ footer{margin-top:42px;padding:29px 14px 25px}
+ footer h3{font-size:15px;letter-spacing:1.2px}
+ footer p{font-size:11px}
+ footer p:last-child{margin-top:10px}
+}
+
 </style>
 </head>
 <body data-theme="dark">
