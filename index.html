@@ -700,6 +700,23 @@ body[data-theme="light"] .customer-review-form{background:#f2fbf9;border-color:#
 body[data-theme="light"] .customer-review-form select,body[data-theme="light"] .customer-review-form textarea{background:#fff;color:#222;border-color:#ccd8d3}
 @media(max-width:650px){.reviews-section{padding:8px 16px 40px}.reviews-list{flex-direction:column;gap:12px}.reviews-summary{flex-basis:auto;min-height:125px}.reviews-cards{grid-template-columns:1fr}.review-card{padding:15px}}
 
+/* ATALHOS RAPIDOS DE CATEGORIAS */
+.category-shortcuts-wrap{margin:0 0 18px}
+.category-shortcuts-heading{font-size:12px;font-weight:800;letter-spacing:.3px;color:#aaa;margin:0 0 10px}
+.category-shortcuts{display:flex;gap:9px;overflow-x:auto;padding:2px 1px 9px;scrollbar-width:thin;scrollbar-color:#40DCCB transparent;-webkit-overflow-scrolling:touch}
+.category-shortcut{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:43px;padding:9px 13px;border:1px solid #383838;border-radius:999px;background:#1c1c1c;color:#f5f5f5;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.category-shortcut-icon{font-size:16px;line-height:1}
+.category-shortcut-count{color:#999;font-size:10px;font-weight:600}
+.category-shortcut.active{border-color:#40DCCB;background:rgba(64,220,203,.12);box-shadow:0 0 0 1px rgba(64,220,203,.12);color:#40DCCB}
+.category-shortcut:disabled{opacity:.38;cursor:not-allowed}
+.category-shortcut:focus-visible{outline:2px solid #40DCCB;outline-offset:3px}
+body[data-theme="light"] .category-shortcuts-heading{color:#68736e}
+body[data-theme="light"] .category-shortcut{background:#fff;color:#252b28;border-color:#d7dfda}
+body[data-theme="light"] .category-shortcut.active{background:#e9fbf8;border-color:#269d90;color:#176e65}
+body[data-theme="light"] .category-shortcut-count{color:#7d8983}
+@media(hover:hover) and (pointer:fine){.category-shortcut:not(:disabled):hover{transform:translateY(-2px);border-color:#40DCCB}}
+@media(max-width:600px){.category-shortcuts-wrap{margin-bottom:14px}.category-shortcut{min-height:41px;padding:8px 12px}}
+
 </style>
 </head>
 <body data-theme="dark">
@@ -740,6 +757,7 @@ body[data-theme="light"] .customer-review-form select,body[data-theme="light"] .
 
 <main class="container">
  <div class="section-title"><h2>Nosso catálogo</h2><p>Escolha uma categoria para ver os modelos disponíveis.</p></div>
+ <div class="category-shortcuts-wrap"><div class="category-shortcuts-heading">Explore por categoria</div><nav class="category-shortcuts" id="category-shortcuts" aria-label="Atalhos de categorias"></nav></div>
  <div class="catalog-filters">
   <select id="sort-filter" onchange="renderProducts()"><option value="featured">Ordenar produtos</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="az">A–Z</option></select>
   <select id="brand-filter" onchange="renderProducts()"><option value="all">Todas as marcas</option><option value="FAM">FAM</option><option value="One-X">one-x</option><option value="Gold">Gold</option><option value="H'Maston">H'Maston</option></select>
@@ -1232,6 +1250,14 @@ const catalogCategories=[
 ];
 let activeCategory=null;
 
+function renderCategoryShortcuts(filteredProducts){
+ const nav=document.getElementById("category-shortcuts");if(!nav)return;
+ nav.innerHTML=catalogCategories.map(category=>{
+  const count=getCategoryProducts(category).filter(product=>filteredProducts.includes(product)).length;
+  return '<button class="category-shortcut'+(activeCategory===category.id?' active':'')+'" type="button" '+(count?'':'disabled')+' aria-pressed="'+(activeCategory===category.id)+'" onclick="openCategory(\''+category.id+'\')"><span class="category-shortcut-icon">'+category.icon+'</span><span>'+escapeHtml(category.name)+'</span><span class="category-shortcut-count">'+count+'</span></button>';
+ }).join("");
+}
+
 function getCategoryProducts(category){
  return productsList.filter(product=>category.ids.includes(product.id));
 }
@@ -1413,6 +1439,7 @@ function renderProducts(){
  const area=document.getElementById("products");
  const sort=document.getElementById("sort-filter").value;
  const filtered=getFilteredProducts();
+ renderCategoryShortcuts(filtered);
  if(activeCategory){
   const category=catalogCategories.find(item=>item.id===activeCategory);
   if(!category){activeCategory=null;renderProducts();return}
