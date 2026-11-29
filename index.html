@@ -651,9 +651,15 @@ body[data-theme="light"] footer p:last-child{
 .product{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 .product-image img{transition:transform .28s ease}
 .product-buttons button,.cart-action,.confirm,.back-to-cart,.footer-whatsapp{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,background-color .18s ease}
-.footer-whatsapp{display:table;margin:12px auto 0;padding:7px 13px;border:1px solid rgba(64,220,203,.28);border-radius:999px;color:#c9f8f2;background:rgba(64,220,203,.055);font-size:11px;line-height:1.5;letter-spacing:.2px;text-decoration:none;font-weight:700}
-.footer-whatsapp span{margin-left:4px;font-size:12px}
-body[data-theme="light"] .footer-whatsapp{color:#176b63;border-color:rgba(30,150,139,.28);background:rgba(64,220,203,.10)}
+.footer-brand-mark{display:inline-flex;align-items:center;gap:9px;margin:0 auto 10px;color:#40DCCB;font-size:9px;font-weight:900;letter-spacing:2.4px}.footer-brand-mark:before,.footer-brand-mark:after{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,#40DCCB)}.footer-brand-mark:after{transform:scaleX(-1)}
+footer h3{font-size:clamp(17px,3.4vw,21px);letter-spacing:2px;text-shadow:0 2px 18px #40DCCB20}
+footer p{font-size:12px;color:#b8b8b8}
+.footer-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:17px auto 0;padding:10px 17px;border:1px solid rgba(64,220,203,.42);border-radius:999px;color:#d9fffa;background:linear-gradient(135deg,rgba(64,220,203,.13),rgba(64,220,203,.045));font-size:12px;line-height:1.4;letter-spacing:.15px;text-decoration:none;font-weight:800;box-shadow:0 5px 20px rgba(64,220,203,.08),inset 0 1px rgba(255,255,255,.06)}
+.footer-whatsapp svg{width:20px;height:20px;flex:0 0 20px;fill:currentColor}
+.footer-note{margin:12px auto 0;color:#777;font-size:10px;letter-spacing:.25px}
+body[data-theme="light"] .footer-whatsapp{color:#176b63;border-color:rgba(30,150,139,.35);background:linear-gradient(135deg,rgba(64,220,203,.18),rgba(64,220,203,.07));box-shadow:0 5px 18px rgba(30,150,139,.08)}
+body[data-theme="light"] .footer-note{color:#777}
+@media(max-width:650px){.footer-whatsapp{margin-top:14px;padding:10px 15px;font-size:11px}.footer-brand-mark{font-size:8px;letter-spacing:1.8px}footer h3{letter-spacing:1.5px}}
 @media(hover:hover) and (pointer:fine){
  .product:hover{transform:translateY(-4px);border-color:rgba(64,220,203,.48);box-shadow:0 12px 28px rgba(0,0,0,.22)}
  .product:hover .product-image img{transform:scale(1.035)}
@@ -767,7 +773,7 @@ body[data-theme="light"] .category-shortcut-count{color:#7d8983}
 
 <section class="reviews-section" id="customer-reviews"><div class="reviews-heading"><div><span class="reviews-kicker">QUEM JÁ COMPROU</span><h2>O que nossos clientes dizem</h2><p>Avaliações de clientes que receberam suas encomendas.</p></div></div><div id="public-reviews-list" class="reviews-list"><p class="reviews-empty">Carregando avaliações...</p></div></section>
 
-<footer><h3>BIGODE DAS ENCOMENDAS</h3><p>Importações e encomendas</p><a class="footer-whatsapp" href="https://wa.me/5538992041456" target="_blank" rel="noopener noreferrer" aria-label="Falar com a loja pelo WhatsApp">Atendimento pelo WhatsApp <span aria-hidden="true">↗</span></a></footer>
+<footer><div class="footer-brand-mark" aria-hidden="true">BIGODE DAS ENCOMENDAS</div><h3>BIGODE DAS ENCOMENDAS</h3><p>Importações e encomendas</p><a class="footer-whatsapp" href="https://wa.me/5538992041456" target="_blank" rel="noopener noreferrer" aria-label="Falar com a loja pelo WhatsApp"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 43 C21 18 39 29 50 43 C61 29 79 18 90 43 C83 70 63 73 50 55 C37 73 17 70 10 43Z"/></svg><span>Atendimento pelo WhatsApp</span></a><div class="footer-note">Estamos prontos para atender você.</div></footer>
 
 <div class="product-info-overlay" id="product-info-overlay" onclick="handleProductInfoBackdrop(event)" role="dialog" aria-modal="true">
  <div class="product-info-modal">
