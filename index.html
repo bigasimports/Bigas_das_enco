@@ -770,7 +770,7 @@ body[data-theme="light"] .category-shortcut-count{color:#7d8983}
 </header>
 
 <section class="hero"><div class="hero-content"><span class="hero-kicker">Bigode das Encomendas · Importações</span><h1 id="greeting">Olá!</h1><p class="hero-subtitle">Tudo para <strong>proteger, cuidar e valorizar</strong> seu celular. Encontre acessórios selecionados para preservar seu aparelho no dia a dia.</p><div class="hero-benefits"><span>Proteção</span><span>Praticidade</span><span>Qualidade</span></div></div></section>
-<section class="how-it-works" id="como-funciona" aria-labelledby="how-it-works-title"><div class="how-inner"><div class="how-heading"><span>É SIMPLES E FÁCIL</span><h2 id="how-it-works-title">Como funciona?</h2><p>Do catálogo até a confirmação da sua encomenda, tudo com atendimento direto.</p></div><div class="how-steps"><article class="how-step"><div class="how-step-top"><span class="how-step-number">01</span><span class="how-step-icon" aria-hidden="true">🛍️</span></div><h3>Escolha seus produtos</h3><p>Explore o catálogo, confira os detalhes e adicione ao carrinho o que deseja encomendar.</p></article><article class="how-step"><div class="how-step-top"><span class="how-step-number">02</span><span class="how-step-icon" aria-hidden="true">💬</span></div><h3>Envie sua solicitação</h3><p>Finalize o pedido pelo WhatsApp para conversar diretamente com a nossa equipe.</p></article><article class="how-step"><div class="how-step-top"><span class="how-step-number">03</span><span class="how-step-icon" aria-hidden="true">🤝</span></div><h3>Aguarde a confirmação</h3><p>Confirmamos disponibilidade, valores e condições de entrega antes de fechar a encomenda.</p></article></div><p class="how-note"><span aria-hidden="true">ⓘ</span> O envio da solicitação não confirma automaticamente a compra. A encomenda só é confirmada após nosso atendimento.</p></div></section>
+
 <section class="dashboard-section" id="customer-dashboard">
  <div class="dashboard-heading"><div><h2>Minha conta</h2><p>Acompanhe suas encomendas e seus pontos.</p></div><button class="dashboard-close" type="button" onclick="closeDashboards()">Fechar</button></div>
  <div class="dashboard-tabs"><button id="customer-orders-tab" class="active" type="button" onclick="loadCustomerDashboard('orders')">Minhas compras</button><button id="customer-points-tab" type="button" onclick="loadCustomerDashboard('points')">Meus pontos</button></div>
@@ -793,6 +793,8 @@ body[data-theme="light"] .category-shortcut-count{color:#7d8983}
  </div>
  <div class="products" id="products"></div>
 </main>
+
+<section class="how-it-works" id="como-funciona" aria-labelledby="how-it-works-title"><div class="how-inner"><div class="how-heading"><span>É SIMPLES E FÁCIL</span><h2 id="how-it-works-title">Como funciona?</h2><p>Do catálogo até a confirmação da sua encomenda, tudo com atendimento direto.</p></div><div class="how-steps"><article class="how-step"><div class="how-step-top"><span class="how-step-number">01</span><span class="how-step-icon" aria-hidden="true">🛍️</span></div><h3>Escolha seus produtos</h3><p>Explore o catálogo, confira os detalhes e adicione ao carrinho o que deseja encomendar.</p></article><article class="how-step"><div class="how-step-top"><span class="how-step-number">02</span><span class="how-step-icon" aria-hidden="true">💬</span></div><h3>Envie sua solicitação</h3><p>Finalize o pedido pelo WhatsApp para conversar diretamente com a nossa equipe.</p></article><article class="how-step"><div class="how-step-top"><span class="how-step-number">03</span><span class="how-step-icon" aria-hidden="true">🤝</span></div><h3>Aguarde a confirmação</h3><p>Confirmamos disponibilidade, valores e condições de entrega antes de fechar a encomenda.</p></article></div><p class="how-note"><span aria-hidden="true">ⓘ</span> O envio da solicitação não confirma automaticamente a compra. A encomenda só é confirmada após nosso atendimento.</p></div></section>
 
 <section class="reviews-section" id="customer-reviews"><div class="reviews-heading"><div><span class="reviews-kicker">QUEM JÁ COMPROU</span><h2>O que nossos clientes dizem</h2><p>Avaliações de clientes que receberam suas encomendas.</p></div></div><div id="public-reviews-list" class="reviews-list"><p class="reviews-empty">Carregando avaliações...</p></div></section>
 
@@ -906,7 +908,7 @@ function restoreCartFromStorage(){
  }catch(e){cart=[];console.warn("Não foi possível recuperar o carrinho:",e)}
  renderCart();
 }
-function scrollToTopAfterLogin(){setTimeout(()=>window.scrollTo({top:0,behavior:"smooth"}),80)}
+function scrollToTopAfterLogin(){setTimeout(()=>{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:"smooth"}))},120)}
 let cartLoyaltyPoints=0,cartRedeemPoints=0,cartLoyaltyLoaded=false,cartRedeemOpen=false;
 let supabaseClient=null,currentUser=null,authMode="login";
 let currentInfoProduct=null;
@@ -970,7 +972,7 @@ function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const s=aut
 async function handleAccountButton(){if(currentUser){const approved=await askAdminConfirmation("logout");if(!approved)return;const {error}=await supabaseClient.auth.signOut();if(error){showToast("Não foi possível sair da conta.","error");return}currentUser=null;updateAccountButton();showToast("Você saiu da sua conta.")}else openAuthModal()}
 function savePendingCartAction(id,variant){try{sessionStorage.setItem("bigode-pending-cart-action",JSON.stringify({id,variant:variant||null}))}catch(e){}}
 function resumePendingCartAction(){let p=null;try{p=JSON.parse(sessionStorage.getItem("bigode-pending-cart-action")||"null")}catch(e){}if(!p||!currentUser)return;try{sessionStorage.removeItem("bigode-pending-cart-action")}catch(e){}closeAuthModal();addToCart(p.id,p.variant,true)}
-async function initializeSupabaseAuth(){try{if(!window.supabase||!window.supabase.createClient)throw new Error("Biblioteca de autenticação indisponível.");supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);loadPublicReviews();const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;updateAccountButton();supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountButton();setTimeout(()=>refreshUserAccess(),0);if(event==="SIGNED_IN"&&currentUser){scrollToTopAfterLogin();setTimeout(resumePendingCartAction,0)}});await refreshUserAccess();if(currentUser)resumePendingCartAction()}catch(error){console.error("Falha ao iniciar autenticação:",error);showToast("Não foi possível conectar ao sistema de contas. Atualize a página.","error")}}
+async function initializeSupabaseAuth(){try{if(!window.supabase||!window.supabase.createClient)throw new Error("Biblioteca de autenticação indisponível.");supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);loadPublicReviews();const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;updateAccountButton();supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountButton();setTimeout(async()=>{await refreshUserAccess();if(event==="SIGNED_IN"&&currentUser){scrollToTopAfterLogin();resumePendingCartAction()}},0)});await refreshUserAccess();if(currentUser)resumePendingCartAction()}catch(error){console.error("Falha ao iniciar autenticação:",error);showToast("Não foi possível conectar ao sistema de contas. Atualize a página.","error")}}
 
 document.getElementById("auth-form").addEventListener("submit",async event=>{
  event.preventDefault();
@@ -987,15 +989,14 @@ document.getElementById("auth-form").addEventListener("submit",async event=>{
    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name}}});
    if(error)throw error;
    if(data.session){
-    currentUser=data.user||data.session.user;updateAccountButton();closeAuthModal();showToast("Conta criada com sucesso!");resumePendingCartAction();
+    currentUser=data.user||data.session.user;updateAccountButton();closeAuthModal();showToast("Conta criada com sucesso!");
    }else{
     closeAuthModal();showToast("Cadastro enviado. Se a confirmação de e-mail estiver desativada, entre com seu e-mail e senha.");
    }
   }else{
    const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
    if(error)throw error;
-   currentUser=data.user||data.session?.user;updateAccountButton();closeAuthModal();showToast("Login realizado com sucesso!");resumePendingCartAction();
-   await refreshUserAccess();
+   currentUser=data.user||data.session?.user;updateAccountButton();closeAuthModal();showToast("Login realizado com sucesso!");
   }
  }catch(error){
   feedback.textContent=error.message||"Não foi possível concluir. Confira o e-mail e a senha.";
