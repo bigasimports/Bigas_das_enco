@@ -823,6 +823,49 @@ body[data-theme="light"] .sales-report-card strong{color:#222}
 body[data-theme="light"] .sales-report-card strong.sales-report-money{color:#087f70}
 body[data-theme="light"] .sales-product-row{border-color:#ddd}
 @media(max-width:520px){.sales-report-filter{align-items:stretch}.sales-report-dates{display:grid;grid-template-columns:1fr 1fr;width:100%}.sales-report-dates input{min-width:0}.sales-report-dates .dashboard-action{grid-column:1/-1;width:100%}.sales-report-grid{grid-template-columns:1fr 1fr}.sales-report-card{padding:11px}.sales-report-card strong{font-size:20px}}
+
+/* IDENTIDADE VISUAL — BOTÕES DE CONTA E ADMIN */
+.account-actions{gap:8px}
+.account-button,
+.dashboard-nav-button.visible{
+ min-height:42px;padding:0 15px;border-radius:13px;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ font-size:12px;font-weight:800;letter-spacing:.15px;line-height:1;
+ white-space:nowrap;cursor:pointer;
+ transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+}
+.account-button{
+ border:1px solid #40DCCB;
+ background:linear-gradient(135deg,#40DCCB 0%,#20bfae 100%);
+ color:#071513;
+ box-shadow:0 5px 16px rgba(64,220,203,.16);
+}
+.account-button::before{content:"♙";font-size:15px;line-height:1}
+.account-button.is-logged-in{
+ background:linear-gradient(135deg,#26232e 0%,#17151d 100%);
+ color:#f4efff;border-color:#8125cf;
+ box-shadow:0 5px 16px rgba(129,37,207,.17);
+}
+.account-button.is-logged-in::before{content:"↪";font-size:16px}
+.dashboard-nav-button.visible{
+ display:inline-flex;background:linear-gradient(135deg,#211b2b,#17131e);
+ border:1px solid #8125cf;color:#f4eaff;
+ box-shadow:0 5px 16px rgba(129,37,207,.15);
+}
+.dashboard-nav-button.visible::before{content:"▦";font-size:15px;color:#c78bff}
+.account-button:hover,.dashboard-nav-button.visible:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.account-button:active,.dashboard-nav-button.visible:active{transform:translateY(0) scale(.97)}
+.account-button:focus-visible,.dashboard-nav-button:focus-visible{outline:3px solid #40DCCB;outline-offset:3px}
+body[data-theme="light"] .account-button.is-logged-in{background:linear-gradient(135deg,#f3eaff,#fff);color:#512080;border-color:#8125cf}
+body[data-theme="light"] .dashboard-nav-button.visible{background:linear-gradient(135deg,#f4eaff,#fff);color:#512080;border-color:#8125cf}
+@media(max-width:650px){
+ .account-actions{gap:5px}
+ .account-button,.dashboard-nav-button.visible{min-height:38px;padding:0 10px;border-radius:11px;font-size:10px;gap:5px}
+ .account-button::before,.dashboard-nav-button.visible::before{font-size:13px}
+}
+@media(max-width:380px){
+ .account-button,.dashboard-nav-button.visible{padding:0 8px;font-size:9px}
+}
 </style>
 </head>
 <body data-theme="dark">
@@ -1044,7 +1087,7 @@ function showToast(message,type="success"){
 /* AUTENTICAÇÃO */
 const SUPABASE_URL="https://fakoziqyqpqyxabcztex.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ZY6U_sMDdYyJVCIGf9tIkA_V5Ytbi24";
-function updateAccountButton(){const b=document.getElementById("account-button");if(!b)return;b.textContent=currentUser?(isAdmin?"Sair · Admin":"Sair"):"Entrar";b.title=currentUser?((isAdmin?"Conta administrativa: ":"Conectado: ")+(currentUser.email||"usuário")):"Entrar ou criar uma conta";document.body.classList.toggle("admin-mode",!!currentUser&&isAdmin);const m=document.getElementById("my-area-button"),a=document.getElementById("admin-area-button");if(m)m.classList.toggle("visible",!!currentUser&&!isAdmin);if(a)a.classList.toggle("visible",!!currentUser&&isAdmin);if(isAdmin){cart=[];if(typeof renderCart==="function")renderCart();closeCart()}}
+function updateAccountButton(){const b=document.getElementById("account-button");if(!b)return;b.textContent=currentUser?(isAdmin?"Sair · Admin":"Sair"):"Entrar";b.classList.toggle("is-logged-in",!!currentUser);b.title=currentUser?((isAdmin?"Conta administrativa: ":"Conectado: ")+(currentUser.email||"usuário")):"Entrar ou criar uma conta";document.body.classList.toggle("admin-mode",!!currentUser&&isAdmin);const m=document.getElementById("my-area-button"),a=document.getElementById("admin-area-button");if(m)m.classList.toggle("visible",!!currentUser&&!isAdmin);if(a)a.classList.toggle("visible",!!currentUser&&isAdmin);if(isAdmin){cart=[];if(typeof renderCart==="function")renderCart();closeCart()}}
 function openAuthModal(){setAuthMode("login");document.getElementById("auth-feedback").textContent="";document.getElementById("auth-overlay").classList.add("open");document.body.style.overflow="hidden"}
 function closeAuthModal(){document.getElementById("auth-overlay").classList.remove("open");document.body.style.overflow=""}
 function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const s=authMode==="signup";document.getElementById("auth-title").textContent=s?"Criar sua conta":"Entre na sua conta";document.getElementById("auth-subtitle").textContent=s?"Cadastre seu e-mail e crie uma senha.":"Acesse para adicionar produtos ao carrinho.";document.getElementById("auth-name-field").hidden=!s;document.getElementById("auth-name").required=s;document.getElementById("auth-password").autocomplete=s?"new-password":"current-password";document.getElementById("auth-submit").textContent=s?"Criar conta":"Entrar";document.getElementById("auth-login-tab").classList.toggle("active",!s);document.getElementById("auth-signup-tab").classList.toggle("active",s);document.getElementById("auth-feedback").textContent=""}
