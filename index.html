@@ -249,7 +249,7 @@ body[data-theme="light"] .cart-loyalty-box{background:#f0faf3;color:#222}body[da
 .cancel-modal-overlay.open{opacity:1;visibility:visible}
 .cancel-modal{width:100%;max-width:360px;background:#191919;color:white;border:2px solid #8125cf;border-radius:23px;padding:25px 21px;text-align:center;box-shadow:0 0 35px #8125cf55;transform:translateY(15px) scale(.94);transition:.25s}
 .cancel-modal-overlay.open .cancel-modal{transform:translateY(0) scale(1)}
-.cancel-modal-icon{width:76px;height:76px;margin:0 auto 17px;border-radius:50%;background:#252525;border:2px solid #a000ff;display:flex;align-items:center;justify-content:center;font-size:39px}
+.cancel-modal-icon{width:86px;height:76px;margin:0 auto 17px;border-radius:18px;background:#252525;border:1px solid #40DCCB;display:flex;align-items:center;justify-content:center;overflow:hidden}.cancel-modal-icon svg{width:78px;height:68px;display:block}
 .cancel-modal h2{font-size:23px;margin-bottom:13px}
 .cancel-modal p{color:#ddd;font-size:14px;line-height:1.65;margin-bottom:22px}
 .cancel-modal-buttons{display:grid;gap:10px}
@@ -445,7 +445,7 @@ body.admin-mode .product-buttons .add,body.admin-mode .product-info-add,body.adm
 .admin-confirm-overlay.open{opacity:1;visibility:visible}
 .admin-confirm-card{width:100%;max-width:360px;padding:24px 21px;background:linear-gradient(145deg,#202027,#141418);color:#fff;border:1px solid #45404f;border-radius:21px;text-align:center;box-shadow:0 18px 55px #000b;transform:translateY(12px) scale(.97);transition:.22s}
 .admin-confirm-overlay.open .admin-confirm-card{transform:translateY(0) scale(1)}
-.admin-confirm-icon{width:62px;height:62px;margin:0 auto 15px;border-radius:18px;display:grid;place-items:center;background:#292631;border:1px solid #625477;font-size:29px}
+.admin-confirm-icon{width:76px;height:76px;margin:0 auto 15px;border-radius:18px;display:grid;place-items:center;background:#292631;border:1px solid #625477;overflow:hidden}.admin-confirm-icon svg{display:block;max-width:100%;max-height:100%}.admin-confirm-icon.is-door{width:92px;height:104px;background:transparent;border:0;border-radius:0}
 .admin-confirm-card h2{font-size:19px;margin-bottom:9px}
 .admin-confirm-card p{font-size:13px;color:#c7c4ce;line-height:1.55;margin-bottom:20px}
 .admin-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -1051,9 +1051,9 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
   <div class="cart-panel-title"><h2>Bigas</h2><p>Assistente de encomendas</p></div><button class="close-cart" type="button" onclick="closeCart()">×</button>
  </div>
  <div class="cart-panel-content" id="cart-panel-content">
-  <div class="chat-message"><strong id="cart-greeting">Bom dia! ☀️</strong>Você chegou ao carrinho, Bigas está pronto! 😁<br><br>Sua compra está assim. Gostaria de adicionar mais alguma coisa?</div>
+  <div class="chat-message"><strong id="cart-greeting">Bom dia! ☀️</strong>Você chegou ao carrinho. Bigas está pronto para ajudar!<br><br>Sua compra está assim. Gostaria de adicionar mais alguma coisa?</div>
   <div id="cart-loyalty-area"></div>
-  <div class="cart-products-box"><div class="cart-products-title">🛒 Seus produtos · <span id="cart-items-count">0 itens</span></div><div id="cart-items"><p class="empty">Seu carrinho está vazio. 😔</p></div><div class="cart-total"><span>Total da encomenda:</span><strong id="total">R$ 0,00</strong></div></div>
+  <div class="cart-products-box"><div class="cart-products-title">🛒 Seus produtos · <span id="cart-items-count">0 itens</span></div><div id="cart-items"><p class="empty">Seu carrinho está vazio.</p></div><div class="cart-total"><span>Total da encomenda:</span><strong id="total">R$ 0,00</strong></div></div>
   <div class="cart-actions">
    <button class="cart-action continue-shopping" type="button" onclick="closeCart()">✓ Continuar compras</button>
    <button class="cart-action cancel-shopping" type="button" onclick="cancelCart()">🗑 Cancelar compra</button>
@@ -1075,9 +1075,9 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
 
 <div class="cancel-modal-overlay" id="cancel-modal-overlay" onclick="handleCancelModalBackdrop(event)" role="dialog" aria-modal="true">
  <div class="cancel-modal">
-  <div class="cancel-modal-icon" id="cancel-modal-icon">🥹</div><h2 id="cancel-modal-title">Ôxe, já desistiu? 🥹</h2>
-  <p id="cancel-modal-message">O Bigode ficou triste agora! KKKK Mas não tem problema, não. Sua visita já é importante pra gente. Volte sempre! ❤️</p>
-  <div class="cancel-modal-buttons"><button class="cancel-modal-button modal-continue" id="cancel-modal-primary" type="button" onclick="handleCancelModalPrimary()">Vou ficar mais um pouquinho! ❤️</button><button class="cancel-modal-button modal-confirm" id="cancel-modal-secondary" type="button" onclick="confirmCancelCart()">Pode cancelar, Bigode 🥺</button></div>
+  <div class="cancel-modal-icon" id="cancel-modal-icon" aria-hidden="true"></div><h2 id="cancel-modal-title">Ôxe, já desistiu?</h2>
+  <p id="cancel-modal-message">O Bigode ficou triste agora. Mas não tem problema. Sua visita já é importante para a gente. Volte sempre!</p>
+  <div class="cancel-modal-buttons"><button class="cancel-modal-button modal-continue" id="cancel-modal-primary" type="button" onclick="handleCancelModalPrimary()">Vou ficar mais um pouquinho</button><button class="cancel-modal-button modal-confirm" id="cancel-modal-secondary" type="button" onclick="confirmCancelCart()">Pode cancelar, Bigode</button></div>
   <div class="cancel-modal-footer">BIGODE DAS ENCOMENDAS · IMPORTAÇÕES</div>
  </div>
 </div>
@@ -1475,7 +1475,7 @@ function closeMobileSearch(){mainHeader.classList.remove("mobile-search-open");m
 document.addEventListener("click",e=>{if(!e.target.closest(".header-search-area")&&!e.target.closest(".mobile-search-toggle")){closeSearchSuggestions();closeMobileSearch()}});
 
 /* SAUDAÇÃO E INTRO */
-function getGreeting(){const hour=new Date().getHours();if(hour>=5&&hour<12)return"Bom dia! ☀️";if(hour>=12&&hour<18)return"Boa tarde! 🌤️";return"Boa noite! 🌙"}
+function getGreeting(){const hour=new Date().getHours();if(hour>=5&&hour<12)return"Bom dia!";if(hour>=12&&hour<18)return"Boa tarde!";return"Boa noite!"}
 function updateGreeting(){const greeting=getGreeting();document.getElementById("greeting").textContent=greeting.replace(/[☀️🌤️🌙]/gu,"").trim();document.getElementById("cart-greeting").textContent=greeting}
 updateGreeting();
 window.addEventListener("load",()=>setTimeout(()=>document.getElementById("intro").classList.add("hide"),4600));
@@ -1920,7 +1920,7 @@ function addToCart(id,variant=null,skipAuth=false){
  const existing=cart.find(item=>item.variantKey===variantKey);
  if(existing)existing.quantity++;
  else cart.push({...product,...(variant||{}),price:variant?variant.price:product.price,quantity:1,variantKey});
- renderCart();showToast("Produto adicionado ao carrinho! 🛒");
+ renderCart();showToast("Produto adicionado ao carrinho!");
 }
 function changeQuantity(key,amount){const item=cart.find(p=>p.variantKey===key);if(!item)return;item.quantity+=amount;if(item.quantity<=0)cart=cart.filter(p=>p.variantKey!==key);renderCart()}
 function removeItem(key){cart=cart.filter(p=>p.variantKey!==key);renderCart();showToast("Produto removido do carrinho.")}
@@ -1931,13 +1931,13 @@ function showCancelModal(mode){
  cancelModalMode=mode;
  const overlay=document.getElementById("cancel-modal-overlay"),icon=document.getElementById("cancel-modal-icon"),title=document.getElementById("cancel-modal-title"),message=document.getElementById("cancel-modal-message"),primary=document.getElementById("cancel-modal-primary"),secondary=document.getElementById("cancel-modal-secondary");
  if(mode==="confirm"){
-  icon.textContent="🥹";title.textContent="Ôxe, já desistiu? 🥹";message.textContent="O Bigode ficou triste agora! Mas não tem problema, não. Sua visita já é importante pra gente. Volte sempre! ❤️";primary.textContent="Vou ficar mais um pouquinho! ❤️";secondary.textContent="Pode cancelar, Bigode 🥺";secondary.style.display="block";
+  icon.innerHTML='<svg viewBox="0 0 140 100" role="img" aria-label="Bigode triste chorando"><path d="M70 43C58 43 49 57 35 55C23 53 17 41 10 29C13 55 24 75 43 74C55 73 64 62 70 54C76 62 85 73 97 74C116 75 127 55 130 29C123 41 117 53 105 55C91 57 82 43 70 43Z" fill="#111"/><path d="M38 26Q49 17 59 27M81 27Q91 17 102 26" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M40 34C32 47 32 57 40 61C48 56 47 45 40 34ZM100 34C93 45 92 56 100 61C108 57 108 47 100 34Z" fill="#40DCCB"/><path d="M63 38Q70 34 77 38" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>';title.textContent="Ôxe, já desistiu?";message.textContent="O Bigode ficou triste agora. Mas não tem problema. Sua visita já é importante para a gente. Volte sempre!";primary.textContent="Vou ficar mais um pouquinho";secondary.textContent="Pode cancelar, Bigode";secondary.style.display="block";
  }
  if(mode==="success"){
-  icon.textContent="❤️";title.textContent="Tudo bem, fica para a próxima!";message.textContent="Seu carrinho foi esvaziado. Esperamos ter a oportunidade de atender você novamente. Quando precisar, o Bigode estará aqui de portas abertas! ❤️";primary.textContent="Voltar às compras ❤️";secondary.style.display="none";
+  icon.innerHTML='<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 43C48 43 40 55 29 54C20 53 15 43 9 32C12 54 21 70 37 70C47 70 55 60 60 54C65 60 73 70 83 70C99 70 108 54 111 32C105 43 100 53 91 54C80 55 72 43 60 43Z" fill="#40DCCB"/></svg>';title.textContent="Tudo bem, fica para a próxima!";message.textContent="Seu carrinho foi esvaziado. Esperamos ter a oportunidade de atender você novamente. Quando precisar, o Bigode estará aqui de portas abertas.";primary.textContent="Voltar às compras";secondary.style.display="none";
  }
  if(mode==="empty"){
-  icon.textContent="😅";title.textContent="Uai, mas já está vazio!";message.textContent="Não tem nenhum produto para cancelar. Que tal dar uma olhadinha no nosso catálogo? O Bigode está esperando por você! ❤️";primary.textContent="Voltar às compras ❤️";secondary.style.display="none";
+  icon.innerHTML='<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 43C48 43 40 55 29 54C20 53 15 43 9 32C12 54 21 70 37 70C47 70 55 60 60 54C65 60 73 70 83 70C99 70 108 54 111 32C105 43 100 53 91 54C80 55 72 43 60 43Z" fill="#40DCCB"/></svg>';title.textContent="Uai, mas já está vazio!";message.textContent="Não tem nenhum produto para cancelar. Que tal dar uma olhadinha no nosso catálogo? O Bigode está esperando por você.";primary.textContent="Voltar às compras";secondary.style.display="none";
  }
  overlay.classList.add("open");
 }
@@ -1960,7 +1960,7 @@ function renderCart(){
  const area=document.getElementById("cart-items"),count=cart.reduce((sum,item)=>sum+item.quantity,0);
  document.getElementById("cart-badge").textContent=count>0?count:"";
  document.getElementById("cart-items-count").textContent=`${count} ${count===1?"item":"itens"}`;
- if(cart.length===0)area.innerHTML=`<p class="empty">Seu carrinho está vazio. 😔<br><br>Que tal escolher alguns produtos?</p>`;
+ if(cart.length===0)area.innerHTML=`<p class="empty">Seu carrinho está vazio.<br><br>Que tal escolher alguns produtos?</p>`;
  else area.innerHTML=cart.map(item=>{
   const variantText=item.customCover?`Modelo: ${escapeHtml(item.model)}<br>Cor: ${escapeHtml(item.color)}`:item.screenProtector?`Modelo: ${escapeHtml(item.model)}<br>Película: ${escapeHtml(item.filmType)}<br>Versão: ${item.privacy?"Com privacidade":"Normal"}<br>${item.bundle==="bundle"?`Inclui capa promocional · Cor: ${escapeHtml(item.coverColor||"não selecionada")}`:"Somente película"}`:item.label?`Opção: ${escapeHtml(item.label)}`:"";
   return `<div class="cart-item"><div class="cart-item-image">${item.photo?`<img src="${item.photo}" alt="${escapeHtml(item.name)}">`:item.image}</div><div class="cart-item-info"><strong>${escapeHtml(item.name)}</strong>${variantText?`<small>${variantText}</small>`:""}<span class="cart-warranty">🛡️ ${escapeHtml(item.warranty||"Consultar garantia")}</span><div class="cart-price">${money(item.price*item.quantity)}</div></div><div class="cart-item-actions"><div class="quantity"><button type="button" onclick="changeQuantity('${item.variantKey}',-1)">−</button><strong>${item.quantity}</strong><button type="button" onclick="changeQuantity('${item.variantKey}',1)">+</button></div><button type="button" class="remove" onclick="removeItem('${item.variantKey}')">🗑</button></div></div>`;
@@ -2347,7 +2347,7 @@ let adminConfirmationResolver=null;
 function askAdminConfirmation(status){
  const overlay=document.getElementById("admin-confirm-overlay"),title=document.getElementById("admin-confirm-title"),message=document.getElementById("admin-confirm-message"),icon=document.getElementById("admin-confirm-icon"),yes=document.getElementById("admin-confirm-yes");
  const config=status==="cancelled"?{title:"Cancelar pedido?",message:"O pedido será cancelado. Se já foi entregue, os pontos ganhos nessa compra serão estornados e os pontos usados como desconto serão devolvidos.",icon:"×",yes:"Sim, cancelar e ajustar pontos",danger:true}:status==="delivered"?{title:"Concluir entrega?",message:"Confirme somente se o pedido já foi entregue ao cliente.",icon:"✓",yes:"Confirmar entrega",danger:false}:status==="approve_redemption"?{title:"Aprovar resgate?",message:"Os pontos serão descontados do saldo do cliente.",icon:"✓",yes:"Aprovar resgate",danger:false}:status==="reject_redemption"?{title:"Recusar resgate?",message:"A solicitação será recusada e os pontos não serão descontados.",icon:"×",yes:"Recusar",danger:true}:{title:"Confirmar pedido?",message:"O pedido será marcado como em andamento.",icon:"✓",yes:"Confirmar pedido",danger:false};
- if(status==="logout"){config.title="Sair da conta?";config.message="Você precisará entrar novamente para acessar sua conta.";config.icon="";config.yes="Sim, sair";config.danger=false}title.textContent=config.title;message.textContent=config.message;if(status==="logout"){icon.innerHTML='<svg viewBox="0 0 100 72" width="42" height="32" aria-hidden="true" focusable="false"><path d="M50 45C42 45 35 52 28 51C20 50 15 43 8 32C12 50 18 65 31 65C40 65 46 58 50 54C54 58 60 65 69 65C82 65 88 50 92 32C85 43 80 50 72 51C65 52 58 45 50 45Z" fill="currentColor"/></svg>';}else{icon.textContent=config.icon;}yes.textContent=config.yes;yes.classList.toggle("is-danger",config.danger);
+ if(status==="logout"){config.title="Sair da conta?";config.message="Você precisará entrar novamente para acessar sua conta.";config.icon="";config.yes="Sim, sair";config.danger=false}title.textContent=config.title;message.textContent=config.message;if(status==="logout"){icon.classList.add("is-door");icon.innerHTML='<svg viewBox="0 0 120 140" width="82" height="96" aria-hidden="true" focusable="false"><path d="M18 8H102V132H18Z" fill="#d8d9dc" stroke="#f5f5f5" stroke-width="3"/><path d="M27 17H93V123H27Z" fill="#c5c8cc"/><circle cx="84" cy="78" r="3" fill="#292631"/><path d="M60 53C51 53 45 64 34 62C27 61 22 53 17 44C20 64 28 78 42 77C51 76 56 67 60 62C64 67 69 76 78 77C92 78 100 64 103 44C98 53 93 61 86 62C75 64 69 53 60 53Z" fill="#101014" stroke="#40DCCB" stroke-width="1.5"/><path d="M43 45L39 30L47 21L76 21L84 30L80 45Z" fill="#101014" stroke="#40DCCB" stroke-width="1.5"/><path d="M39 31L84 31L88 37L35 37Z" fill="#40DCCB"/><circle cx="75" cy="59" r="13" fill="#aebbc6" stroke="#40DCCB" stroke-width="3"/><path d="M85 69L91 79L91 92" fill="none" stroke="#40DCCB" stroke-width="2.5" stroke-linecap="round"/><circle cx="91" cy="96" r="2.5" fill="#40DCCB"/></svg>';}else{icon.classList.remove("is-door");icon.textContent=config.icon;}yes.textContent=config.yes;yes.classList.toggle("is-danger",config.danger);
  overlay.classList.add("open");
  return new Promise(resolve=>{adminConfirmationResolver=resolve});
 }
