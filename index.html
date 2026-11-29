@@ -433,6 +433,10 @@ body[data-theme="light"] .category-back{background:#eee;color:#222;border-color:
 @media(max-width:430px){header{gap:6px;padding-left:9px;padding-right:9px}.brand{gap:5px}.brand h2{font-size:10px}.brand span{font-size:8px;letter-spacing:1px}.brand svg{width:34px}.theme-switch{width:88px;height:38px}.theme-switch .theme-mustache{width:30px;height:30px}.theme-switch[data-theme="light"] .theme-mustache{transform:translateX(50px)}.account-actions{flex-direction:column;align-items:stretch}.dashboard-nav-button{padding:6px}}
 body[data-theme="light"] .dashboard-section{background:#fff;color:#222}body[data-theme="light"] .dashboard-card,body[data-theme="light"] .dashboard-stat{background:#f5f5f5;border-color:#ddd}body[data-theme="light"] .dashboard-section input,body[data-theme="light"] .dashboard-section select{background:#fff;color:#222;border-color:#ccc}body[data-theme="light"] .dashboard-tabs button{background:#eee;color:#222}body[data-theme="light"] .dashboard-tabs button.active{background:#20d875;color:#101010}
 body.admin-mode .floating-cart,body.admin-mode .cart-overlay,body.admin-mode .cart-panel{display:none!important}
+body.admin-workspace>.hero,body.admin-workspace>main,body.admin-workspace>footer,body.admin-workspace>#customer-dashboard{display:none!important}
+body.admin-workspace #admin-dashboard{display:block!important;max-width:1180px;min-height:calc(100vh - 90px);margin:18px auto;padding:24px 20px;border-radius:18px}
+body.admin-workspace #admin-dashboard .dashboard-heading{position:sticky;top:0;z-index:5;padding:10px 0;background:#171717}
+body[data-theme="light"].admin-workspace #admin-dashboard .dashboard-heading{background:#fff}
 body.admin-mode .product-buttons .add,body.admin-mode .product-info-add,body.admin-mode .film-add-button{display:none!important}
 .admin-catalog-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.admin-catalog-actions button{padding:10px 6px;border-radius:9px;background:#263b35;color:#b9ffe0;font-size:12px;font-weight:bold}.admin-catalog-actions .admin-catalog-delete{background:#54232a;color:#ffb4bc}.admin-edit-overlay{position:fixed;inset:0;z-index:12000;background:#000c;display:flex;align-items:center;justify-content:center;padding:15px;opacity:0;visibility:hidden;transition:.2s}.admin-edit-overlay.open{opacity:1;visibility:visible}.admin-edit-card{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:#191919;color:#fff;border:2px solid #40DCCB;border-radius:18px;padding:17px}.admin-edit-card>label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}.admin-edit-card input:not([type=checkbox]){display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #555;border-radius:9px;background:#101010;color:white}.admin-edit-card .admin-edit-check{display:flex;align-items:center;gap:9px}.admin-edit-check input{width:18px;height:18px;accent-color:#40DCCB}.admin-edit-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.admin-edit-buttons button{padding:12px;border-radius:9px;background:#333;color:#fff;font-weight:bold}.admin-edit-buttons button[type=submit]{background:#20d875;color:#101010}.admin-product-form{background:#1c1c1c;border:1px solid #40DCCB;border-radius:16px;padding:16px;margin:14px 0 22px}.admin-product-form h3{margin-bottom:12px}.admin-product-form label{display:block;font-size:12px;font-weight:bold;margin:10px 0 5px}.admin-product-form input,.admin-product-form select{width:100%;padding:11px;border-radius:9px;border:1px solid #555;background:#111;color:white}.admin-product-image-preview{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:10px;margin-top:8px}.admin-promo-note{color:#40DCCB;font-size:12px;margin-top:6px}.admin-delete{background:#54232a!important;color:#ffb4bc!important;border:1px solid #a63a49!important;margin-left:8px}.promo-old{color:#999;text-decoration:line-through;font-size:12px;margin-right:7px}.promo-current{color:#ff75b5;font-weight:900}
 
@@ -846,7 +850,7 @@ body[data-theme="light"] .sales-product-row{border-color:#ddd}
  color:#f4efff;border-color:#8125cf;
  box-shadow:0 5px 16px rgba(129,37,207,.17);
 }
-.account-button.is-logged-in::before{content:"↪";font-size:16px}
+.account-button.is-logged-in::before{content:none!important;display:none!important}
 .dashboard-nav-button.visible{
  display:inline-flex;background:linear-gradient(135deg,#211b2b,#17131e);
  border:1px solid #8125cf;color:#f4eaff;
@@ -871,7 +875,7 @@ body[data-theme="light"] .dashboard-nav-button.visible{background:linear-gradien
 .account-button{min-width:76px;padding:9px 13px;border:1px solid #444;border-radius:999px;background:#202020;color:#eee;font-size:11px;font-weight:800;transition:.2s}
 .account-button:hover{border-color:#40DCCB;background:#18221f}
 .account-button.is-logged-in{min-width:66px;background:#171717;color:#ffb2b8;border:1px solid #704047}
-.account-button.is-logged-in:before{content:"↗";font-size:13px;margin-right:6px}
+.account-button.is-logged-in:before{content:none!important;display:none!important}
 body[data-theme="light"] .account-button{background:#f3f3f3;color:#222;border-color:#ccc}
 body[data-theme="light"] .account-button.is-logged-in{background:#fff3f4;color:#a13b46;border-color:#e5b9be}
 .dashboard-nav-button#admin-area-button{display:none!important}
@@ -958,7 +962,7 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
  <div id="customer-dashboard-content"><p class="dashboard-empty">Carregando...</p></div>
 </section>
 <section class="dashboard-section" id="admin-dashboard">
- <div class="dashboard-heading"><div><h2>Painel administrativo</h2><p>Pedidos, produtos, clientes e fidelidade.</p></div><button class="dashboard-close" type="button" onclick="closeDashboards()">Fechar</button></div>
+ <div class="dashboard-heading"><div><h2>Painel administrativo</h2><p>Pedidos, produtos, clientes e fidelidade.</p></div><button class="dashboard-close" type="button" onclick="closeAdminWorkspace()">Voltar à loja</button></div>
  <div id="admin-dashboard-stats" class="dashboard-grid"></div>
  <div class="dashboard-tabs"><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button><button data-admin-tab="reports" type="button" onclick="loadAdminDashboard('reports')">Relatórios</button><button data-admin-tab="reviews" type="button" onclick="loadAdminDashboard('reviews')">Avaliações</button></div>
  <div id="admin-dashboard-content"><p class="dashboard-empty">Carregando...</p></div>
@@ -1032,7 +1036,7 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
   <button type="button" onclick="goAdminSection('points')"><span>✧</span><strong>Fidelidade</strong><small>Pontos e saldos</small></button>
   <button type="button" onclick="goAdminSection('reviews')"><span>☆</span><strong>Avaliações</strong><small>Opiniões dos clientes</small></button>
  </div>
- <button class="admin-menu-home" type="button" onclick="goAdminSection('orders')">Abrir painel completo <span>→</span></button>
+ <button class="admin-menu-home" type="button" onclick="openAdminWorkspace()">Abrir painel completo <span>→</span></button>
 </section>
 
 <button class="floating-cart" type="button" onclick="openCart()" aria-label="Abrir carrinho">
@@ -2068,10 +2072,12 @@ Pedido enviado pelo site!`;
 
 /* FUNCIONALIDADES DAS ÁREAS DE CONTA */
 let isAdmin=false;
-function closeDashboards(){document.getElementById("customer-dashboard").classList.remove("open");document.getElementById("admin-dashboard").classList.remove("open")}
+function closeDashboards(){document.getElementById("customer-dashboard").classList.remove("open");document.getElementById("admin-dashboard").classList.remove("open");document.body.classList.remove("admin-workspace")}
 function openAdminMenu(){if(!currentUser||!isAdmin){showToast("Área exclusiva da administração.","error");return}document.getElementById("admin-menu-panel").classList.add("open");document.getElementById("admin-menu-overlay").classList.add("open");document.body.style.overflow="hidden"}
 function closeAdminMenu(){document.getElementById("admin-menu-panel")?.classList.remove("open");document.getElementById("admin-menu-overlay")?.classList.remove("open");document.body.style.overflow=""}
-function goAdminSection(tab){if(!currentUser||!isAdmin)return;closeAdminMenu();closeDashboards();const section=document.getElementById("admin-dashboard");section.classList.add("open");section.scrollIntoView({behavior:"smooth",block:"start"});loadAdminDashboard(tab)}
+function goAdminSection(tab){if(!currentUser||!isAdmin)return;closeAdminMenu();closeDashboards();document.body.classList.add("admin-workspace");const section=document.getElementById("admin-dashboard");section.classList.add("open");window.scrollTo({top:0,behavior:"smooth"});loadAdminDashboard(tab)}
+function openAdminWorkspace(){goAdminSection("orders")}
+function closeAdminWorkspace(){closeDashboards();window.scrollTo({top:0,behavior:"smooth"})}
 function showDashboard(which){
  if(!currentUser){openAuthModal();showToast("Entre na sua conta para acessar esta área.","error");return}
  closeDashboards();
@@ -2238,19 +2244,22 @@ async function showAdminCustomerOrders(userId){
  if(!isAdmin||!supabaseClient)return;
  const area=document.getElementById('admin-customer-orders');
  if(!area)return;
- area.innerHTML="<p class='dashboard-empty'>Carregando histórico do cliente...</p>";
+ area.innerHTML="<article class='dashboard-card admin-customer-history'><div class='dashboard-heading'><div><h3>Carregando histórico...</h3></div><button type='button' class='dashboard-close' onclick='closeAdminCustomerOrders()'>Fechar</button></div><p class='dashboard-muted'>Buscando os pedidos deste cliente.</p></article>";
  const [profileResult,ordersResult]=await Promise.all([
   supabaseClient.from('profiles').select('customer_code,full_name,phone').eq('user_id',userId).maybeSingle(),
   supabaseClient.from('orders').select('*').eq('user_id',userId).order('created_at',{ascending:false}).limit(200)
  ]);
- if(profileResult.error||ordersResult.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar o histórico deste cliente.</p>";return}
+ if(profileResult.error||ordersResult.error){area.innerHTML="<article class='dashboard-card'><div class='dashboard-heading'><h3>Histórico do cliente</h3><button type='button' class='dashboard-close' onclick='closeAdminCustomerOrders()'>Fechar</button></div><p class='dashboard-empty'>Não foi possível carregar o histórico deste cliente.</p></article>";return}
  const profile=profileResult.data||{},orders=ordersResult.data||[];
- if(!orders.length){area.innerHTML="<article class='dashboard-card'><h3>"+escapeHtml(profile.full_name||'Cliente')+"</h3><p><strong>ID:</strong> "+escapeHtml(profile.customer_code||'')+"</p><p><strong>Telefone:</strong> "+escapeHtml(profile.phone||'Não informado')+"</p><p class='dashboard-empty'>Este cliente ainda não possui pedidos.</p></article>";return}
+ const identity="<article class='dashboard-card admin-customer-history'><div class='dashboard-heading'><div><h3>"+escapeHtml(profile.full_name||'Cliente')+"</h3><p class='dashboard-muted'>ID "+escapeHtml(profile.customer_code||'Não gerado')+"</p></div><button type='button' class='dashboard-close' onclick='closeAdminCustomerOrders()'>Fechar histórico</button></div>"+(profile.phone?"<p><strong>Telefone:</strong> "+escapeHtml(profile.phone)+"</p>":"")+"<p><strong>Pedidos encontrados:</strong> "+orders.length+"</p></article>";
+ if(!orders.length){area.innerHTML=identity+"<article class='dashboard-card'><p class='dashboard-empty'>Este cliente ainda não possui pedidos.</p></article>";return}
  const ids=orders.map(o=>o.id),itemsResult=await supabaseClient.from('order_items').select('*').in('order_id',ids);
- if(itemsResult.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar os itens dos pedidos.</p>";return}
+ if(itemsResult.error){area.innerHTML=identity+"<article class='dashboard-card'><p class='dashboard-empty'>Não foi possível carregar os itens dos pedidos.</p></article>";return}
  const items=itemsResult.data||[];
- area.innerHTML="<article class='dashboard-card'><h3>"+escapeHtml(profile.full_name||'Cliente')+"</h3><p><strong>ID:</strong> "+escapeHtml(profile.customer_code||'')+"</p><p><strong>Telefone:</strong> "+escapeHtml(profile.phone||'Não informado')+"</p><p><strong>Pedidos encontrados:</strong> "+orders.length+"</p></article>"+orders.map(o=>"<article class='dashboard-card'><div class='dashboard-heading'><div><h3>Pedido #"+o.id.slice(0,8).toUpperCase()+"</h3><p class='dashboard-muted'>"+displayDate(o.created_at)+"</p></div><span class='dashboard-status "+orderStatusClass(o.status)+"'>"+orderStatusName(o.status)+"</span></div><p><strong>Total:</strong> "+money(o.total)+"</p>"+orderItemsHtml(items.filter(i=>i.order_id===o.id))+"</article>").join("");
+ area.innerHTML=identity+orders.map(o=>"<article class='dashboard-card'><div class='dashboard-heading'><div><h3>Pedido #"+o.id.slice(0,8).toUpperCase()+"</h3><p class='dashboard-muted'>"+displayDate(o.created_at)+"</p></div><span class='dashboard-status "+orderStatusClass(o.status)+"'>"+orderStatusName(o.status)+"</span></div><p><strong>Total:</strong> "+money(o.total)+"</p>"+orderItemsHtml(items.filter(i=>i.order_id===o.id))+"</article>").join("");
 }
+function closeAdminCustomerOrders(){const area=document.getElementById('admin-customer-orders');if(area)area.innerHTML=""}
+
 async function loadAdminDashboard(tab){
  if(!currentUser||!isAdmin||!supabaseClient)return;
  document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x.dataset.adminTab===tab));
@@ -2289,7 +2298,7 @@ async function loadAdminDashboard(tab){
   if(admins.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível identificar as contas administrativas. Tente novamente.</p>";return}
   const adminIds=new Set((admins.data||[]).map(x=>x.user_id));
   const clients=(pr.data||[]).filter(p=>!adminIds.has(p.user_id));
-  area.innerHTML="<article class='dashboard-card admin-customer-search-card'><div class='admin-customer-search-heading'><span class='admin-search-icon'>⌕</span><div><h3>Localizar cliente</h3><p>Encontre pelo ID, nome ou telefone.</p></div></div><div class='admin-customer-search-field'><input id='admin-customer-search' type='search' placeholder='Digite o ID de 12 números' inputmode='numeric' maxlength='12' oninput='filterAdminCustomers(this.value)' aria-label='Pesquisar cliente por ID, nome ou telefone'><span class='admin-search-hint'>12 dígitos</span></div><p class='dashboard-muted'>Os resultados aparecem logo abaixo.</p></article><div id='admin-customer-list'>"+(clients.length?clients.map(p=>"<article class='dashboard-card admin-customer-result' data-customer-code='"+escapeHtml(p.customer_code||"")+"' data-customer-name='"+escapeHtml(p.full_name||"")+"' data-customer-phone='"+escapeHtml(p.phone||"")+"' ><h3>"+escapeHtml(p.full_name||"Cliente sem nome")+"</h3><p><strong>ID do cliente:</strong> <span style='font-weight:700;letter-spacing:1px'>"+escapeHtml(p.customer_code||"Não gerado")+"</span></p>"+(p.phone?"<p><strong>Telefone:</strong> "+escapeHtml(p.phone)+"</p>":"")+"<p><strong>Pontos:</strong> "+Number((ar.data||[]).find(x=>x.user_id===p.user_id)?.points||0)+"</p><button type='button' class='dashboard-action' onclick='showAdminCustomerOrders("+jsArg(p.user_id)+")'>Ver pedidos e histórico</button></article>").join(""):"<p class='dashboard-empty'>Nenhum cliente cadastrado.</p>")+"</div><div id='admin-customer-orders'></div>";
+  area.innerHTML="<article class='dashboard-card admin-customer-search-card'><div class='admin-customer-search-heading'><span class='admin-search-icon'>⌕</span><div><h3>Localizar cliente</h3><p>Encontre pelo ID, nome ou telefone.</p></div></div><div class='admin-customer-search-field'><input id='admin-customer-search' type='search' placeholder='ID, nome ou telefone' oninput='filterAdminCustomers(this.value)' aria-label='Pesquisar cliente por ID, nome ou telefone'><span class='admin-search-hint'>12 dígitos</span></div><p class='dashboard-muted'>Os resultados aparecem logo abaixo.</p></article><div id='admin-customer-list'>"+(clients.length?clients.map(p=>"<article class='dashboard-card admin-customer-result' data-customer-code='"+escapeHtml(p.customer_code||"")+"' data-customer-name='"+escapeHtml(p.full_name||"")+"' data-customer-phone='"+escapeHtml(p.phone||"")+"' ><h3>"+escapeHtml(p.full_name||"Cliente sem nome")+"</h3><p><strong>ID do cliente:</strong> <span style='font-weight:700;letter-spacing:1px'>"+escapeHtml(p.customer_code||"Não gerado")+"</span></p>"+(p.phone?"<p><strong>Telefone:</strong> "+escapeHtml(p.phone)+"</p>":"")+"<p><strong>Pontos:</strong> "+Number((ar.data||[]).find(x=>x.user_id===p.user_id)?.points||0)+"</p><button type='button' class='dashboard-action' onclick='showAdminCustomerOrders("+jsArg(p.user_id)+")'>Ver pedidos e histórico</button></article>").join(""):"<p class='dashboard-empty'>Nenhum cliente cadastrado.</p>")+"</div><div id='admin-customer-orders'></div>";
  }else if(tab==="reviews"){
   const rv=await supabaseClient.from("customer_reviews").select("id,order_id,user_id,rating,comment,approved,created_at").order("created_at",{ascending:false}).limit(100);
   if(rv.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar avaliações: "+escapeHtml(rv.error.message)+"</p>";return}
