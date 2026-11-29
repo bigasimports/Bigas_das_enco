@@ -478,6 +478,40 @@ body[data-theme="light"] .product-info-button{background:#f0f0f0;color:#222;bord
  .brand-seal{width:38px;height:38px;top:7px;right:7px}
 }
 
+
+
+/* TIPOGRAFIA E ESPACAMENTO GERAL */
+body{line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.container{padding:clamp(28px,4vw,42px) 18px}
+.section-title{margin-bottom:23px}
+.section-title h2{font-size:clamp(22px,3vw,27px);line-height:1.2;letter-spacing:-.45px;font-weight:800}
+.section-title p{font-size:14px;line-height:1.55;max-width:620px;margin-top:8px}
+.catalog-filters{gap:12px;margin-bottom:28px}
+.catalog-filters select{min-height:46px;font-size:13px;line-height:1.35}
+.suggestion-heading{font-size:10px;letter-spacing:1.2px}
+.search-recent-row button,.search-suggestion{line-height:1.4}
+.product-info-header h2,.checkout-form h3,.cart-products-title{line-height:1.3;letter-spacing:-.2px}
+.product-info-description,.chat-message,.cart-notice{line-height:1.6}
+.form-group label,.custom-field label{line-height:1.4}
+footer{padding:34px 18px 30px}
+footer p{line-height:1.55}
+body[data-theme="light"] .section-title p{color:#666}
+@media(max-width:520px){
+ .container{padding:27px 13px}
+ .section-title{margin-bottom:19px}
+ .section-title h2{font-size:22px;letter-spacing:-.3px}
+ .section-title p{font-size:13px;line-height:1.55;margin-top:6px}
+ .catalog-filters{gap:9px;margin-bottom:22px}
+ .catalog-filters select{min-height:45px;padding:11px 9px;font-size:12px}
+ footer{padding:29px 14px 25px}
+ footer p{font-size:12px}
+}
+@media(max-width:360px){
+ .container{padding-left:11px;padding-right:11px}
+ .section-title h2{font-size:21px}
+ .section-title p{font-size:12px}
+}
+
 </style>
 </head>
 <body data-theme="dark">
