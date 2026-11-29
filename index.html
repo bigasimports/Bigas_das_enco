@@ -663,6 +663,43 @@ body[data-theme="light"] .footer-whatsapp{color:#176b63;border-color:rgba(30,150
 button:focus-visible,a:focus-visible{outline:2px solid #40DCCB;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.hero-content{animation:none}}
 
+/* AVALIACOES DE CLIENTES */
+.reviews-section{max-width:1100px;margin:0 auto;padding:12px 18px 55px}
+.reviews-heading{margin-bottom:22px}
+.reviews-kicker{display:inline-block;color:#40DCCB;font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:8px}
+.reviews-heading h2{font-size:clamp(22px,4vw,30px);letter-spacing:-.6px}
+.reviews-heading p{color:#aaa;font-size:13px;line-height:1.6;margin-top:7px}
+.reviews-list{display:flex;gap:18px;align-items:stretch}
+.reviews-summary{flex:0 0 145px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#1c1c1c;border:1px solid #343434;border-radius:16px;padding:18px}
+.reviews-summary strong{font-size:42px;line-height:1.1}
+.reviews-summary span,.review-stars{color:#40DCCB;letter-spacing:2px}
+.reviews-summary small{color:#aaa;font-size:11px;text-align:center;margin-top:7px}
+.reviews-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1;min-width:0}
+.review-card{background:#1c1c1c;border:1px solid #343434;border-radius:15px;padding:17px;min-width:0}
+.review-card p{font-size:13px;line-height:1.65;color:#e8e8e8;margin:10px 0 15px;overflow-wrap:anywhere}
+.review-card-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#40DCCB;font-size:10px;font-weight:700}
+.review-card-foot time{color:#999;font-weight:400}
+.reviews-empty{width:100%;padding:20px;border:1px dashed #444;border-radius:14px;color:#aaa;font-size:13px;line-height:1.6;text-align:center}
+.customer-review-form{margin-top:14px;padding:14px;border:1px solid rgba(64,220,203,.28);border-radius:12px;background:rgba(64,220,203,.045)}
+.customer-review-form h4{font-size:14px;margin-bottom:10px}
+.customer-review-form label{display:block;color:#aaa;font-size:11px;margin:10px 0 5px}
+.customer-review-form select,.customer-review-form textarea{width:100%;background:#111;color:#fff;border:1px solid #444;border-radius:9px;padding:11px;font:inherit;font-size:13px}
+.customer-review-form textarea{min-height:86px;resize:vertical}
+.review-submit,.review-delete{border:0;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:800;margin-top:10px}
+.review-submit{background:#40DCCB;color:#07110f}
+.review-delete{background:transparent;color:#ff9ba4;border:1px solid #a84a54;margin-left:7px}
+.review-submitted{margin-top:12px;padding:12px;border-radius:10px;background:rgba(64,220,203,.08);display:flex;flex-direction:column;gap:4px}
+.review-submitted strong{color:#40DCCB;font-size:12px}
+.review-submitted span{color:#aaa;font-size:11px}
+.review-admin-actions{display:flex;gap:8px;align-items:center}
+body[data-theme="light"] .reviews-heading p{color:#66716c}
+body[data-theme="light"] .reviews-summary,body[data-theme="light"] .review-card{background:#fff;border-color:#dce5e1}
+body[data-theme="light"] .review-card p{color:#35413c}
+body[data-theme="light"] .reviews-empty{border-color:#cbd8d2;color:#68756f}
+body[data-theme="light"] .customer-review-form{background:#f2fbf9;border-color:#b9e8df}
+body[data-theme="light"] .customer-review-form select,body[data-theme="light"] .customer-review-form textarea{background:#fff;color:#222;border-color:#ccd8d3}
+@media(max-width:650px){.reviews-section{padding:8px 16px 40px}.reviews-list{flex-direction:column;gap:12px}.reviews-summary{flex-basis:auto;min-height:125px}.reviews-cards{grid-template-columns:1fr}.review-card{padding:15px}}
+
 </style>
 </head>
 <body data-theme="dark">
@@ -696,7 +733,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #40DCCB;outline-offset:3p
 <section class="dashboard-section" id="admin-dashboard">
  <div class="dashboard-heading"><div><h2>Painel administrativo</h2><p>Pedidos, produtos, clientes e fidelidade.</p></div><button class="dashboard-close" type="button" onclick="closeDashboards()">Fechar</button></div>
  <div id="admin-dashboard-stats" class="dashboard-grid"></div>
- <div class="dashboard-tabs"><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button></div>
+ <div class="dashboard-tabs"><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button><button data-admin-tab="reviews" type="button" onclick="loadAdminDashboard('reviews')">Avaliações</button></div>
  <div id="admin-dashboard-content"><p class="dashboard-empty">Carregando...</p></div>
 </section>
 
@@ -709,6 +746,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #40DCCB;outline-offset:3p
  </div>
  <div class="products" id="products"></div>
 </main>
+
+<section class="reviews-section" id="customer-reviews"><div class="reviews-heading"><div><span class="reviews-kicker">QUEM JÁ COMPROU</span><h2>O que nossos clientes dizem</h2><p>Avaliações de clientes que receberam suas encomendas.</p></div></div><div id="public-reviews-list" class="reviews-list"><p class="reviews-empty">Carregando avaliações...</p></div></section>
 
 <footer><h3>BIGODE DAS ENCOMENDAS</h3><p>Importações e encomendas</p><a class="footer-whatsapp" href="https://wa.me/5538992041456" target="_blank" rel="noopener noreferrer" aria-label="Falar com a loja pelo WhatsApp">Atendimento pelo WhatsApp <span aria-hidden="true">↗</span></a></footer>
 
@@ -869,7 +908,7 @@ function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const s=aut
 async function handleAccountButton(){if(currentUser){const approved=await askAdminConfirmation("logout");if(!approved)return;const {error}=await supabaseClient.auth.signOut();if(error){showToast("Não foi possível sair da conta.","error");return}currentUser=null;updateAccountButton();showToast("Você saiu da sua conta.")}else openAuthModal()}
 function savePendingCartAction(id,variant){try{sessionStorage.setItem("bigode-pending-cart-action",JSON.stringify({id,variant:variant||null}))}catch(e){}}
 function resumePendingCartAction(){let p=null;try{p=JSON.parse(sessionStorage.getItem("bigode-pending-cart-action")||"null")}catch(e){}if(!p||!currentUser)return;try{sessionStorage.removeItem("bigode-pending-cart-action")}catch(e){}closeAuthModal();addToCart(p.id,p.variant,true)}
-async function initializeSupabaseAuth(){try{if(!window.supabase||!window.supabase.createClient)throw new Error("Biblioteca de autenticação indisponível.");supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;updateAccountButton();supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountButton();setTimeout(()=>refreshUserAccess(),0);if(event==="SIGNED_IN"&&currentUser)setTimeout(resumePendingCartAction,0)});await refreshUserAccess();if(currentUser)resumePendingCartAction()}catch(error){console.error("Falha ao iniciar autenticação:",error);showToast("Não foi possível conectar ao sistema de contas. Atualize a página.","error")}}
+async function initializeSupabaseAuth(){try{if(!window.supabase||!window.supabase.createClient)throw new Error("Biblioteca de autenticação indisponível.");supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);loadPublicReviews();const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;updateAccountButton();supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountButton();setTimeout(()=>refreshUserAccess(),0);if(event==="SIGNED_IN"&&currentUser)setTimeout(resumePendingCartAction,0)});await refreshUserAccess();if(currentUser)resumePendingCartAction()}catch(error){console.error("Falha ao iniciar autenticação:",error);showToast("Não foi possível conectar ao sistema de contas. Atualize a página.","error")}}
 
 document.getElementById("auth-form").addEventListener("submit",async event=>{
  event.preventDefault();
@@ -1815,11 +1854,35 @@ async function loadCustomerDashboard(tab){
  const a=document.getElementById('customer-orders-tab'),b=document.getElementById('customer-points-tab');a.classList.toggle('active',tab==='orders');b.classList.toggle('active',tab==='points');
  const area=document.getElementById('customer-dashboard-content');area.innerHTML='<p class="dashboard-empty">Carregando...</p>';
  if(tab==='orders'){
-  const r=await supabaseClient.from('orders').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});if(r.error){area.innerHTML='<p class="dashboard-empty">Não foi possível carregar suas compras.</p>';return}if(!r.data?.length){area.innerHTML='<p class="dashboard-empty">Você ainda não fez nenhuma encomenda.</p>';return}const ids=r.data.map(o=>o.id),ir=await supabaseClient.from('order_items').select('*').in('order_id',ids),items=ir.data||[];area.innerHTML=r.data.map(o=>{const n=readOrderNotes(o.notes),list=items.filter(i=>i.order_id===o.id);return '<article class="dashboard-card"><div class="dashboard-heading"><div><h3>Pedido #'+o.id.slice(0,8).toUpperCase()+'</h3><p class="dashboard-muted">'+displayDate(o.created_at)+'</p></div><span class="dashboard-status '+orderStatusClass(o.status)+'">'+orderStatusName(o.status)+'</span></div><p><strong>Total estimado:</strong> '+money(o.total)+'</p>'+(Number(o.points_redeemed||0)>0?'<p class="dashboard-muted">Desconto usado: '+Number(o.points_redeemed)+' pontos ('+money(o.points_discount)+')</p>':'')+'<p class="dashboard-muted">'+escapeHtml(n.price_notice||'A loja confirmará os valores e a disponibilidade.')+'</p>'+orderItemsHtml(list)+'</article>'}).join('');
+  const r=await supabaseClient.from('orders').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});if(r.error){area.innerHTML='<p class="dashboard-empty">Não foi possível carregar suas compras.</p>';return}if(!r.data?.length){area.innerHTML='<p class="dashboard-empty">Você ainda não fez nenhuma encomenda.</p>';return}const ids=r.data.map(o=>o.id),[ir,rr]=await Promise.all([supabaseClient.from('order_items').select('*').in('order_id',ids),supabaseClient.from('customer_reviews').select('order_id,approved').eq('user_id',currentUser.id)]),items=ir.data||[],reviews=rr.data||[];area.innerHTML=r.data.map(o=>{const n=readOrderNotes(o.notes),list=items.filter(i=>i.order_id===o.id),review=reviews.find(x=>x.order_id===o.id);let reviewBox='';if(o.status==='delivered'){reviewBox=review?'<div class="review-submitted"><strong>✓ Avaliação enviada</strong><span>'+(review.approved?'Sua avaliação já está publicada.':'Ela será publicada após a conferência da loja.')+'</span></div>':'<div class="customer-review-form"><h4>Como foi sua experiência?</h4><label for="review-rating-'+o.id+'">Sua nota</label><select id="review-rating-'+o.id+'"><option value="5">★★★★★ — Excelente</option><option value="4">★★★★☆ — Muito bom</option><option value="3">★★★☆☆ — Bom</option><option value="2">★★☆☆☆ — Regular</option><option value="1">★☆☆☆☆ — Ruim</option></select><label for="review-comment-'+o.id+'">Conte um pouco sobre sua compra</label><textarea id="review-comment-'+o.id+'" maxlength="500" placeholder="Escreva sua avaliação (3 a 500 caracteres)..."></textarea><button type="button" class="review-submit" onclick="submitCustomerReview('+jsArg(o.id)+')">Enviar avaliação</button></div>'}return '<article class="dashboard-card"><div class="dashboard-heading"><div><h3>Pedido #'+o.id.slice(0,8).toUpperCase()+'</h3><p class="dashboard-muted">'+displayDate(o.created_at)+'</p></div><span class="dashboard-status '+orderStatusClass(o.status)+'">'+orderStatusName(o.status)+'</span></div><p><strong>Total estimado:</strong> '+money(o.total)+'</p>'+(Number(o.points_redeemed||0)>0?'<p class="dashboard-muted">Desconto usado: '+Number(o.points_redeemed)+' pontos ('+money(o.points_discount)+')</p>':'')+'<p class="dashboard-muted">'+escapeHtml(n.price_notice||'A loja confirmará os valores e a disponibilidade.')+'</p>'+orderItemsHtml(list)+reviewBox+'</article>'}).join('');
  }else{
   const [ar,lr]=await Promise.all([supabaseClient.from('loyalty_accounts').select('points,spend_remainder').eq('user_id',currentUser.id).maybeSingle(),supabaseClient.from('loyalty_ledger').select('points_change,description,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50)]);if(ar.error||lr.error){area.innerHTML='<p class="dashboard-empty">Não foi possível carregar seu saldo de pontos.</p>';return}const points=Number(ar.data?.points||0),ledger=lr.data||[];area.innerHTML='<article class="dashboard-card"><p class="dashboard-muted">Seu saldo de pontos</p><div class="dashboard-points">'+points+' pontos</div><p class="dashboard-muted">Cada ponto vale R$ 1,00 em desconto no carrinho. O resgate mínimo é de 2 pontos.</p><p class="dashboard-muted">Você ganha 1 ponto a cada R$ 10,00 completos em compras, calculados sobre o valor dos produtos após descontos. Os pontos só entram após a loja confirmar a entrega.</p></article><article class="dashboard-card"><h3>Extrato de pontos</h3>'+(ledger.length?ledger.map(x=>'<div class="dashboard-ledger"><span>'+escapeHtml(x.description)+'<br><small class="dashboard-muted">'+displayDate(x.created_at)+'</small></span><strong class="'+(x.points_change>=0?'plus':'minus')+'">'+(x.points_change>0?'+':'')+x.points_change+'</strong></div>').join(''):'<p class="dashboard-empty">Ainda não há movimentações de pontos.</p>')+'</article>';
  }
 }
+async function submitCustomerReview(orderId){
+ if(!currentUser||!supabaseClient){openAuthModal();return}
+ const rating=Number(document.getElementById("review-rating-"+orderId)?.value||5),comment=document.getElementById("review-comment-"+orderId)?.value.trim()||"";
+ if(comment.length<3||comment.length>500){showToast("Escreva uma avaliação entre 3 e 500 caracteres.","error");return}
+ const result=await supabaseClient.from("customer_reviews").insert({order_id:orderId,user_id:currentUser.id,rating,comment});
+ if(result.error){showToast(result.error.code==="23505"?"Este pedido já foi avaliado.":(result.error.message||"Não foi possível enviar a avaliação."),"error");return}
+ showToast("Avaliação enviada! Ela será publicada após a conferência da loja.");loadCustomerDashboard("orders");
+}
+async function moderateCustomerReview(reviewId,approve){
+ if(!isAdmin||!supabaseClient)return;
+ const result=approve?await supabaseClient.from("customer_reviews").update({approved:true}).eq("id",reviewId):await supabaseClient.from("customer_reviews").delete().eq("id",reviewId);
+ if(result.error){showToast(result.error.message||"Não foi possível atualizar a avaliação.","error");return}
+ showToast(approve?"Avaliação publicada!":"Avaliação excluída.");loadAdminDashboard("reviews");loadPublicReviews();
+}
+async function loadPublicReviews(){
+ const area=document.getElementById("public-reviews-list");if(!area||!supabaseClient)return;
+ const result=await supabaseClient.from("customer_reviews").select("rating,comment,created_at").eq("approved",true).order("created_at",{ascending:false}).limit(30);
+ if(result.error){area.innerHTML="<p class='reviews-empty'>As avaliações estarão disponíveis em breve.</p>";console.warn("Falha ao carregar avaliações:",result.error);return}
+ const rows=result.data||[];
+ if(!rows.length){area.innerHTML="<p class='reviews-empty'>As avaliações dos clientes aparecerão aqui após as primeiras entregas confirmadas.</p>";return}
+ const average=rows.reduce((sum,x)=>sum+Number(x.rating),0)/rows.length;
+ area.innerHTML="<div class='reviews-summary'><strong>"+average.toFixed(1).replace(".",",")+"</strong><span>★★★★★</span><small>média de "+rows.length+" "+(rows.length===1?"avaliação":"avaliações")+"</small></div><div class='reviews-cards'>"+rows.map(x=>"<article class='review-card'><div class='review-stars'>"+("★".repeat(Number(x.rating))+"☆".repeat(5-Number(x.rating)))+"</div><p>"+escapeHtml(x.comment)+"</p><div class='review-card-foot'><span>Compra verificada</span><time>"+displayDate(x.created_at)+"</time></div></article>").join("")+"</div>";
+}
+
 async function loadAdminDashboard(tab){
  if(!currentUser||!isAdmin||!supabaseClient)return;
  document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x.dataset.adminTab===tab));
@@ -1851,6 +1914,11 @@ async function loadAdminDashboard(tab){
   const [pr,ar]=await Promise.all([supabaseClient.from("profiles").select("user_id,full_name,phone").order("created_at",{ascending:false}),supabaseClient.from("loyalty_accounts").select("user_id,points")]);
   if(pr.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar clientes.</p>";return}
   area.innerHTML=(pr.data||[]).length?pr.data.map(p=>"<article class='dashboard-card'><h3>"+escapeHtml(p.full_name||"Cliente sem nome")+"</h3><p><strong>Telefone:</strong> "+escapeHtml(p.phone||"Não informado")+"</p><p class='dashboard-muted'>"+p.user_id+"</p><p><strong>Pontos:</strong> "+Number((ar.data||[]).find(x=>x.user_id===p.user_id)?.points||0)+"</p></article>").join(""):"<p class='dashboard-empty'>Nenhum cliente cadastrado.</p>";
+ }else if(tab==="reviews"){
+  const rv=await supabaseClient.from("customer_reviews").select("id,order_id,user_id,rating,comment,approved,created_at").order("created_at",{ascending:false}).limit(100);
+  if(rv.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar avaliações: "+escapeHtml(rv.error.message)+"</p>";return}
+  const rows=rv.data||[];
+  area.innerHTML=rows.length?rows.map(x=>"<article class='dashboard-card'><div class='dashboard-heading'><div><h3>"+("★".repeat(Number(x.rating))+"☆".repeat(5-Number(x.rating)))+"</h3><p class='dashboard-muted'>Pedido #"+String(x.order_id).slice(0,8).toUpperCase()+" · "+displayDate(x.created_at)+"</p></div><span class='dashboard-status "+(x.approved?"delivered":"pending")+"'>"+(x.approved?"Publicada":"Aguardando")+"</span></div><p>"+escapeHtml(x.comment)+"</p><p class='dashboard-muted'>Cliente: "+String(x.user_id).slice(0,8)+"</p><div class='review-admin-actions'>"+(!x.approved?"<button type='button' class='review-submit' onclick='moderateCustomerReview("+jsArg(x.id)+",true)'>Publicar</button>":"")+"<button type='button' class='review-delete' onclick='moderateCustomerReview("+jsArg(x.id)+",false)'>Excluir</button></div></article>").join(""):"<p class='dashboard-empty'>Ainda não há avaliações enviadas.</p>";
  }else if(tab==="points"){
   const [ar,pr]=await Promise.all([supabaseClient.from("loyalty_accounts").select("user_id,points,spend_remainder").order("points",{ascending:false}),supabaseClient.from("profiles").select("user_id,full_name")]);
   if(ar.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível consultar os pontos.</p>";return}
