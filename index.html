@@ -892,6 +892,21 @@ const STORE_WHATSAPP="5538992041456";
 const RECENT_SEARCHES_KEY="bigode-recent-searches";
 const MAX_RECENT_SEARCHES=5;
 let currentTheme="dark",toastTimer,cart=[],cancelModalMode="";
+const CART_STORAGE_PREFIX="bigode-cart-v1:";
+function getCartStorageKey(){return currentUser?.id?CART_STORAGE_PREFIX+currentUser.id:null}
+function saveCartToStorage(){
+ const key=getCartStorageKey();if(!key||isAdmin)return;
+ try{localStorage.setItem(key,JSON.stringify(cart))}catch(e){console.warn("Não foi possível salvar o carrinho:",e)}
+}
+function restoreCartFromStorage(){
+ const key=getCartStorageKey();if(!key||isAdmin)return;
+ try{
+  const saved=JSON.parse(localStorage.getItem(key)||"[]");
+  cart=Array.isArray(saved)?saved.filter(item=>item&&Number.isFinite(Number(item.id))&&Number.isFinite(Number(item.price))&&Number.isFinite(Number(item.quantity))&&Number(item.quantity)>0&&typeof item.variantKey==="string").map(item=>({...item,quantity:Math.max(1,Math.floor(Number(item.quantity))),price:Number(item.price)})):[];
+ }catch(e){cart=[];console.warn("Não foi possível recuperar o carrinho:",e)}
+ renderCart();
+}
+function scrollToTopAfterLogin(){setTimeout(()=>window.scrollTo({top:0,behavior:"smooth"}),80)}
 let cartLoyaltyPoints=0,cartRedeemPoints=0,cartLoyaltyLoaded=false,cartRedeemOpen=false;
 let supabaseClient=null,currentUser=null,authMode="login";
 let currentInfoProduct=null;
@@ -955,7 +970,7 @@ function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const s=aut
 async function handleAccountButton(){if(currentUser){const approved=await askAdminConfirmation("logout");if(!approved)return;const {error}=await supabaseClient.auth.signOut();if(error){showToast("Não foi possível sair da conta.","error");return}currentUser=null;updateAccountButton();showToast("Você saiu da sua conta.")}else openAuthModal()}
 function savePendingCartAction(id,variant){try{sessionStorage.setItem("bigode-pending-cart-action",JSON.stringify({id,variant:variant||null}))}catch(e){}}
 function resumePendingCartAction(){let p=null;try{p=JSON.parse(sessionStorage.getItem("bigode-pending-cart-action")||"null")}catch(e){}if(!p||!currentUser)return;try{sessionStorage.removeItem("bigode-pending-cart-action")}catch(e){}closeAuthModal();addToCart(p.id,p.variant,true)}
-async function initializeSupabaseAuth(){try{if(!window.supabase||!window.supabase.createClient)throw new Error("Biblioteca de autenticação indisponível.");supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);loadPublicReviews();const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;updateAccountButton();supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountButton();setTimeout(()=>refreshUserAccess(),0);if(event==="SIGNED_IN"&&currentUser)setTimeout(resumePendingCartAction,0)});await refreshUserAccess();if(currentUser)resumePendingCartAction()}catch(error){console.error("Falha ao iniciar autenticação:",error);showToast("Não foi possível conectar ao sistema de contas. Atualize a página.","error")}}
+async function initializeSupabaseAuth(){try{if(!window.supabase||!window.supabase.createClient)throw new Error("Biblioteca de autenticação indisponível.");supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);loadPublicReviews();const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;updateAccountButton();supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountButton();setTimeout(()=>refreshUserAccess(),0);if(event==="SIGNED_IN"&&currentUser){scrollToTopAfterLogin();setTimeout(resumePendingCartAction,0)}});await refreshUserAccess();if(currentUser)resumePendingCartAction()}catch(error){console.error("Falha ao iniciar autenticação:",error);showToast("Não foi possível conectar ao sistema de contas. Atualize a página.","error")}}
 
 document.getElementById("auth-form").addEventListener("submit",async event=>{
  event.preventDefault();
@@ -1753,6 +1768,7 @@ function renderCart(){
  const subtotal=getOrderSubtotal(),total=getOrderTotal(),totalArea=document.getElementById("total");
  if(cartRedeemPoints>0)totalArea.innerHTML=money(total)+"<small>Subtotal: "+money(subtotal)+" · Desconto: −"+money(cartRedeemPoints)+"</small>";else totalArea.textContent=money(total);
  document.querySelector(".finish-shopping").disabled=cart.length===0;
+ saveCartToStorage();
  document.querySelector(".finish-shopping").style.opacity=cart.length===0?".5":"1";
  if(document.getElementById("checkout-form").classList.contains("show"))renderPaymentDetails();
 }
@@ -1871,6 +1887,7 @@ async function refreshUserAccess(){
  }
  updateAccountButton();
  if(!currentUser)closeDashboards();
+ else if(!isAdmin)restoreCartFromStorage();
  await syncProductsFromDatabase();
 }
 async function syncProductsFromDatabase(){
