@@ -1577,7 +1577,13 @@ function renderCategoryShortcuts(filteredProducts){
 }
 
 function getCategoryProducts(category){
- return productsList.filter(product=>product.category?product.category===category.id:category.ids.includes(product.id));
+ return productsList.filter(product=>{
+  if(product.category){
+   const productCategory=categorySlug(product.category);
+   return productCategory===category.id||product.category===category.name;
+  }
+  return category.ids.includes(product.id);
+ });
 }
 function getProductPriceBounds(product){
  if(product.customCover)return{min:25,max:42};
