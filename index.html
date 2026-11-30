@@ -437,7 +437,7 @@ body.admin-workspace>.hero,body.admin-workspace>main,body.admin-workspace>footer
 body.admin-workspace #admin-dashboard{display:block!important;max-width:1180px;min-height:calc(100vh - 90px);margin:18px auto;padding:24px 20px;border-radius:18px}
 body.admin-workspace #admin-dashboard .dashboard-heading{position:sticky;top:0;z-index:5;padding:10px 0;background:#171717}
 body[data-theme="light"].admin-workspace #admin-dashboard .dashboard-heading{background:#fff}
-body.admin-mode .product-buttons .add,body.admin-mode .product-info-add,body.admin-mode .film-add-button{display:none!important}
+body.admin-mode .product-buttons,body.admin-mode .product-info-add,body.admin-mode .film-add-button{display:none!important}
 .admin-catalog-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.admin-catalog-actions button{padding:10px 6px;border-radius:9px;background:#263b35;color:#b9ffe0;font-size:11px;font-weight:bold}.admin-catalog-actions .admin-catalog-delete{background:#54232a;color:#ffb4bc}.admin-catalog-actions .stock-action{grid-column:1/-1;background:#3b3420;color:#ffe2a0}.admin-edit-overlay{position:fixed;inset:0;z-index:12000;background:#000c;display:flex;align-items:center;justify-content:center;padding:15px;opacity:0;visibility:hidden;transition:.2s}.admin-edit-overlay.open{opacity:1;visibility:visible}.admin-edit-card{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:#191919;color:#fff;border:2px solid #40DCCB;border-radius:18px;padding:17px}.admin-edit-card>label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}.admin-edit-card input:not([type=checkbox]){display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #555;border-radius:9px;background:#101010;color:white}.admin-edit-card .admin-edit-check{display:flex;align-items:center;gap:9px}.admin-edit-check input{width:18px;height:18px;accent-color:#40DCCB}.admin-edit-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.admin-edit-buttons button{padding:12px;border-radius:9px;background:#333;color:#fff;font-weight:bold}.admin-edit-buttons button[type=submit]{background:#20d875;color:#101010}.admin-product-form{background:#1c1c1c;border:1px solid #40DCCB;border-radius:16px;padding:16px;margin:14px 0 22px}.admin-category-create{margin:8px 0 12px}.admin-category-create>.dashboard-action{background:#303039;color:#eee;border:1px solid #555}.admin-category-create>div{margin-top:9px;padding:12px;border:1px solid #444;border-radius:11px;background:#151515}.admin-category-create>div .dashboard-action{width:100%;margin-top:9px}.admin-product-form h3{margin-bottom:12px}.admin-product-form label{display:block;font-size:12px;font-weight:bold;margin:10px 0 5px}.admin-product-form input,.admin-product-form select{width:100%;padding:11px;border-radius:9px;border:1px solid #555;background:#111;color:white}.admin-product-image-preview{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:10px;margin-top:8px}.admin-promo-note{color:#40DCCB;font-size:12px;margin-top:6px}.admin-delete{background:#54232a!important;color:#ffb4bc!important;border:1px solid #a63a49!important;margin-left:8px}.promo-old{color:#999;text-decoration:line-through;font-size:12px;margin-right:7px}.promo-current{color:#ff75b5;font-weight:900}
 
 /* CONFIRMAÇÃO ELEGANTE DAS AÇÕES DO ADMIN */
@@ -927,6 +927,32 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
  .admin-menu-panel{right:12px;bottom:98px;width:calc(100% - 24px);padding:15px}
  .admin-menu-grid>button{min-height:96px}
 }
+
+
+/* AÇÕES E FORMULÁRIOS DO CATÁLOGO */
+.admin-catalog-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid #34343b}
+.admin-catalog-actions button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 7px;border:1px solid #41414a;border-radius:10px;background:#25252d;color:#e8e8ed;font-size:12px;font-weight:750;transition:transform .16s,border-color .16s,background .16s}
+.admin-catalog-actions button:active{transform:scale(.97)}.admin-catalog-actions button span{font-size:16px;line-height:1}
+.admin-catalog-actions .admin-action-info{background:#1c3031;border-color:#31575a;color:#9be5e0}
+.admin-catalog-actions .admin-action-edit{background:#282b3d;border-color:#41486d;color:#c4caff}
+.admin-catalog-actions .admin-action-stock{background:#3a3222;border-color:#67532c;color:#f3d18a}
+.admin-catalog-actions .admin-action-delete{background:#39252b;border-color:#68404a;color:#ffb4c0}
+.admin-product-form{background:linear-gradient(150deg,#1d1d24,#151519);border:1px solid #34343d;border-radius:19px;padding:18px;box-shadow:0 12px 32px #0003}
+.admin-form-heading{margin-bottom:17px}.admin-form-kicker{font-size:10px;letter-spacing:2px;color:#40DCCB;font-weight:900}
+.admin-form-heading h3{font-size:21px;margin:5px 0}.admin-form-heading p{font-size:12px;color:#aaa;line-height:1.5}
+.admin-product-form label{margin:12px 0 6px;color:#e6e6e9;font-size:12px}
+.admin-product-form input,.admin-product-form select,.admin-product-form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #44444f;background:#111116;color:#f7f7f8;outline:none}
+.admin-product-form input:focus,.admin-product-form select:focus,.admin-product-form textarea:focus{border-color:#40DCCB;box-shadow:0 0 0 3px #40DCCB18}
+.admin-product-form textarea{resize:vertical;line-height:1.5}
+.admin-form-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-category-create{margin:18px 0;padding:14px;border:1px solid #3c4144;border-radius:14px;background:#14191a}
+.admin-subheading{display:flex;justify-content:space-between;align-items:center}.admin-subheading h4{font-size:14px}.admin-subheading span{font-size:9px;letter-spacing:1px;color:#40DCCB;font-weight:800}
+.admin-category-create button{width:100%;margin-top:12px;padding:12px;border-radius:10px;background:#253c39;color:#aaf4e7;border:1px solid #3c756c;font-weight:800}
+.admin-product-form .admin-save-product{width:100%;margin-top:17px;padding:14px;border-radius:11px;background:linear-gradient(120deg,#40DCCB,#20d875);color:#081713;font-weight:900}
+.admin-form-check{display:flex!important;align-items:center;gap:9px}.admin-form-check input{width:18px!important;height:18px;accent-color:#40DCCB}
+.admin-edit-card textarea,.admin-edit-card select{display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #555;border-radius:9px;background:#101010;color:white}
+.admin-edit-card textarea{resize:vertical;line-height:1.5}
+@media(max-width:380px){.admin-form-two{grid-template-columns:1fr}.admin-catalog-actions button{font-size:11px}}
 
 </style>
 </head>
@@ -1545,7 +1571,7 @@ function renderCategoryShortcuts(filteredProducts){
 }
 
 function getCategoryProducts(category){
- return productsList.filter(product=>category.ids.includes(product.id));
+ return productsList.filter(product=>product.category?product.category===category.id:category.ids.includes(product.id));
 }
 function getProductPriceBounds(product){
  if(product.customCover)return{min:25,max:42};
@@ -1596,7 +1622,7 @@ function createProductCard(product){
  <button class="product-info-button" type="button" onclick="showProductInfo(${product.id})">Informações</button>
  <button class="add" type="button" ${addDisabled?"disabled":""} onclick="${product.customCover?`showProductInfo(${product.id})`:`addToCart(${product.id})`}">${product.outOfStock?"Sem estoque":addDisabled?"Indisponível":"+ Adicionar"}</button>
  </div>
- ${isAdmin?`<div class="admin-catalog-actions"><button type="button" onclick="openCatalogProductEditor(${product.id})">Editar</button><button type="button" class="admin-catalog-delete" onclick="removeCatalogProduct(${product.id})">Excluir</button><button type="button" class="stock-action" onclick="markCatalogProductOutOfStock(${product.id},${product.outOfStock?"false":"true"})">${product.outOfStock?"Repor estoque":"Marcar em falta · preço a definir"}</button></div>`:""}
+ ${isAdmin?`<div class="admin-catalog-actions"><button type="button" class="admin-action-info" onclick="showProductInfo(${product.id})"><span>ⓘ</span> Informações</button><button type="button" class="admin-action-edit" onclick="openCatalogProductEditor(${product.id})"><span>✎</span> Editar</button><button type="button" class="admin-action-stock" onclick="markCatalogProductOutOfStock(${product.id},${product.outOfStock?"false":"true"})"><span>◷</span> ${product.outOfStock?"Repor estoque":"Marcar em falta"}</button><button type="button" class="admin-action-delete" onclick="removeCatalogProduct(${product.id})"><span>⌫</span> Excluir</button></div>`:""}
  </div>
  </div>`;
 }
@@ -1729,7 +1755,7 @@ function renderProducts(){
  if(activeCategory){
  const category=catalogCategories.find(item=>item.id===activeCategory);
  if(!category){activeCategory=null;renderProducts();return}
- let items=filtered.filter(product=>category.ids.includes(product.id));
+ let items=getCategoryProducts(category).filter(product=>filtered.includes(product));
  if(sort==="low")items.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
  else if(sort==="high")items.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));
  else if(sort==="az")items.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
