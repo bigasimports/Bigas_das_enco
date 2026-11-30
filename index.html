@@ -954,6 +954,7 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
 .admin-edit-card textarea{resize:vertical;line-height:1.5}
 @media(max-width:380px){.admin-form-two{grid-template-columns:1fr}.admin-catalog-actions button{font-size:11px}}
 
+.admin-category-create{margin:18px 0;padding:14px;border:1px solid #3c4144;border-radius:14px;background:#14191a}.admin-category-create button{width:100%;margin-top:12px;padding:12px;border-radius:10px;background:#253c39;color:#aaf4e7;border:1px solid #3c756c;font-weight:800}.admin-subheading{display:flex;justify-content:space-between;align-items:center}.admin-subheading h4{font-size:14px}.admin-subheading span{font-size:9px;letter-spacing:1px;color:#40DCCB;font-weight:800}
 </style>
 </head>
 <body data-theme="dark">
@@ -1520,12 +1521,12 @@ const catalogCategories=[
 async function loadCatalogCategories(){
  if(!supabaseClient)return;
  try{
-  const r=await supabaseClient.from("product_categories").select("id,name,icon,sort_order").eq("active",true).order("sort_order",{ascending:true});
+  const r=await supabaseClient.from("product_categories").select("id,name,icon,image_url,sort_order").eq("active",true).order("sort_order",{ascending:true});
   if(r.error)throw r.error;
   const existing=new Map(catalogCategories.map(c=>[c.id,c]));
   const merged=(r.data||[]).map(row=>{
    const base=existing.get(row.id);
-   return base?{...base,name:row.name,icon:row.icon||base.icon}:{id:row.id,name:row.name,icon:row.icon||"📦",ids:[]};
+   return base?{...base,name:row.name,icon:row.icon||base.icon,photo:row.image_url||base.photo||"",imageUrl:row.image_url||""}:{id:row.id,name:row.name,icon:row.icon||"📦",photo:row.image_url||"",imageUrl:row.image_url||"",ids:[]};
   });
   if(merged.length)catalogCategories.splice(0,catalogCategories.length,...merged);
   renderProducts();
@@ -1543,14 +1544,15 @@ function categorySlug(value){
  return value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
 async function createAdminCategory(){
- if(!isAdmin||!supabaseClient)return;
- const input=document.getElementById("new-category-name"),name=input?.value.trim();
+ if(!isAdmin||!supabaseClient){showToast("Entre como administrador para criar categorias.","error");return}
+ const input=document.getElementById("new-category-name"),name=input?.value.trim(),file=document.getElementById("new-category-image")?.files?.[0];
  if(!name){showToast("Digite o nome da nova categoria.","error");return}
  const id=categorySlug(name);
  if(!id){showToast("Use um nome válido para a categoria.","error");return}
  if(catalogCategories.some(c=>c.id===id||c.name.toLocaleLowerCase("pt-BR")===name.toLocaleLowerCase("pt-BR"))){showToast("Essa categoria já existe.","error");return}
  try{
-  const r=await supabaseClient.from("product_categories").insert({id,name,icon:"📦",sort_order:catalogCategories.length*10+10}).select("id,name,icon,sort_order").single();
+  const imageUrl=file?await uploadAdminImage(file,"categories"):null;
+  const r=await supabaseClient.from("product_categories").insert({id,name,icon:"📦",image_url:imageUrl,sort_order:catalogCategories.length*10+10}).select("id,name,icon,image_url,sort_order").single();
   if(r.error)throw r.error;
   await loadCatalogCategories();
   const select=document.getElementById("new-product-category");
@@ -1726,7 +1728,7 @@ function chooseSuggestedPhoneModel(model){
 
 function createCategoryCard(category,items){
  const first=items.find(product=>product.photo);
- const categoryPhoto=category.photo|| (first&&first.photo);
+ const categoryPhoto=category.imageUrl||category.photo|| (first&&first.photo);
  const image=categoryPhoto?`<img src="${categoryPhoto}" alt="${escapeHtml(category.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=&quot;fallback&quot;>${category.icon}</span>'">`:`<span class="fallback">${category.icon}</span>`;
  return `<button class="category-card" type="button" onclick="openCategory('${category.id}')">
  <div class="category-image">${image}</div>
@@ -2517,7 +2519,8 @@ async function markCatalogProductOutOfStock(catalogId,markOut=true){
  await syncProductsFromDatabase();showToast(markOut?"Produto marcado em falta. Preço exibido como “A definir”.":"Estoque reposto e preço anterior restaurado.");renderProducts();
 }
 async function previewAdminProductImage(event){const f=event.target.files?.[0],img=document.getElementById("new-product-preview");if(!f||!img)return;if(f.size>5242880){event.target.value="";showToast("A foto deve ter até 5 MB.","error");return}img.src=URL.createObjectURL(f);img.hidden=false}
-async function uploadAdminProductImage(file){if(!file)return null;if(!isAdmin)throw new Error("Apenas o administrador pode enviar fotos.");const ext=(file.name.split(".").pop()||"jpg").toLowerCase(),path="products/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;const u=await supabaseClient.storage.from("product-images").upload(path,file,{contentType:file.type});if(u.error)throw u.error;return supabaseClient.storage.from("product-images").getPublicUrl(path).data.publicUrl}
+async function uploadAdminImage(file,folder="products"){if(!file)return null;if(!isAdmin)throw new Error("Apenas o administrador pode enviar fotos.");if(!file.type.startsWith("image/")||file.size>5242880)throw new Error("Escolha uma imagem de até 5 MB.");const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg",path=folder+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;const u=await supabaseClient.storage.from("product-images").upload(path,file,{contentType:file.type,cacheControl:"3600",upsert:false});if(u.error)throw u.error;return supabaseClient.storage.from("product-images").getPublicUrl(path).data.publicUrl}
+async function uploadAdminProductImage(file){return uploadAdminImage(file,"products")}
 async function createAdminProduct(){if(!isAdmin)return;const name=document.getElementById("new-product-name").value.trim(),price=Number(document.getElementById("new-product-price").value),brand=document.getElementById("new-product-brand").value,category=document.getElementById("new-product-category").value,warranty=document.getElementById("new-product-warranty").value.trim(),file=document.getElementById("new-product-image").files?.[0],promo=document.getElementById("new-product-promo").checked,promoPrice=Number(document.getElementById("new-product-promo-price").value);if(!name||!Number.isFinite(price)||price<=0){showToast("Informe nome e preço válido.","error");return}if(!catalogCategories.some(c=>c.id===category)){showToast("Selecione uma categoria válida.","error");return}if(promo&&(!Number.isFinite(promoPrice)||promoPrice<=0||promoPrice>=price)){showToast("A promoção precisa ser menor que o preço normal.","error");return}try{const photo=await uploadAdminProductImage(file),mx=await supabaseClient.from("products").select("catalog_id").order("catalog_id",{ascending:false}).limit(1).maybeSingle();if(mx.error)throw mx.error;const catalogId=Number(mx.data?.catalog_id||0)+1;const ins=await supabaseClient.from("products").insert({catalog_id:catalogId,name,price,image_url:photo,brand,warranty:warranty||"Consulte a loja",category,active:true,out_of_stock:false,product_type:"standard",options:{},promo_active:promo,promo_price:promo?promoPrice:null,promo_label:promo?"Oferta especial":null}).select().single();if(ins.error)throw ins.error;showToast("Produto adicionado!");await syncProductsFromDatabase();loadAdminDashboard("products")}catch(e){console.error(e);showToast(e.message||"Erro ao cadastrar produto.","error")}}
 async function removeAdminProduct(id){if(!isAdmin||!supabaseClient)return;const approved=await askAdminConfirmation("delete_product");if(!approved)return;const r=await supabaseClient.from("products").update({active:false}).eq("id",id);if(r.error){showToast(r.error.message,"error");return}await syncProductsFromDatabase();showToast("Produto removido do catálogo.");loadAdminDashboard("products")}
 
