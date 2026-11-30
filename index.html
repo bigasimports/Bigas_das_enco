@@ -2471,11 +2471,23 @@ async function removeCatalogProduct(catalogId){
 async function markCatalogProductOutOfStock(catalogId,markOut=true){
  if(!isAdmin||!supabaseClient)return;
  const approved=await askAdminConfirmation(markOut?"mark_out_of_stock":"restore_stock");if(!approved)return;
- const patch=markOut?{price:null,out_of_stock:true,promo_active:false,promo_price:null,promo_label:null}:{out_of_stock:false};
+ const current=await supabaseClient.from("products").select("id,price,options").eq("catalog_id",Number(catalogId)).maybeSingle();
+ if(current.error){showToast("Não foi possível consultar o produto: "+current.error.message,"error");return}
+ if(!current.data){showToast("Não encontrei esse produto no cadastro.","error");return}
+ const options=current.data.options&&typeof current.data.options==="object"&&!Array.isArray(current.data.options)?{...current.data.options}:{};
+ let patch;
+ if(markOut){
+  if(current.data.price!==null&&current.data.price!==undefined)options._price_before_tbd=Number(current.data.price);
+  patch={price:null,out_of_stock:true,promo_active:false,promo_price:null,promo_label:null,options};
+ }else{
+  const previous=Number(options._price_before_tbd);
+  delete options._price_before_tbd;
+  patch={price:Number.isFinite(previous)&&previous>0?previous:null,out_of_stock:false,options};
+ }
  const r=await supabaseClient.from("products").update(patch).eq("catalog_id",Number(catalogId)).select("id").maybeSingle();
  if(r.error){showToast("Não foi possível atualizar o estoque: "+r.error.message,"error");return}
- if(!r.data){showToast("Não encontrei esse produto no cadastro.","error");return}
- await syncProductsFromDatabase();showToast(markOut?"Produto marcado em falta. Preço a definir.":"Estoque atualizado. Revise o preço antes de liberar encomendas.");renderProducts();
+ if(!r.data){showToast("Não foi possível confirmar a atualização.","error");return}
+ await syncProductsFromDatabase();showToast(markOut?"Produto marcado em falta. Preço exibido como “A definir”.":"Estoque reposto e preço anterior restaurado.");renderProducts();
 }
 async function previewAdminProductImage(event){const f=event.target.files?.[0],img=document.getElementById("new-product-preview");if(!f||!img)return;if(f.size>5242880){event.target.value="";showToast("A foto deve ter até 5 MB.","error");return}img.src=URL.createObjectURL(f);img.hidden=false}
 async function uploadAdminProductImage(file){if(!file)return null;if(!isAdmin)throw new Error("Apenas o administrador pode enviar fotos.");const ext=(file.name.split(".").pop()||"jpg").toLowerCase(),path="products/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;const u=await supabaseClient.storage.from("product-images").upload(path,file,{contentType:file.type});if(u.error)throw u.error;return supabaseClient.storage.from("product-images").getPublicUrl(path).data.publicUrl}
