@@ -438,7 +438,7 @@ body.admin-workspace #admin-dashboard{display:block!important;max-width:1180px;m
 body.admin-workspace #admin-dashboard .dashboard-heading{position:sticky;top:0;z-index:5;padding:10px 0;background:#171717}
 body[data-theme="light"].admin-workspace #admin-dashboard .dashboard-heading{background:#fff}
 body.admin-mode .product-buttons .add,body.admin-mode .product-info-add,body.admin-mode .film-add-button{display:none!important}
-.admin-catalog-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.admin-catalog-actions button{padding:10px 6px;border-radius:9px;background:#263b35;color:#b9ffe0;font-size:12px;font-weight:bold}.admin-catalog-actions .admin-catalog-delete{background:#54232a;color:#ffb4bc}.admin-edit-overlay{position:fixed;inset:0;z-index:12000;background:#000c;display:flex;align-items:center;justify-content:center;padding:15px;opacity:0;visibility:hidden;transition:.2s}.admin-edit-overlay.open{opacity:1;visibility:visible}.admin-edit-card{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:#191919;color:#fff;border:2px solid #40DCCB;border-radius:18px;padding:17px}.admin-edit-card>label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}.admin-edit-card input:not([type=checkbox]){display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #555;border-radius:9px;background:#101010;color:white}.admin-edit-card .admin-edit-check{display:flex;align-items:center;gap:9px}.admin-edit-check input{width:18px;height:18px;accent-color:#40DCCB}.admin-edit-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.admin-edit-buttons button{padding:12px;border-radius:9px;background:#333;color:#fff;font-weight:bold}.admin-edit-buttons button[type=submit]{background:#20d875;color:#101010}.admin-product-form{background:#1c1c1c;border:1px solid #40DCCB;border-radius:16px;padding:16px;margin:14px 0 22px}.admin-product-form h3{margin-bottom:12px}.admin-product-form label{display:block;font-size:12px;font-weight:bold;margin:10px 0 5px}.admin-product-form input,.admin-product-form select{width:100%;padding:11px;border-radius:9px;border:1px solid #555;background:#111;color:white}.admin-product-image-preview{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:10px;margin-top:8px}.admin-promo-note{color:#40DCCB;font-size:12px;margin-top:6px}.admin-delete{background:#54232a!important;color:#ffb4bc!important;border:1px solid #a63a49!important;margin-left:8px}.promo-old{color:#999;text-decoration:line-through;font-size:12px;margin-right:7px}.promo-current{color:#ff75b5;font-weight:900}
+.admin-catalog-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.admin-catalog-actions button{padding:10px 6px;border-radius:9px;background:#263b35;color:#b9ffe0;font-size:12px;font-weight:bold}.admin-catalog-actions .admin-catalog-delete{background:#54232a;color:#ffb4bc}.admin-edit-overlay{position:fixed;inset:0;z-index:12000;background:#000c;display:flex;align-items:center;justify-content:center;padding:15px;opacity:0;visibility:hidden;transition:.2s}.admin-edit-overlay.open{opacity:1;visibility:visible}.admin-edit-card{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:#191919;color:#fff;border:2px solid #40DCCB;border-radius:18px;padding:17px}.admin-edit-card>label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}.admin-edit-card input:not([type=checkbox]){display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #555;border-radius:9px;background:#101010;color:white}.admin-edit-card .admin-edit-check{display:flex;align-items:center;gap:9px}.admin-edit-check input{width:18px;height:18px;accent-color:#40DCCB}.admin-edit-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.admin-edit-buttons button{padding:12px;border-radius:9px;background:#333;color:#fff;font-weight:bold}.admin-edit-buttons button[type=submit]{background:#20d875;color:#101010}.admin-product-form{background:#1c1c1c;border:1px solid #40DCCB;border-radius:16px;padding:16px;margin:14px 0 22px}.admin-category-create{margin:8px 0 12px}.admin-category-create>.dashboard-action{background:#303039;color:#eee;border:1px solid #555}.admin-category-create>div{margin-top:9px;padding:12px;border:1px solid #444;border-radius:11px;background:#151515}.admin-category-create>div .dashboard-action{width:100%;margin-top:9px}.admin-product-form h3{margin-bottom:12px}.admin-product-form label{display:block;font-size:12px;font-weight:bold;margin:10px 0 5px}.admin-product-form input,.admin-product-form select{width:100%;padding:11px;border-radius:9px;border:1px solid #555;background:#111;color:white}.admin-product-image-preview{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:10px;margin-top:8px}.admin-promo-note{color:#40DCCB;font-size:12px;margin-top:6px}.admin-delete{background:#54232a!important;color:#ffb4bc!important;border:1px solid #a63a49!important;margin-left:8px}.promo-old{color:#999;text-decoration:line-through;font-size:12px;margin-right:7px}.promo-current{color:#ff75b5;font-weight:900}
 
 /* CONFIRMAÇÃO ELEGANTE DAS AÇÕES DO ADMIN */
 .admin-confirm-overlay{position:fixed;inset:0;z-index:13000;background:#000c;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:.22s}
@@ -1491,6 +1491,49 @@ const catalogCategories=[
  {id:"acessorios",name:"Acessórios",icon:"✨",ids:[34,46,47]},
  {id:"peliculas",name:"Películas",icon:"🛡️",photo:"imagens/IMG_1321.webp",ids:[51,52,53]}
 ];
+async function loadCatalogCategories(){
+ if(!supabaseClient)return;
+ try{
+  const r=await supabaseClient.from("product_categories").select("id,name,icon,sort_order").eq("active",true).order("sort_order",{ascending:true});
+  if(r.error)throw r.error;
+  const existing=new Map(catalogCategories.map(c=>[c.id,c]));
+  const merged=(r.data||[]).map(row=>{
+   const base=existing.get(row.id);
+   return base?{...base,name:row.name,icon:row.icon||base.icon}:{id:row.id,name:row.name,icon:row.icon||"📦",ids:[]};
+  });
+  if(merged.length)catalogCategories.splice(0,catalogCategories.length,...merged);
+  renderProducts();
+  renderAdminProductCategoryOptions();
+ }catch(e){console.warn("Não foi possível carregar categorias:",e)}
+}
+function renderAdminProductCategoryOptions(){
+ const select=document.getElementById("new-product-category");
+ if(!select)return;
+ const selected=select.value;
+ select.innerHTML=catalogCategories.map(c=>"<option value='"+escapeHtml(c.id)+"'>"+escapeHtml(c.name)+"</option>").join("");
+ if(catalogCategories.some(c=>c.id===selected))select.value=selected;
+}
+function categorySlug(value){
+ return value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+}
+async function createAdminCategory(){
+ if(!isAdmin||!supabaseClient)return;
+ const input=document.getElementById("new-category-name"),name=input?.value.trim();
+ if(!name){showToast("Digite o nome da nova categoria.","error");return}
+ const id=categorySlug(name);
+ if(!id){showToast("Use um nome válido para a categoria.","error");return}
+ if(catalogCategories.some(c=>c.id===id||c.name.toLocaleLowerCase("pt-BR")===name.toLocaleLowerCase("pt-BR"))){showToast("Essa categoria já existe.","error");return}
+ try{
+  const r=await supabaseClient.from("product_categories").insert({id,name,icon:"📦",sort_order:catalogCategories.length*10+10}).select("id,name,icon,sort_order").single();
+  if(r.error)throw r.error;
+  await loadCatalogCategories();
+  const select=document.getElementById("new-product-category");
+  if(select)select.value=id;
+  if(input)input.value="";
+  showToast("Categoria criada e selecionada!");
+ }catch(e){console.error(e);showToast(e.message||"Não foi possível criar a categoria.","error")}
+}
+
 let activeCategory=null;
 
 function renderCategoryShortcuts(filteredProducts){
@@ -2092,6 +2135,7 @@ async function refreshUserAccess(){
  updateAccountButton();
  if(!currentUser)closeDashboards();
  else if(!isAdmin)restoreCartFromStorage();
+ await loadCatalogCategories();
  await syncProductsFromDatabase();
 }
 async function syncProductsFromDatabase(){
@@ -2109,7 +2153,7 @@ async function syncProductsFromDatabase(){
  return p;
  });
  const known=new Set(defaultProductsList.map(p=>Number(p.id)));
- (r.data||[]).filter(row=>!known.has(Number(row.catalog_id))).forEach(row=>{next.push({id:Number(row.catalog_id),name:row.name,price:row.price===null?null:Number(row.price),regularPrice:row.price===null?null:Number(row.price),promoActive:!!row.promo_active,promoPrice:row.promo_price===null?null:Number(row.promo_price),photo:row.image_url||"",brand:row.brand||"Outras",warranty:row.warranty||"Consulte a loja",image:row.emoji||"",outOfStock:!!row.out_of_stock,startingPrice:!!row.starting_price,description:row.description||"",category:row.category||"acessorios"});const cat=catalogCategories.find(c=>c.id===(row.category||"acessorios"))||catalogCategories.find(c=>c.id==="acessorios");if(cat&&!cat.ids.includes(Number(row.catalog_id)))cat.ids.push(Number(row.catalog_id))});
+ (r.data||[]).filter(row=>!known.has(Number(row.catalog_id))).forEach(row=>{const productId=Number(row.catalog_id),categoryId=row.category||"acessorios";next.push({id:productId,name:row.name,price:row.price===null?null:Number(row.price),regularPrice:row.price===null?null:Number(row.price),promoActive:!!row.promo_active,promoPrice:row.promo_price===null?null:Number(row.promo_price),photo:row.image_url||"",brand:row.brand||"Outras",warranty:row.warranty||"Consulte a loja",image:row.emoji||"",outOfStock:!!row.out_of_stock,startingPrice:!!row.starting_price,description:row.description||"",category:categoryId});const cat=catalogCategories.find(c=>c.id===categoryId);if(cat&&!cat.ids.includes(productId))cat.ids.push(productId)});
  productsList.splice(0,productsList.length,...next);
  if(typeof renderProducts==="function")renderProducts();
  }catch(e){console.error("Falha ao sincronizar catálogo:",e)}
@@ -2285,7 +2329,7 @@ async function loadAdminDashboard(tab){
  return "<article class='dashboard-card admin-order-card'><div class='dashboard-heading'><div><h3>Pedido #"+o.id.slice(0,8).toUpperCase()+"</h3><p class='dashboard-muted'>"+displayDate(o.created_at)+" · "+escapeHtml(name)+"</p></div><span class='dashboard-status "+orderStatusClass(o.status)+"'>"+orderStatusName(o.status)+"</span></div><div class='admin-order-details'><p><strong>Telefone:</strong> "+escapeHtml(n.customer_phone||p.phone||"Não informado")+"</p><p><strong>Endereço:</strong> "+escapeHtml(n.customer_address||"Não informado")+"</p><p><strong>Pagamento:</strong> "+escapeHtml(n.payment_method||"Não informado")+"</p><p class='admin-order-total'><strong>Total:</strong> "+money(o.total)+"</p>"+(Number(o.points_redeemed||0)>0?"<p><strong>Desconto de pontos:</strong> -"+money(o.points_discount)+" ("+Number(o.points_redeemed)+" pontos)</p>":"")+"</div>"+orderItemsHtml(items.filter(i=>i.order_id===o.id))+actions+"</article>";
  }).join("");
  }else if(tab==="products"){
- area.innerHTML="<div class='admin-product-form'><h3>＋ Adicionar novo produto</h3><p class='dashboard-muted'>Use esta área somente para cadastrar produtos novos. Para conferir os produtos que já estão no catálogo, localize-os diretamente na loja.</p><label>Nome<input id='new-product-name' placeholder='Nome do produto'></label><label>Preço normal (R$)<input id='new-product-price' type='number' min='0' step='0.01'></label><label>Marca<select id='new-product-brand'><option>FAM</option><option>Gold</option><option>Gold Plus</option><option>One-X</option><option>H&#39;Maston</option><option>Outras</option></select></label><label>Categoria<select id='new-product-category'><option value='acessorios'>Acessórios</option><option value='cabos'>Cabos</option><option value='carregadores'>Carregadores</option><option value='fones'>Fones</option><option value='suportes'>Suportes</option></select></label><label>Garantia<input id='new-product-warranty' placeholder='Ex.: 3 meses'></label><label>Foto<input id='new-product-image' type='file' accept='image/jpeg,image/png,image/webp' onchange='previewAdminProductImage(event)'></label><img id='new-product-preview' class='admin-product-image-preview' hidden><label><input id='new-product-promo' type='checkbox' onchange='this.parentNode.nextElementSibling.hidden=!this.checked'> Este produto terá promoção?</label><div hidden><label>Preço promocional (R$)<input id='new-product-promo-price' type='number' min='0' step='0.01'></label><p class='admin-promo-note'>O preço promocional vale apenas para este produto.</p></div><button class='dashboard-action' type='button' onclick='createAdminProduct()'>Salvar novo produto</button></div><p class='dashboard-muted'>As fotos serão armazenadas no Supabase, sem precisar enviá-las ao GitHub.</p>";
+ area.innerHTML="<div class='admin-product-form'><h3>＋ Adicionar novo produto</h3><p class='dashboard-muted'>Use esta área somente para cadastrar produtos novos. Para conferir os produtos que já estão no catálogo, localize-os diretamente na loja.</p><label>Nome<input id='new-product-name' placeholder='Nome do produto'></label><label>Preço normal (R$)<input id='new-product-price' type='number' min='0' step='0.01'></label><label>Marca<select id='new-product-brand'><option>FAM</option><option>Gold</option><option>Gold Plus</option><option>One-X</option><option>H&#39;Maston</option><option>Outras</option></select></label><label>Categoria<select id='new-product-category'><option value='acessorios'>Acessórios</option></select></label><div class='admin-category-create'><button type='button' class='dashboard-action' onclick='document.getElementById("new-category-inline").hidden=!document.getElementById("new-category-inline").hidden'>＋ Criar nova categoria</button><div id='new-category-inline' hidden><label>Nome da nova categoria<input id='new-category-name' type='text' maxlength='40' placeholder='Ex.: Películas privativas'></label><button type='button' class='dashboard-action' onclick='createAdminCategory()'>Salvar categoria</button></div></div><label>Garantia<input id='new-product-warranty' placeholder='Ex.: 3 meses'></label><label>Foto<input id='new-product-image' type='file' accept='image/jpeg,image/png,image/webp' onchange='previewAdminProductImage(event)'></label><img id='new-product-preview' class='admin-product-image-preview' hidden><label><input id='new-product-promo' type='checkbox' onchange='this.parentNode.nextElementSibling.hidden=!this.checked'> Este produto terá promoção?</label><div hidden><label>Preço promocional (R$)<input id='new-product-promo-price' type='number' min='0' step='0.01'></label><p class='admin-promo-note'>O preço promocional vale apenas para este produto.</p></div><button class='dashboard-action' type='button' onclick='createAdminProduct()'>Salvar novo produto</button></div><p class='dashboard-muted'>As fotos serão armazenadas no Supabase, sem precisar enviá-las ao GitHub.</p>";
  }else if(tab==="customers"){
  const [pr,ar,admins]=await Promise.all([
  supabaseClient.from("profiles").select("user_id,customer_code,full_name,phone,created_at").order("created_at",{ascending:false}),
@@ -2414,7 +2458,7 @@ async function removeCatalogProduct(catalogId){
 }
 async function previewAdminProductImage(event){const f=event.target.files?.[0],img=document.getElementById("new-product-preview");if(!f||!img)return;if(f.size>5242880){event.target.value="";showToast("A foto deve ter até 5 MB.","error");return}img.src=URL.createObjectURL(f);img.hidden=false}
 async function uploadAdminProductImage(file){if(!file)return null;if(!isAdmin)throw new Error("Apenas o administrador pode enviar fotos.");const ext=(file.name.split(".").pop()||"jpg").toLowerCase(),path="products/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;const u=await supabaseClient.storage.from("product-images").upload(path,file,{contentType:file.type});if(u.error)throw u.error;return supabaseClient.storage.from("product-images").getPublicUrl(path).data.publicUrl}
-async function createAdminProduct(){if(!isAdmin)return;const name=document.getElementById("new-product-name").value.trim(),price=Number(document.getElementById("new-product-price").value),brand=document.getElementById("new-product-brand").value,category=document.getElementById("new-product-category").value,warranty=document.getElementById("new-product-warranty").value.trim(),file=document.getElementById("new-product-image").files?.[0],promo=document.getElementById("new-product-promo").checked,promoPrice=Number(document.getElementById("new-product-promo-price").value);if(!name||!Number.isFinite(price)||price<=0){showToast("Informe nome e preço válido.","error");return}if(promo&&(!Number.isFinite(promoPrice)||promoPrice<=0||promoPrice>=price)){showToast("A promoção precisa ser menor que o preço normal.","error");return}try{const photo=await uploadAdminProductImage(file),mx=await supabaseClient.from("products").select("catalog_id").order("catalog_id",{ascending:false}).limit(1).maybeSingle();if(mx.error)throw mx.error;const catalogId=Number(mx.data?.catalog_id||0)+1;const ins=await supabaseClient.from("products").insert({catalog_id:catalogId,name,price,image_url:photo,brand,warranty:warranty||"Consulte a loja",category,active:true,out_of_stock:false,product_type:"standard",options:{},promo_active:promo,promo_price:promo?promoPrice:null,promo_label:promo?"Oferta especial":null}).select().single();if(ins.error)throw ins.error;showToast("Produto adicionado!");await syncProductsFromDatabase();loadAdminDashboard("products")}catch(e){console.error(e);showToast(e.message||"Erro ao cadastrar produto.","error")}}
+async function createAdminProduct(){if(!isAdmin)return;const name=document.getElementById("new-product-name").value.trim(),price=Number(document.getElementById("new-product-price").value),brand=document.getElementById("new-product-brand").value,category=document.getElementById("new-product-category").value,warranty=document.getElementById("new-product-warranty").value.trim(),file=document.getElementById("new-product-image").files?.[0],promo=document.getElementById("new-product-promo").checked,promoPrice=Number(document.getElementById("new-product-promo-price").value);if(!name||!Number.isFinite(price)||price<=0){showToast("Informe nome e preço válido.","error");return}if(!catalogCategories.some(c=>c.id===category)){showToast("Selecione uma categoria válida.","error");return}if(promo&&(!Number.isFinite(promoPrice)||promoPrice<=0||promoPrice>=price)){showToast("A promoção precisa ser menor que o preço normal.","error");return}try{const photo=await uploadAdminProductImage(file),mx=await supabaseClient.from("products").select("catalog_id").order("catalog_id",{ascending:false}).limit(1).maybeSingle();if(mx.error)throw mx.error;const catalogId=Number(mx.data?.catalog_id||0)+1;const ins=await supabaseClient.from("products").insert({catalog_id:catalogId,name,price,image_url:photo,brand,warranty:warranty||"Consulte a loja",category,active:true,out_of_stock:false,product_type:"standard",options:{},promo_active:promo,promo_price:promo?promoPrice:null,promo_label:promo?"Oferta especial":null}).select().single();if(ins.error)throw ins.error;showToast("Produto adicionado!");await syncProductsFromDatabase();loadAdminDashboard("products")}catch(e){console.error(e);showToast(e.message||"Erro ao cadastrar produto.","error")}}
 async function removeAdminProduct(id){if(!isAdmin||!confirm("Remover este produto do catálogo? Pedidos antigos serão preservados."))return;const r=await supabaseClient.from("products").update({active:false}).eq("id",id);if(r.error){showToast(r.error.message,"error");return}await syncProductsFromDatabase();showToast("Produto removido do catálogo.");loadAdminDashboard("products")}
 
 /* TECLADO E INICIALIZAÇÃO */
@@ -2422,6 +2466,7 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeProduc
 renderProducts();
 renderCart();
 updateClearSearch();
+loadCatalogCategories().then(()=>syncProductsFromDatabase());
 
 </script>
 </body>
