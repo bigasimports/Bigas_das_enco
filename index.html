@@ -959,6 +959,8 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
 .admin-category-create{margin:18px 0;padding:14px;border:1px solid #3c4144;border-radius:14px;background:#14191a}.admin-category-create button{width:100%;margin-top:12px;padding:12px;border-radius:10px;background:#253c39;color:#aaf4e7;border:1px solid #3c756c;font-weight:800}.admin-subheading{display:flex;justify-content:space-between;align-items:center}.admin-subheading h4{font-size:14px}.admin-subheading span{font-size:9px;letter-spacing:1px;color:#40DCCB;font-weight:800}
 
 .admin-product-form{background:linear-gradient(150deg,#1d1d24,#151519);border:1px solid #34343d;border-radius:19px;padding:18px;box-shadow:0 12px 32px #0003}.admin-form-heading{margin-bottom:17px}.admin-form-kicker{font-size:10px;letter-spacing:2px;color:#40DCCB;font-weight:900}.admin-form-heading h3{font-size:21px;margin:5px 0}.admin-form-heading p{font-size:12px;color:#aaa;line-height:1.5}.admin-product-form label{margin:12px 0 6px;color:#e6e6e9;font-size:12px}.admin-product-form input,.admin-product-form select,.admin-product-form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #44444f;background:#111116;color:#f7f7f8;outline:none}.admin-product-form input:focus,.admin-product-form select:focus,.admin-product-form textarea:focus{border-color:#40DCCB;box-shadow:0 0 0 3px #40DCCB18}.admin-product-form textarea{resize:vertical;line-height:1.5}.admin-form-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-product-form .admin-save-product{width:100%;margin-top:17px;padding:14px;border-radius:11px;background:linear-gradient(120deg,#40DCCB,#20d875);color:#081713;font-weight:900}.admin-form-check{display:flex!important;align-items:center;gap:9px}.admin-form-check input{width:18px!important;height:18px;accent-color:#40DCCB}.admin-edit-card textarea,.admin-edit-card select{display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #555;border-radius:9px;background:#101010;color:white}.admin-edit-card textarea{resize:vertical;line-height:1.5}@media(max-width:380px){.admin-form-two{grid-template-columns:1fr}}
+
+.admin-brand-manager{background:#1c1c1c;border:1px solid #40DCCB;border-radius:16px;padding:16px;margin:14px 0 22px}.admin-brand-manager .admin-form-heading h3{margin-bottom:5px}.admin-brand-manager .admin-form-heading p{font-size:12px;color:#aaa;line-height:1.5}.admin-brand-create-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.admin-brand-manager label{display:block;font-size:12px;font-weight:700;margin:8px 0}.admin-brand-manager input{width:100%;min-width:0;padding:10px;border-radius:9px;border:1px solid #555;background:#111;color:#fff;margin-top:5px}.admin-brand-preview{width:90px;height:90px;object-fit:contain;border-radius:50%;background:#fff;border:2px solid #40DCCB;padding:5px;margin:8px 0}.admin-brand-create-button,.admin-brand-save{width:100%;margin-top:10px;background:#40DCCB!important;color:#101010!important;font-weight:800}.admin-brand-list{display:grid;gap:11px;margin-top:14px}.admin-brand-card{background:#151515;border:1px solid #3b3b3b;border-radius:13px;padding:12px}.admin-brand-card-top{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}.admin-brand-logo-preview{width:76px;height:76px;border-radius:50%;background:#fff;border:2px solid #40DCCB;display:grid;place-items:center;overflow:hidden;padding:4px;color:#555;font-size:11px}.admin-brand-logo-preview img{width:100%;height:100%;object-fit:contain;border-radius:50%}.admin-brand-fields{min-width:0}.admin-brand-fields label{margin:5px 0}.admin-brand-fields input{font-size:12px}body[data-theme="light"] .admin-brand-manager{background:#fff;color:#222}body[data-theme="light"] .admin-brand-manager input{background:#fff;color:#222;border-color:#ccc}body[data-theme="light"] .admin-brand-card{background:#f7f7f7;border-color:#ddd}@media(max-width:480px){.admin-brand-create-fields{grid-template-columns:1fr}.admin-brand-card-top{grid-template-columns:66px minmax(0,1fr)}.admin-brand-logo-preview{width:66px;height:66px}}
 </style>
 </head>
 <body data-theme="dark">
@@ -994,7 +996,7 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
 <section class="dashboard-section" id="admin-dashboard">
  <div class="dashboard-heading"><div><h2>Painel administrativo</h2><p>Pedidos, produtos, clientes e fidelidade.</p></div><button class="dashboard-close" type="button" onclick="closeAdminWorkspace()">Voltar à loja</button></div>
  <div id="admin-dashboard-stats" class="dashboard-grid"></div>
- <div class="dashboard-tabs"><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="categories" type="button" onclick="loadAdminDashboard('categories')">Categorias</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button><button data-admin-tab="reports" type="button" onclick="loadAdminDashboard('reports')">Relatórios</button><button data-admin-tab="reviews" type="button" onclick="loadAdminDashboard('reviews')">Avaliações</button></div>
+ <div class="dashboard-tabs"><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="categories" type="button" onclick="loadAdminDashboard('categories')">Categorias</button><button data-admin-tab="brands" type="button" onclick="loadAdminDashboard('brands')">Marcas</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button><button data-admin-tab="reports" type="button" onclick="loadAdminDashboard('reports')">Relatórios</button><button data-admin-tab="reviews" type="button" onclick="loadAdminDashboard('reviews')">Avaliações</button></div>
  <div id="admin-dashboard-content"><p class="dashboard-empty">Carregando...</p></div>
 </section>
 
@@ -1004,7 +1006,7 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
  <div class="category-shortcuts-wrap"><div class="category-shortcuts-heading">Explore por categoria</div><nav class="category-shortcuts" id="category-shortcuts" aria-label="Atalhos de categorias"></nav></div>
  <div class="catalog-filters">
  <select id="sort-filter" onchange="renderProducts()"><option value="featured">Ordenar produtos</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="az">A–Z</option></select>
- <select id="brand-filter" onchange="renderProducts()"><option value="all">Todas as marcas</option><option value="FAM">FAM</option><option value="One-X">one-x</option><option value="Gold">Gold</option><option value="H'Maston">H'Maston</option></select>
+ <select id="brand-filter" onchange="renderProducts()"><option value="all">Todas as marcas</option></select>
  </div>
  <div class="products" id="products"></div>
 </main>
@@ -1036,6 +1038,7 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
  </div>
  </div>
 </div>
+<datalist id="product-brand-options"></datalist>
 <div class="admin-edit-overlay" id="admin-edit-overlay" onclick="if(event.target===this)closeCatalogProductEditor()">
  <form class="admin-edit-card" id="admin-edit-form" onsubmit="saveCatalogProductEditor(event)">
  <div class="product-info-header"><h2>Editar produto do catálogo</h2><button class="close-product-info" type="button" onclick="closeCatalogProductEditor()">×</button></div>
@@ -1044,7 +1047,7 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
  <label>Descrição<textarea id="edit-product-description" rows="3" maxlength="600" placeholder="Detalhes, compatibilidade e diferenciais"></textarea></label>
  <label>Categoria<select id="edit-product-category"></select></label>
  <label>Preço normal (R$)<input id="edit-product-price" type="number" min="0" step="0.01"></label>
- <label>Marca<input id="edit-product-brand"></label>
+ <label>Marca<input id="edit-product-brand" list="product-brand-options" autocomplete="off"></label>
  <label>Garantia<input id="edit-product-warranty"></label>
  <label>Cores disponíveis (separadas por vírgula)<input id="edit-product-colors" placeholder="Ex.: Azul, Verde, Branco"></label>
  <label class="admin-edit-check"><input id="edit-product-stock" type="checkbox"> Marcar como sem estoque</label>
@@ -1155,17 +1158,28 @@ const brandLogos={
  "One-X":"imagens/IMG_1266.jpeg",
  "H'Maston":"imagens/IMG_1267.png"
 };
-
+let productBrands=[];
 function createBrandSeal(brand){
- const logo=brandLogos[brand];
- if(!logo)return "";
+ const registered=productBrands.find(item=>item.name===brand);
+ const logo=registered?.logo_url||brandLogos[brand];if(!logo)return "";
  const fam=brand==="FAM";
- return `
- <div class="brand-seal ${fam?"brand-seal-fam":""}">
- <img src="${logo}" alt="Logo ${escapeHtml(brand)}" loading="lazy"
- onerror="this.parentElement.style.display='none'">
- </div>
- `;
+ return `<div class="brand-seal ${fam?"brand-seal-fam":""}"><img src="${escapeHtml(logo)}" alt="Logo ${escapeHtml(brand)}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`;
+}
+async function loadProductBrands(){
+ if(!supabaseClient)return;
+ try{const r=await supabaseClient.from("product_brands").select("id,name,logo_url,sort_order").eq("active",true).order("sort_order",{ascending:true});if(r.error)throw r.error;productBrands=r.data||[];renderBrandFilter();renderProductBrandOptions();renderProducts()}
+ catch(e){console.warn("Não foi possível carregar marcas:",e)}
+}
+function renderBrandFilter(){
+ const select=document.getElementById("brand-filter");if(!select)return;
+ const selected=select.value,brands=productBrands.length?productBrands:Object.keys(brandLogos).map(name=>({name}));
+ select.innerHTML='<option value="all">Todas as marcas</option>'+brands.map(b=>'<option value="'+escapeHtml(b.name)+'">'+escapeHtml(b.name)+'</option>').join("");
+ select.value=brands.some(b=>b.name===selected)?selected:"all";
+}
+function renderProductBrandOptions(){
+ const list=document.getElementById("product-brand-options");if(!list)return;
+ const names=productBrands.length?productBrands.map(b=>b.name):Object.keys(brandLogos);
+ list.innerHTML=names.map(name=>'<option value="'+escapeHtml(name)+'"></option>').join("");
 }
 
 /* TEMA */
@@ -1614,6 +1628,44 @@ async function createAdminCategory(){
  }catch(e){console.error(e);showToast(e.message||"Não foi possível criar a categoria.","error")}
 }
 
+
+async function renderAdminBrandsEditor(area){
+ const r=await supabaseClient.from("product_brands").select("id,name,logo_url,sort_order").eq("active",true).order("sort_order",{ascending:true});
+ if(r.error){area.innerHTML="<p class='dashboard-empty'>Não foi possível carregar as marcas: "+escapeHtml(r.error.message)+"</p>";return}
+ const rows=r.data||[];
+ area.innerHTML=`<div class="admin-brand-manager"><div class="admin-form-heading"><span class="admin-form-kicker">IDENTIDADE DO CATÁLOGO</span><h3>Cadastrar nova marca</h3><p>Envie a logo da marca. Ela aparecerá redonda no canto da foto dos produtos cadastrados com esse nome.</p></div><div class="admin-brand-create-fields"><label>Nome da marca<input id="new-brand-name" maxlength="50" placeholder="Ex.: JBL"></label><label>Logo da marca<input id="new-brand-image" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewAdminBrandImage(event)"></label></div><img id="new-brand-preview" class="admin-brand-preview" hidden alt="Prévia da logo"><button class="dashboard-action admin-brand-create-button" type="button" onclick="createAdminBrand()">Cadastrar marca</button></div>
+ <div class="admin-brand-manager"><div class="admin-form-heading"><h3>Marcas cadastradas</h3><p>Você também pode alterar o nome ou substituir a logo de uma marca.</p></div><div class="admin-brand-list">${rows.length?rows.map(b=>`<article class="admin-brand-card"><div class="admin-brand-card-top"><div class="admin-brand-logo-preview">${b.logo_url?`<img id="brand-preview-${escapeHtml(b.id)}" src="${escapeHtml(b.logo_url)}" alt="Logo ${escapeHtml(b.name)}">`:`<div id="brand-placeholder-${escapeHtml(b.id)}">Logo</div><img id="brand-preview-${escapeHtml(b.id)}" hidden alt="Prévia da logo">`}</div><div class="admin-brand-fields"><label>Nome<input id="brand-name-${escapeHtml(b.id)}" maxlength="50" value="${escapeHtml(b.name)}"></label><label>Trocar logo<input id="brand-file-${escapeHtml(b.id)}" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewAdminBrandEditImage(event,${jsArg(b.id)})"></label></div></div><button class="dashboard-action admin-brand-save" type="button" onclick="saveAdminBrand(${jsArg(b.id)})">Salvar alterações</button></article>`).join(""):"<p class='dashboard-empty'>Nenhuma marca cadastrada.</p>"}</div></div>`;
+}
+function previewAdminBrandImage(event){
+ const file=event.target.files?.[0],img=document.getElementById("new-brand-preview");if(!file||!img)return;
+ if(!file.type.startsWith("image/")||file.size>5242880){event.target.value="";showToast("Escolha uma imagem de até 5 MB.","error");return}
+ img.src=URL.createObjectURL(file);img.hidden=false;
+}
+function previewAdminBrandEditImage(event,id){
+ const file=event.target.files?.[0],img=document.getElementById("brand-preview-"+id),placeholder=document.getElementById("brand-placeholder-"+id);if(!file||!img)return;
+ if(!file.type.startsWith("image/")||file.size>5242880){event.target.value="";showToast("Escolha uma imagem de até 5 MB.","error");return}
+ img.src=URL.createObjectURL(file);img.hidden=false;if(placeholder)placeholder.hidden=true;
+}
+async function createAdminBrand(){
+ if(!isAdmin||!supabaseClient)return;
+ const name=document.getElementById("new-brand-name")?.value.trim(),file=document.getElementById("new-brand-image")?.files?.[0],id=categorySlug(name||"");
+ if(!name||!file){showToast("Informe o nome e escolha a logo da marca.","error");return}
+ if(!id){showToast("Informe um nome válido para a marca.","error");return}
+ if(productBrands.some(b=>b.id===id||b.name.toLocaleLowerCase("pt-BR")===name.toLocaleLowerCase("pt-BR"))){showToast("Essa marca já está cadastrada.","error");return}
+ try{const logoUrl=await uploadAdminImage(file,"brands");const r=await supabaseClient.from("product_brands").insert({id,name,logo_url:logoUrl,sort_order:(productBrands.length+1)*10}).select("id").single();if(r.error)throw r.error;await loadProductBrands();await renderAdminBrandsEditor(document.getElementById("admin-dashboard-content"));showToast("Marca cadastrada! Agora ela já pode ser escolhida nos produtos.")}
+ catch(e){console.error(e);showToast(e.message||"Não foi possível cadastrar a marca.","error")}
+}
+async function saveAdminBrand(id){
+ if(!isAdmin||!supabaseClient)return;
+ const name=document.getElementById("brand-name-"+id)?.value.trim(),file=document.getElementById("brand-file-"+id)?.files?.[0],current=productBrands.find(b=>b.id===id);
+ if(!name||!current){showToast("Confira o nome da marca.","error");return}
+ if(productBrands.some(b=>b.id!==id&&b.name.toLocaleLowerCase("pt-BR")===name.toLocaleLowerCase("pt-BR"))){showToast("Já existe uma marca com esse nome.","error");return}
+ try{const patch={name};if(file)patch.logo_url=await uploadAdminImage(file,"brands");const r=await supabaseClient.from("product_brands").update(patch).eq("id",id);if(r.error)throw r.error;
+  if(current.name!==name){const p=await supabaseClient.from("products").update({brand:name}).eq("brand",current.name);if(p.error)throw p.error}
+  await loadProductBrands();await syncProductsFromDatabase();await renderAdminBrandsEditor(document.getElementById("admin-dashboard-content"));showToast("Marca atualizada no catálogo.")}
+ catch(e){console.error(e);showToast(e.message||"Não foi possível atualizar a marca.","error")}
+}
+
 let activeCategory=null;
 
 function renderCategoryShortcuts(filteredProducts){
@@ -1653,17 +1705,8 @@ function getCategoryPriceText(items){
  return`A partir de ${money(min)} até ${money(max)}`;
 }
 function getFilteredProducts(){
- const search=headerSearch.value.trim();
- const brand=document.getElementById("brand-filter").value;
- return productsList.filter(product=>{
- const matchesSearch=productMatchesSearch(product,search);
- let matchesBrand=true;
- if(brand==="FAM")matchesBrand=product.brand==="FAM";
- if(brand==="Gold")matchesBrand=product.brand==="Gold"||product.brand==="Gold Plus";
- if(brand==="One-X")matchesBrand=product.brand==="One-X";
- if(brand==="H'Maston")matchesBrand=product.brand==="H'Maston";
- return matchesSearch&&matchesBrand;
- });
+ const search=headerSearch.value.trim(),brand=document.getElementById("brand-filter").value;
+ return productsList.filter(product=>productMatchesSearch(product,search)&&(brand==="all"||product.brand===brand));
 }
 function createProductCard(product){
  const brandSeal=createBrandSeal(product.brand);
@@ -2229,6 +2272,7 @@ async function refreshUserAccess(){
  if(!currentUser)closeDashboards();
  else if(!isAdmin)restoreCartFromStorage();
  await loadCatalogCategories();
+ await loadProductBrands();
  await syncProductsFromDatabase();
 }
 async function syncProductsFromDatabase(){
@@ -2401,6 +2445,7 @@ async function loadAdminDashboard(tab){
  const area=document.getElementById("admin-dashboard-content");area.innerHTML="<p class='dashboard-empty'>Carregando...</p>";
  if(tab==="reports"){await loadAdminSalesReport();return}
  if(tab==="categories"){await renderAdminCategoriesEditor(area);return}
+ if(tab==="brands"){await renderAdminBrandsEditor(area);return}
  const r=await supabaseClient.from("orders").select("*").order("created_at",{ascending:false}).limit(200);
  if(r.error){area.innerHTML="<p class='dashboard-empty'>Erro ao carregar pedidos: "+escapeHtml(r.error.message)+"</p>";return}
  const orders=(r.data||[]).filter(o=>o.status!=="cancelled"),sum=orders.reduce((n,o)=>n+Number(o.total||0),0);
@@ -2423,7 +2468,7 @@ async function loadAdminDashboard(tab){
  return "<article class='dashboard-card admin-order-card'><div class='dashboard-heading'><div><h3>Pedido #"+o.id.slice(0,8).toUpperCase()+"</h3><p class='dashboard-muted'>"+displayDate(o.created_at)+" · "+escapeHtml(name)+"</p></div><span class='dashboard-status "+orderStatusClass(o.status)+"'>"+orderStatusName(o.status)+"</span></div><div class='admin-order-details'><p><strong>Telefone:</strong> "+escapeHtml(n.customer_phone||p.phone||"Não informado")+"</p><p><strong>Endereço:</strong> "+escapeHtml(n.customer_address||"Não informado")+"</p><p><strong>Pagamento:</strong> "+escapeHtml(n.payment_method||"Não informado")+"</p><p class='admin-order-total'><strong>Total:</strong> "+money(o.total)+"</p>"+(Number(o.points_redeemed||0)>0?"<p><strong>Desconto de pontos:</strong> -"+money(o.points_discount)+" ("+Number(o.points_redeemed)+" pontos)</p>":"")+"</div>"+orderItemsHtml(items.filter(i=>i.order_id===o.id))+actions+"</article>";
  }).join("");
  }else if(tab==="products"){
- area.innerHTML="<div class='admin-product-form'><div class='admin-form-heading'><span class='admin-form-kicker'>CATÁLOGO</span><h3>Adicionar produto</h3><p>Cadastro rápido em três etapas.</p></div><div class='admin-product-progress'><span class='active' data-product-step-indicator='1'>1 Foto</span><span data-product-step-indicator='2'>2 Produto</span><span data-product-step-indicator='3'>3 Preço e cores</span></div><section class='admin-product-step' data-product-step='1'><label class='admin-upload-box'><span class='admin-upload-icon'>＋</span><strong>Adicionar foto do produto</strong><small>Toque para escolher uma imagem (opcional, até 5 MB)</small><input id='new-product-image' type='file' accept='image/jpeg,image/png,image/webp' onchange='previewAdminProductImage(event)'></label><img id='new-product-preview' class='admin-product-image-preview' hidden><div class='admin-product-step-actions'><span></span><button type='button' class='dashboard-action' onclick='setAdminProductStep(2)'>Próximo</button></div></section><section class='admin-product-step' data-product-step='2' hidden><label>Nome do produto<input id='new-product-name' placeholder='Ex.: Caixa de som Bluetooth' required></label><label>Descrição<textarea id='new-product-description' rows='2' maxlength='600' placeholder='Detalhes e diferenciais'></textarea></label><div class='admin-form-two'><label>Marca<select id='new-product-brand'><option>FAM</option><option>Gold</option><option>Gold Plus</option><option>One-X</option><option>H&#39;Maston</option><option>Outras</option></select></label><label>Categoria<select id='new-product-category'><option value='acessorios'>Acessórios</option></select></label></div><div class='admin-product-step-actions'><button type='button' class='dashboard-action secondary' onclick='setAdminProductStep(1)'>Voltar</button><button type='button' class='dashboard-action' onclick='setAdminProductStep(3)'>Próximo</button></div></section><section class='admin-product-step' data-product-step='3' hidden><div class='admin-form-two'><label>Valor (R$)<input id='new-product-price' type='number' min='0' step='0.01' placeholder='0,00'></label><label>Garantia<input id='new-product-warranty' placeholder='Ex.: 3 meses'></label></div><label>Cores disponíveis <small>(separe por vírgula; opcional)</small><input id='new-product-colors' placeholder='Ex.: Azul, Verde, Branco'></label><label class='admin-form-check'><input id='new-product-promo' type='checkbox' onchange='document.getElementById(&quot;new-product-promo-wrap&quot;).hidden=!this.checked'> Este produto terá promoção?</label><div id='new-product-promo-wrap' hidden><label>Preço promocional (R$)<input id='new-product-promo-price' type='number' min='0' step='0.01'></label><p class='admin-promo-note'>O preço promocional vale apenas para este produto.</p></div><div class='admin-product-step-actions'><button type='button' class='dashboard-action secondary' onclick='setAdminProductStep(2)'>Voltar</button><button type='button' class='dashboard-action admin-save-product' onclick='createAdminProduct()'>Salvar produto</button></div></section></div><section class='admin-category-create admin-category-manager'><div class='admin-form-heading'><span class='admin-form-kicker'>ORGANIZAÇÃO</span><h3>Categorias</h3><p>Adicione uma nova categoria ao catálogo.</p></div><label>Nome da categoria<input id='new-category-name' type='text' maxlength='40' placeholder='Ex.: Películas privativas'></label><label>Imagem da categoria<input id='new-category-image' type='file' accept='image/jpeg,image/png,image/webp' onchange='previewAdminCategoryImage(event)'></label><img id='new-category-preview' class='admin-product-image-preview' hidden><button type='button' class='dashboard-action' onclick='createAdminCategory()'>Adicionar categoria</button></section><p class='dashboard-muted'>As imagens ficam armazenadas no Supabase.</p>";
+ area.innerHTML="<div class='admin-product-form'><div class='admin-form-heading'><span class='admin-form-kicker'>CATÁLOGO</span><h3>Adicionar produto</h3><p>Cadastro rápido em três etapas.</p></div><div class='admin-product-progress'><span class='active' data-product-step-indicator='1'>1 Foto</span><span data-product-step-indicator='2'>2 Produto</span><span data-product-step-indicator='3'>3 Preço e cores</span></div><section class='admin-product-step' data-product-step='1'><label class='admin-upload-box'><span class='admin-upload-icon'>＋</span><strong>Adicionar foto do produto</strong><small>Toque para escolher uma imagem (opcional, até 5 MB)</small><input id='new-product-image' type='file' accept='image/jpeg,image/png,image/webp' onchange='previewAdminProductImage(event)'></label><img id='new-product-preview' class='admin-product-image-preview' hidden><div class='admin-product-step-actions'><span></span><button type='button' class='dashboard-action' onclick='setAdminProductStep(2)'>Próximo</button></div></section><section class='admin-product-step' data-product-step='2' hidden><label>Nome do produto<input id='new-product-name' placeholder='Ex.: Caixa de som Bluetooth' required></label><label>Descrição<textarea id='new-product-description' rows='2' maxlength='600' placeholder='Detalhes e diferenciais'></textarea></label><div class='admin-form-two'><label>Marca<input id='new-product-brand' list='product-brand-options' autocomplete='off' placeholder='Escolha ou digite uma marca'></label><label>Categoria<select id='new-product-category'><option value='acessorios'>Acessórios</option></select></label></div><div class='admin-product-step-actions'><button type='button' class='dashboard-action secondary' onclick='setAdminProductStep(1)'>Voltar</button><button type='button' class='dashboard-action' onclick='setAdminProductStep(3)'>Próximo</button></div></section><section class='admin-product-step' data-product-step='3' hidden><div class='admin-form-two'><label>Valor (R$)<input id='new-product-price' type='number' min='0' step='0.01' placeholder='0,00'></label><label>Garantia<input id='new-product-warranty' placeholder='Ex.: 3 meses'></label></div><label>Cores disponíveis <small>(separe por vírgula; opcional)</small><input id='new-product-colors' placeholder='Ex.: Azul, Verde, Branco'></label><label class='admin-form-check'><input id='new-product-promo' type='checkbox' onchange='document.getElementById(&quot;new-product-promo-wrap&quot;).hidden=!this.checked'> Este produto terá promoção?</label><div id='new-product-promo-wrap' hidden><label>Preço promocional (R$)<input id='new-product-promo-price' type='number' min='0' step='0.01'></label><p class='admin-promo-note'>O preço promocional vale apenas para este produto.</p></div><div class='admin-product-step-actions'><button type='button' class='dashboard-action secondary' onclick='setAdminProductStep(2)'>Voltar</button><button type='button' class='dashboard-action admin-save-product' onclick='createAdminProduct()'>Salvar produto</button></div></section></div><section class='admin-category-create admin-category-manager'><div class='admin-form-heading'><span class='admin-form-kicker'>ORGANIZAÇÃO</span><h3>Categorias</h3><p>Adicione uma nova categoria ao catálogo.</p></div><label>Nome da categoria<input id='new-category-name' type='text' maxlength='40' placeholder='Ex.: Películas privativas'></label><label>Imagem da categoria<input id='new-category-image' type='file' accept='image/jpeg,image/png,image/webp' onchange='previewAdminCategoryImage(event)'></label><img id='new-category-preview' class='admin-product-image-preview' hidden><button type='button' class='dashboard-action' onclick='createAdminCategory()'>Adicionar categoria</button></section><p class='dashboard-muted'>As imagens ficam armazenadas no Supabase.</p>";
  renderAdminProductCategoryOptions();
  }else if(tab==="customers"){
  const [pr,ar,admins]=await Promise.all([
