@@ -1680,7 +1680,7 @@ function createProductCard(product){
  <p class="warranty"> ${escapeHtml(product.warranty)}</p>
  <div class="product-buttons">
  <button class="product-info-button" type="button" onclick="showProductInfo(${product.id})">Informações</button>
- <button class="add" type="button" ${addDisabled?"disabled":""} onclick="${product.customCover?`showProductInfo(${product.id})`:`addToCart(${product.id})`}">${product.outOfStock?"Sem estoque":addDisabled?"Indisponível":"+ Adicionar"}</button>
+ <button class="add" type="button" ${addDisabled?"disabled":""} onclick="${product.customCover||product.availableColors?.length?`showProductInfo(${product.id})`:`addToCart(${product.id})`}">${product.outOfStock?"Sem estoque":addDisabled?"Indisponível":product.availableColors?.length?"Escolher cor":"+ Adicionar"}</button>
  </div>
  ${isAdmin?`<div class="admin-catalog-actions"><button type="button" class="admin-action-info" onclick="showProductInfo(${product.id})"><span>ⓘ</span> Informações</button><button type="button" class="admin-action-edit" onclick="openCatalogProductEditor(${product.id})"><span>✎</span> Editar</button><button type="button" class="admin-action-stock" onclick="markCatalogProductOutOfStock(${product.id},${product.outOfStock?"false":"true"})"><span>◷</span> ${product.outOfStock?"Repor estoque":"Marcar em falta"}</button><button type="button" class="admin-action-delete" onclick="removeCatalogProduct(${product.id})"><span>⌫</span> Excluir</button></div>`:""}
  </div>
@@ -2046,6 +2046,7 @@ function addToCart(id,variant=null,skipAuth=false){
  if(product.outOfStock){showToast("Este produto está sem estoque no momento.","error");return}
  if(!currentUser&&!skipAuth){savePendingCartAction(id,variant);openAuthModal();showToast("Entre ou crie uma conta para adicionar produtos.","error");return;}
  if(product.customCover&&!variant){showProductInfo(id);return}
+ if(product.availableColors?.length&&!variant?.color){showProductInfo(id);return}
  if(isUnknownPrice(product)){showToast("O preço deste produto ainda será definido.","error");return}
  const variantKey=variant?(variant.screenProtector?`${id}-${normalizeText(variant.model)}-${normalizeText(variant.filmType)}-${normalizeText(variant.bundle)}-${normalizeText(variant.privacy?"privacidade":"normal")}-${normalizeText(variant.coverColor||"")}`:`${id}-${normalizeText(variant.model||variant.label||"opcao")}-${normalizeText(variant.color||"")}`):String(id);
  const existing=cart.find(item=>item.variantKey===variantKey);
