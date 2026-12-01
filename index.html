@@ -2019,7 +2019,7 @@ function showProductInfo(id){
  if(product.options){
  const selected=product.options[Number(document.getElementById("product-option").value)];
  if(!selected){showToast("Escolha uma opção para continuar.","error");return}
- addToCart(product.id,{label:selected.label,price:selected.price});
+ addToCart(product.id,{label:selected.label,price:selected.price,...(selectedProductColor?{color:selectedProductColor}:{})});
  closeProductInfo();return;
  }
  addToCart(product.id,product.availableColors?.length?{color:selectedProductColor,price:product.price}:null);closeProductInfo();
@@ -2094,7 +2094,7 @@ function renderCart(){
  document.getElementById("cart-items-count").textContent=`${count} ${count===1?"item":"itens"}`;
  if(cart.length===0)area.innerHTML=`<p class="empty">Seu carrinho está vazio.<br><br>Que tal escolher alguns produtos?</p>`;
  else area.innerHTML=cart.map(item=>{
- const variantText=item.customCover?`Modelo: ${escapeHtml(item.model)}<br>Cor: ${escapeHtml(item.color)}`:item.screenProtector?`Modelo: ${escapeHtml(item.model)}<br>Película: ${escapeHtml(item.filmType)}<br>Versão: ${item.privacy?"Com privacidade":"Normal"}<br>${item.bundle==="bundle"?`Inclui capa promocional · Cor: ${escapeHtml(item.coverColor||"não selecionada")}`:"Somente película"}`:item.label?`Opção: ${escapeHtml(item.label)}`:"";
+ const variantText=item.customCover?`Modelo: ${escapeHtml(item.model)}<br>Cor: ${escapeHtml(item.color)}`:item.screenProtector?`Modelo: ${escapeHtml(item.model)}<br>Película: ${escapeHtml(item.filmType)}<br>Versão: ${item.privacy?"Com privacidade":"Normal"}<br>${item.bundle==="bundle"?`Inclui capa promocional · Cor: ${escapeHtml(item.coverColor||"não selecionada")}`:"Somente película"}`:item.label?`Opção: ${escapeHtml(item.label)}${item.color?`<br>Cor: ${escapeHtml(item.color)}`:""}`:"";
  return `<div class="cart-item"><div class="cart-item-image">${item.photo?`<img src="${item.photo}" alt="${escapeHtml(item.name)}">`:item.image}</div><div class="cart-item-info"><strong>${escapeHtml(item.name)}</strong>${variantText?`<small>${variantText}</small>`:item.color?`<small>Cor: ${escapeHtml(item.color)}</small>`:""}<span class="cart-warranty"> ${escapeHtml(item.warranty||"Consultar garantia")}</span><div class="cart-price">${money(item.price*item.quantity)}</div></div><div class="cart-item-actions"><div class="quantity"><button type="button" onclick="changeQuantity('${item.variantKey}',-1)">−</button><strong>${item.quantity}</strong><button type="button" onclick="changeQuantity('${item.variantKey}',1)">+</button></div><button type="button" class="remove" onclick="removeItem('${item.variantKey}')"></button></div></div>`;
  }).join("");
  renderCartLoyalty();
@@ -2154,7 +2154,7 @@ async function sendOrder(){
  const payment=getPaymentInformation();if(!payment)return;
  if(!currentUser||!supabaseClient){openAuthModal();showToast("Entre na sua conta para registrar a encomenda.","error");return}
  const total=getOrderTotal(),pointsUsed=cartRedeemPoints;
- const orderItems=cart.map(item=>({catalog_id:item.id,quantity:item.quantity,selected_options:item.customCover?{model:item.model,color:item.color}:item.screenProtector?{model:item.model,filmType:item.filmType,bundle:item.bundle,coverColor:item.coverColor||""}:item.label?{label:item.label}:item.color?{color:item.color}:{}}));
+ const orderItems=cart.map(item=>({catalog_id:item.id,quantity:item.quantity,selected_options:item.customCover?{model:item.model,color:item.color}:item.screenProtector?{model:item.model,filmType:item.filmType,bundle:item.bundle,coverColor:item.coverColor||""}:item.label?{label:item.label,...(item.color?{color:item.color}:{})}:item.color?{color:item.color}:{}}));
  const sendButton=document.querySelector(".confirm");sendButton.disabled=true;sendButton.textContent="Registrando encomenda...";
  let orderId;
  try{const {data,error}=await supabaseClient.rpc("create_customer_order",{p_customer_name:nome,p_customer_phone:telefone,p_customer_address:endereco,p_payment_method:payment.method,p_payment_details:payment.description,p_shipping:0,p_items:orderItems,p_points_to_redeem:cartRedeemPoints});if(error)throw error;orderId=data}catch(error){console.error("Erro ao registrar pedido no Supabase:",error);showToast(error.message||"Não foi possível registrar a encomenda. Tente novamente.","error");sendButton.disabled=false;sendButton.textContent="Enviar solicitação pelo WhatsApp";return}
@@ -2180,7 +2180,8 @@ Tipo de película: ${item.filmType}
 Versão: ${item.privacy?"Com privacidade":"Normal"}
 Oferta: ${item.bundle==="bundle"?"Capa + película":"Somente película"}
 ${item.bundle==="bundle"?`Cor da capa: ${item.coverColor||"Não informada"}\n`:""}`:item.label?`Opção escolhida: ${item.label}
-`:item.color?`Cor escolhida: ${item.color}
+${item.color?`Cor escolhida: ${item.color}
+`:""}`:item.color?`Cor escolhida: ${item.color}
 `:""}Quantidade: ${item.quantity}
 Valor estimado: ${money(item.price*item.quantity)}
 Garantia: ${item.warranty||"Não informada"}
