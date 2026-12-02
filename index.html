@@ -1295,14 +1295,14 @@ const productsList=[
  {id:50,name:"Fone Bluetooth com borracha ",price:80,image:"🎧",photo:"imagens/IMG_1263.webp",brand:"Gold",warranty:"Consultar garantia"},
  {id:51,name:"Película 3D de vidro",price:30,image:"🛡️",warranty:"Consultar garantia",screenProtector:true,screenFilmType:"Vidro 3D",screenFilmDescription:"Boa proteção para o dia a dia. Pode trincar ou quebrar em caso de impacto. Indicada como uma opção de proteção de curto prazo.",screenFilmBundlePrice:40},
  {id:52,name:"Película de cerâmica",price:65,image:"🛡️",warranty:"Consultar garantia",screenProtector:true,screenFilmType:"Cerâmica",screenFilmDescription:"Não quebra como o vidro e oferece boa proteção. Pode riscar em contato com chaves ou objetos abrasivos. Uma opção para uso prolongado.",screenFilmBundlePrice:75},
- {id:53,name:"Película de hidrogel",price:90,image:"🛡️",warranty:"Consultar garantia",screenProtector:true,screenFilmType:"Hidrogel",screenFilmDescription:"Recomendada para celulares com tela curva. Oferece proteção semelhante à cerâmica e exige os mesmos cuidados. Tem ótima adaptação às bordas.",screenFilmBundlePrice:75}
+ {id:53,name:"Película de hidrogel",price:90,image:"🛡️",warranty:"Consultar garantia",screenProtector:true,screenFilmType:"Hidrogel",screenFilmDescription:"Recomendada para celulares com tela curva. Oferece proteção semelhante à cerâmica e exige os mesmos cuidados. Tem ótima adaptação às bordas.",screenFilmBundlePrice:80}
 ];
 
 const defaultProductsList=productsList.map(p=>Object.assign({},p));
 const productDescriptions={
  51:{description:"Película 3D de vidro. Boa proteção, mas pode trincar ou quebrar em caso de impacto.",compatibility:"Disponível somente para aparelhos com tela plana.",extra:"R$ 30,00 somente a película ou R$ 40,00 na oferta de capa + película."},
  52:{description:"Película de cerâmica. Não quebra como o vidro, mas pode riscar com chaves ou objetos abrasivos.",compatibility:"Disponível somente para aparelhos com tela plana.",extra:"R$ 65,00 somente a película ou R$ 75,00 na oferta de capa + película."},
- 53:{description:"Película de hidrogel, com ótima adaptação às bordas e indicada para telas curvas.",compatibility:"Indicada para telas curvas; também pode ser escolhida para telas planas.",extra:"R$ 90,00 somente a película ou R$ 75,00 na oferta de capa + película."},
+ 53:{description:"Película de hidrogel, com ótima adaptação às bordas e indicada para telas curvas.",compatibility:"Indicada para telas curvas; também pode ser escolhida para telas planas.",extra:"Tela curva: R$ 75,00 somente a película. Tela plana: R$ 90,00. Oferta com capa + película: R$ 80,00."},
  1:{description:"Capa de silicone para celular. Escolha a cor e informe o modelo exato do seu aparelho para solicitar a encomenda.",compatibility:"Informe o modelo completo do celular, por exemplo: iPhone 13 ou Samsung A15.",extra:"A disponibilidade da cor e do modelo será confirmada pelo WhatsApp. O preço varia conforme o modelo e a cor escolhida."},
  5:{description:"Cabo FAM com uma ponta Tipo-C e outra USB convencional. Possui 1 metro de comprimento.",compatibility:"Use a ponta Tipo-C em aparelhos com entrada USB-C e a ponta USB em carregadores ou portas USB convencionais.",extra:"Comprimento: 1 metro. Garantia: 1 ano."},
  6:{description:"Cabo FAM com conector Lightning para aparelhos Apple e ponta USB convencional.",compatibility:"Indicado para aparelhos Apple que utilizam entrada Lightning.",extra:"Comprimento: 1 metro. Garantia: 1 ano."},
@@ -1769,7 +1769,7 @@ const filmPhotoPaths={
  "Hidrogel":{normal:"imagens/IMG_1319.webp",privacy:"imagens/IMG_1319.webp"}
 };
 function getFilmProducts(){return ["Vidro 3D","Cerâmica","Hidrogel"].map(type=>productsList.find(p=>p.screenProtector&&p.screenFilmType===type)).filter(Boolean)}
-function getFilmChoicePrice(product,privacy,bundle){return (bundle?Number(product.screenFilmBundlePrice):Number(product.price))+(privacy?10:0)}
+function getFilmChoicePrice(product,privacy,bundle,model=filmCategoryModel){const base=bundle?Number(product.screenFilmBundlePrice):(product.screenFilmType==="Hidrogel"&&getScreenFilmCompatibility(model)==="curved"?75:Number(product.price));return base+(privacy?10:0)}
 function createFilmCard(product){
  const privacy=filmSelectedPrivacy,photo=filmPhotoPaths[product.screenFilmType]||{};
  const src=privacy?photo.privacy:photo.normal;
@@ -1778,7 +1778,7 @@ function createFilmCard(product){
  <div class="film-card-photo"><img src="${src}" alt="Película ${escapeHtml(product.screenFilmType)} ${privacy?"com privacidade":"normal"}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=&quot;film-photo-fallback&quot;>▱</span>'"></div>
  <h3>Película ${escapeHtml(product.screenFilmType)}</h3>
  <p>${escapeHtml(product.screenFilmDescription)}</p>
- <div class="film-card-price">A partir de<strong>${money(getFilmChoicePrice(product,privacy,false))}</strong></div>
+ <div class="film-card-price">A partir de<strong>${money(getFilmChoicePrice(product,privacy,false,filmCategoryModel))}</strong></div>
  <div class="film-card-choice"><button type="button" onclick="event.stopPropagation();selectFilmType('${product.screenFilmType}')">${selected?"Selecionada ✓":"Escolher película"}</button></div>
  </article>`;
 }
@@ -1797,7 +1797,7 @@ function renderFilmChoicePanel(){
  const coverChoices=filmSelectedBundle?`<div class="film-cover-choice"><strong>Escolha a cor da capa da promoção</strong>${renderCoverColorChoices(filmCategoryModel,filmSelectedCoverColor,"film")}<div class="film-promo-cover-photo">${filmSelectedCoverColor?renderCoverPreview(filmCategoryModel,filmSelectedCoverColor):"<small style=\"color:#aaa\">Escolha uma cor para visualizar a foto da capa.</small>"}</div><small style="display:block;color:#aaa;line-height:1.4">${isIphoneModel(filmCategoryModel)?"Para iPhone, branco e marrom acrescentam R$ 5,00 à promoção.":"A foto de referência pode ser de outra marca; a loja confirmará o modelo correto."}</small></div>`:"";
  return `<section class="film-options-panel"><h3> Escolha sua opção:</h3><div class="film-options-grid">${options.map(o=>{
  const active=o.privacy===filmSelectedPrivacy&&o.bundle===filmSelectedBundle;
- const optionPrice=getFilmChoicePrice(product,o.privacy,o.bundle);
+ const optionPrice=getFilmChoicePrice(product,o.privacy,o.bundle,filmCategoryModel);
  return `<button type="button" class="film-option ${active?"selected":""}" onclick="setFilmPurchaseOption(${o.privacy},${o.bundle})"><span class="film-option-dot"></span><span><strong>${o.title}</strong><small>${o.sub} · ${money(optionPrice)}${o.bundle&&isIphoneModel(filmCategoryModel)?" (capa branca/marrom + R$ 5)":""}</small></span></button>`;
  }).join("")}</div>${coverChoices}${filmSelectedBundle?`<button type="button" class="cover-extra-link" onclick="requestOtherFilmCoverColors()">Consultar outras cores com a loja</button>`:""}<div class="film-choice-price"><span>Película ${escapeHtml(filmSelectedType)}${filmSelectedPrivacy?" · Privacidade":""}${filmSelectedBundle?` · Capa ${filmSelectedCoverColor?"· "+filmSelectedCoverColor:""}`:""}</span><strong>${money(finalPrice)}</strong></div><button type="button" class="film-add-button" onclick="addSelectedFilmToCart()"> Adicionar ao carrinho</button></section>`;
 }
@@ -1849,7 +1849,7 @@ function addSelectedFilmToCart(){
  if(!product)return;
  if(filmSelectedBundle&&!filmSelectedCoverColor){showToast("Escolha a cor da capa para continuar com a promoção.","error");return}
  const coverExtra=filmSelectedBundle&&isIphoneModel(model)&&["Branco","Marrom"].includes(filmSelectedCoverColor)?5:0;
- const price=getFilmChoicePrice(product,filmSelectedPrivacy,filmSelectedBundle)+coverExtra;
+ const price=getFilmChoicePrice(product,filmSelectedPrivacy,filmSelectedBundle,model)+coverExtra;
  const filmType=product.screenFilmType;
  const bundle=filmSelectedBundle?"bundle":"solo";
  const label=`${filmType} · ${filmSelectedPrivacy?"Privacidade":"Normal"} · ${filmSelectedBundle?`Capa ${filmSelectedCoverColor} + película`:"Somente película"}`;
@@ -1965,9 +1965,10 @@ function getSimilarPhoneModelSuggestions(model){
  }).filter(item=>item.score>=5).sort((a,b)=>b.score-a.score);
  const seen=new Set();return scored.map(item=>item.name.replace(/^samsung /,"Samsung ").replace(/^redmi /,"Redmi ").replace(/^motorola /,"Motorola ").replace(/^iphone /,"iPhone ")).filter(name=>{const key=normalizeText(name);if(seen.has(key))return false;seen.add(key);return true}).slice(0,5);
 }
-function screenFilmPrice(type,bundle){
- const solo={"Vidro 3D":30,"Cerâmica":65,"Hidrogel":90};
- const combo={"Vidro 3D":40,"Cerâmica":75,"Hidrogel":75};
+function screenFilmPrice(type,bundle,model=""){
+ const compatibility=getScreenFilmCompatibility(model);
+ const solo={"Vidro 3D":30,"Cerâmica":65,"Hidrogel":compatibility==="curved"?75:90};
+ const combo={"Vidro 3D":40,"Cerâmica":75,"Hidrogel":80};
  return (bundle==="bundle"?combo:solo)[type];
 }
 function checkScreenFilmCompatibility(){
@@ -2000,12 +2001,11 @@ function checkScreenFilmCompatibility(){
 function updateScreenFilmPrice(){
  const bundle=document.getElementById("film-bundle"),note=document.getElementById("screen-film-price-note"),priceArea=document.getElementById("product-info-price");
  if(!bundle||!note||!currentInfoProduct)return;
- const product=currentInfoProduct,type=product.screenFilmType,solo=Number(product.price),combo=Number(product.screenFilmBundlePrice);
- const model=document.getElementById("film-model")?.value.trim()||"";
+ const product=currentInfoProduct,type=product.screenFilmType,model=document.getElementById("film-model")?.value.trim()||"",compatibility=getScreenFilmCompatibility(model),solo=type==="Hidrogel"&&compatibility==="curved"?75:Number(product.price),combo=Number(product.screenFilmBundlePrice);
  const extra=bundle.value==="bundle"&&isIphoneModel(model)&&["Branco","Marrom"].includes(filmModalCoverColor)?5:0;
  const price=(bundle.value==="bundle"?combo:solo)+extra;
  priceArea.textContent=money(price);
- note.innerHTML=bundle.value==="bundle"?`Oferta capa + película: <strong>${money(combo)}</strong>${extra?` + ${money(extra)} pela capa ${filmModalCoverColor.toLowerCase()}`:""}.`:`Somente película: <strong>${money(solo)}</strong>. Com capa: ${money(combo)}.`;
+ note.innerHTML=bundle.value==="bundle"?`Oferta capa + película: <strong>${money(combo)}</strong>${extra?` + ${money(extra)} pela capa ${filmModalCoverColor.toLowerCase()}`:""}.`:(type==="Hidrogel"?`Somente película: <strong>${money(solo)}</strong> para ${compatibility==="curved"?"tela curva":"tela plana"}. Tela curva: R$ 75,00; tela plana: R$ 90,00. Com capa: ${money(combo)}.`:`Somente película: <strong>${money(solo)}</strong>. Com capa: ${money(combo)}.`);
  const coverArea=document.getElementById("film-bundle-cover-colors");
  if(coverArea)coverArea.hidden=bundle.value!=="bundle";
 }
@@ -2081,7 +2081,7 @@ function showProductInfo(id){
  const bundle=document.getElementById("film-bundle").value;
  if(bundle==="bundle"&&!filmModalCoverColor){showToast("Escolha a cor da capa para continuar com a promoção.","error");return}
  const extra=bundle==="bundle"&&isIphoneModel(model)&&["Branco","Marrom"].includes(filmModalCoverColor)?5:0;
- const price=(bundle==="bundle"?product.screenFilmBundlePrice:product.price)+extra;
+ const price=getFilmChoicePrice(product,false,bundle==="bundle",model)+extra;
  const label=`${filmType} · ${bundle==="bundle"?`Capa ${filmModalCoverColor} + película`:"Somente película"}`;
  addToCart(product.id,{model,filmType,bundle,label,price,coverColor:bundle==="bundle"?filmModalCoverColor:"",screenProtector:true});
  closeProductInfo();return;
