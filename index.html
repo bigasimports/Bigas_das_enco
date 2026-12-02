@@ -62,7 +62,9 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#101010;color:#f5f5f5;transition:background .25s,color .25s}
 button,input,select{font:inherit}button{cursor:pointer;border:0}
-#intro{position:fixed;inset:0;background:#050505!important;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .3s,visibility .3s}
+#intro{position:fixed;inset:0;background:#050505!important;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;overscroll-behavior:none;box-shadow:0 0 0 100vmax #050505;transition:opacity .3s,visibility .3s}
+body.intro-active{background:#050505!important;overflow:hidden!important}
+body.intro-active>*:not(#intro){visibility:hidden!important}
 #intro.hide{opacity:0;visibility:hidden;pointer-events:none}
 .intro-stage{position:absolute;inset:0;width:100%;padding:20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden}
 .intro-logo-image{display:block;width:min(82vw,390px);max-height:55vh;object-fit:contain;margin:0 auto;filter:drop-shadow(0 5px 18px #ffffff20);animation:growMustache 1.8s cubic-bezier(.2,.75,.25,1)}
@@ -1528,10 +1530,12 @@ function keepIntroCenteredInVisualViewport(){
  const intro=document.getElementById("intro");
  if(!intro)return;
  const viewport=window.visualViewport;
+ const logo=intro.querySelector(".intro-logo-image");
  if(!viewport){
   intro.style.inset="0";
   intro.style.width="100%";
   intro.style.height="100%";
+  if(logo){logo.style.width="min(82vw,390px)";logo.style.maxHeight="55vh"}
   return;
  }
  intro.style.inset="auto";
@@ -1539,14 +1543,22 @@ function keepIntroCenteredInVisualViewport(){
  intro.style.top=viewport.offsetTop+"px";
  intro.style.width=viewport.width+"px";
  intro.style.height=viewport.height+"px";
+ if(logo){
+  logo.style.width=Math.min(viewport.width*.82,390)+"px";
+  logo.style.maxHeight=viewport.height*.55+"px";
+ }
 }
+document.body.classList.add("intro-active");
 keepIntroCenteredInVisualViewport();
 if(window.visualViewport){
- window.visualViewport.addEventListener("resize",keepIntroCenteredInVisualViewport);
- window.visualViewport.addEventListener("scroll",keepIntroCenteredInVisualViewport);
+ window.visualViewport.addEventListener("resize",keepIntroCenteredInVisualViewport,{passive:true});
+ window.visualViewport.addEventListener("scroll",keepIntroCenteredInVisualViewport,{passive:true});
 }
-window.addEventListener("resize",keepIntroCenteredInVisualViewport);
-window.addEventListener("load",()=>setTimeout(()=>document.getElementById("intro").classList.add("hide"),4600));
+window.addEventListener("resize",keepIntroCenteredInVisualViewport,{passive:true});
+window.addEventListener("load",()=>setTimeout(()=>{
+ document.getElementById("intro").classList.add("hide");
+ document.body.classList.remove("intro-active");
+},4600));
 
 /* CATÁLOGO */
 /* CATEGORIAS DO CATÁLOGO
