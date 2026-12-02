@@ -1524,6 +1524,28 @@ document.addEventListener("click",e=>{if(!e.target.closest(".header-search-area"
 function getGreeting(){const hour=new Date().getHours();if(hour>=5&&hour<12)return"Bom dia!";if(hour>=12&&hour<18)return"Boa tarde!";return"Boa noite!"}
 function updateGreeting(){const greeting=getGreeting();document.getElementById("greeting").textContent=greeting.replace(/[]/gu,"").trim();document.getElementById("cart-greeting").textContent=greeting}
 updateGreeting();
+function keepIntroCenteredInVisualViewport(){
+ const intro=document.getElementById("intro");
+ if(!intro)return;
+ const viewport=window.visualViewport;
+ if(!viewport){
+  intro.style.inset="0";
+  intro.style.width="100%";
+  intro.style.height="100%";
+  return;
+ }
+ intro.style.inset="auto";
+ intro.style.left=viewport.offsetLeft+"px";
+ intro.style.top=viewport.offsetTop+"px";
+ intro.style.width=viewport.width+"px";
+ intro.style.height=viewport.height+"px";
+}
+keepIntroCenteredInVisualViewport();
+if(window.visualViewport){
+ window.visualViewport.addEventListener("resize",keepIntroCenteredInVisualViewport);
+ window.visualViewport.addEventListener("scroll",keepIntroCenteredInVisualViewport);
+}
+window.addEventListener("resize",keepIntroCenteredInVisualViewport);
 window.addEventListener("load",()=>setTimeout(()=>document.getElementById("intro").classList.add("hide"),4600));
 
 /* CATÁLOGO */
