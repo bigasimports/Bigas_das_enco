@@ -1672,7 +1672,7 @@ function renderCategoryShortcuts(filteredProducts){
  const nav=document.getElementById("category-shortcuts");if(!nav)return;
  nav.innerHTML=catalogCategories.map(category=>{
  const count=getCategoryProducts(category).filter(product=>filteredProducts.includes(product)).length;
- return '<button class="category-shortcut'+(activeCategory===category.id?' active':'')+'" type="button" aria-pressed="'+(activeCategory===category.id)+'" onclick="openCategory(\''+category.id+'\')"><span class="category-shortcut-icon">'+category.icon+'</span><span>'+escapeHtml(category.name)+'</span><span class="category-shortcut-count">'+count+'</span></button>';
+ return '<button class="category-shortcut'+(activeCategory===category.id?' active':'')+'" type="button" aria-pressed="'+(activeCategory===category.id)+'" onclick="openCategory(\''+category.id+'\')"><span>'+escapeHtml(category.name)+'</span><span class="category-shortcut-count">'+count+'</span></button>';
  }).join("");
 }
 
@@ -1706,7 +1706,7 @@ function getCategoryPriceText(items){
 }
 function getFilteredProducts(){
  const search=headerSearch.value.trim(),brand=document.getElementById("brand-filter").value;
- return productsList.filter(product=>productMatchesSearch(product,search)&&(brand==="all"||product.brand===brand));
+ return productsList.filter(product=>productMatchesSearch(product,search)&&(!activeCategory||brand==="all"||product.brand===brand));
 }
 function createProductCard(product){
  const brandSeal=createBrandSeal(product.brand);
@@ -1852,6 +1852,8 @@ function showAllCategories(){
 }
 function renderProducts(){
  const area=document.getElementById("products");
+ const filters=document.querySelector(".catalog-filters");
+ if(filters)filters.style.display=activeCategory?"grid":"none";
  const sort=document.getElementById("sort-filter").value;
  const filtered=getFilteredProducts();
  renderCategoryShortcuts(filtered);
