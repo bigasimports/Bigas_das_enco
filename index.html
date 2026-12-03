@@ -2069,7 +2069,7 @@ function showProductInfo(id){
  <button type="button" class="cover-extra-link" onclick="requestOtherCoverColors()">Consultar outras cores com a loja</button>
  <p class="custom-price-note">iPhone: R$ 35,00; branco ou marrom: R$ 42,00. Outras marcas: R$ 25,00. Disponibilidade sujeita à confirmação.</p>`;
  }else{
- detailsArea.innerHTML=`<p><strong>Compatibilidade:</strong><br>${escapeHtml(details.compatibility)}</p><p><strong>Garantia:</strong><br>${escapeHtml(product.warranty)}</p><p><strong>Detalhes:</strong><br>${escapeHtml(details.extra)}</p>${product.options?`<div class="custom-field"><label for="product-option">Escolha uma opção</label><select id="product-option" onchange="updateProductOptionPrice(${product.id})">${product.options.map((option,index)=>`<option value="${index}">${escapeHtml(option.label)} — ${money(option.price)}</option>`).join("")}</select></div>`:""}${renderAvailableProductColors(product.availableColors)}`;
+ detailsArea.innerHTML=`<p><strong>Compatibilidade:</strong><br>${escapeHtml(details.compatibility)}</p><p><strong>Garantia:</strong><br>${escapeHtml(product.warranty)}</p><p><strong>Detalhes:</strong><br>${escapeHtml(details.extra)}</p>${product.options?`<div class="custom-field"><label for="product-option">Escolha uma versão antes de adicionar ao carrinho</label><select id="product-option" onchange="updateProductOptionPrice(${product.id})"><option value="" selected disabled>Selecione uma opção</option>${product.options.map((option,index)=>`<option value="${index}">${escapeHtml(option.label)} — ${money(option.price)}</option>`).join("")}</select><small class="screen-film-help">O valor será atualizado conforme a versão escolhida.</small></div>`:""}${renderAvailableProductColors(product.availableColors)}`;
  }
  const addButton=document.getElementById("product-info-add");
  if(isUnknownPrice(product)){addButton.disabled=true;addButton.textContent="Preço ainda não definido";addButton.style.opacity=".5"}
@@ -2102,7 +2102,8 @@ function showProductInfo(id){
  if(isUnknownPrice(product)){showToast("O preço deste produto ainda será definido.","error");return}
  if(product.availableColors?.length&&!selectedProductColor){showToast("Escolha uma cor para continuar.","error");return}
  if(product.options){
- const selected=product.options[Number(document.getElementById("product-option").value)];
+ const optionSelect=document.getElementById("product-option");
+ const selected=optionSelect?.value!==""?product.options[Number(optionSelect.value)]:null;
  if(!selected){showToast("Escolha uma opção para continuar.","error");return}
  addToCart(product.id,{label:selected.label,price:selected.price,...(selectedProductColor?{color:selectedProductColor}:{})});
  closeProductInfo();return;
@@ -2131,6 +2132,7 @@ function addToCart(id,variant=null,skipAuth=false){
  if(product.outOfStock){showToast("Este produto está sem estoque no momento.","error");return}
  if(!currentUser&&!skipAuth){savePendingCartAction(id,variant);openAuthModal();showToast("Entre ou crie uma conta para adicionar produtos.","error");return;}
  if(product.customCover&&!variant){showProductInfo(id);return}
+ if(product.options?.length&&!variant){showProductInfo(id);return}
  if(product.availableColors?.length&&!variant?.color){showProductInfo(id);return}
  if(isUnknownPrice(product)){showToast("O preço deste produto ainda será definido.","error");return}
  const variantKey=variant?(variant.screenProtector?`${id}-${normalizeText(variant.model)}-${normalizeText(variant.filmType)}-${normalizeText(variant.bundle)}-${normalizeText(variant.privacy?"privacidade":"normal")}-${normalizeText(variant.coverColor||"")}`:`${id}-${normalizeText(variant.model||variant.label||"opcao")}-${normalizeText(variant.color||"")}`):String(id);
