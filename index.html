@@ -2507,7 +2507,7 @@ async function loadAdminDashboard(tab){
  document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x.dataset.adminTab===tab));
  const area=document.getElementById("admin-dashboard-content");area.innerHTML="<p class='dashboard-empty'>Carregando...</p>";
  const stats=document.getElementById("admin-dashboard-stats");
- stats.hidden=tab!=="orders";
+ stats.hidden=tab!=="orders"&&tab!=="reports";
  if(tab==="reports"){await loadAdminSalesReport();return}
  if(tab==="categories"){await renderAdminCategoriesEditor(area);return}
  if(tab==="brands"){await renderAdminBrandsEditor(area);return}
