@@ -1659,6 +1659,14 @@ async function saveAdminCategory(id){
  }catch(e){console.error(e);showToast(e.message||"Não foi possível atualizar a categoria.","error")}
 }
 
+function adminProductHasPhoto(p){
+ if(p.customCover)return true;
+ if(p.screenProtector)return !!(typeof filmPhotoPaths!=="undefined"&&filmPhotoPaths[p.screenFilmType]?.normal);
+ return !!p.photo;
+}
+function adminProductHasDescription(p){
+ return !!(p.description||(typeof productDescriptions!=="undefined"&&productDescriptions[p.id]?.description));
+}
 function renderAdminCatalogManager(){
  const area=document.getElementById("admin-catalog-list");if(!area)return;
  const query=(document.getElementById("admin-catalog-search")?.value||"").trim().toLocaleLowerCase("pt-BR");
@@ -1669,16 +1677,16 @@ function renderAdminCatalogManager(){
   if(query&&!haystack.includes(query))return false;
   if(status==="available"&&p.outOfStock)return false;
   if(status==="out"&&!p.outOfStock)return false;
-  if(status==="incomplete"&&p.photo&&p.description)return false;
+  if(status==="incomplete"&&adminProductHasPhoto(p)&&adminProductHasDescription(p))return false;
   return true;
  }).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
- const count=productsList.length,out=productsList.filter(p=>p.outOfStock).length,missing=productsList.filter(p=>!p.photo||!p.description).length;
+ const count=productsList.length,out=productsList.filter(p=>p.outOfStock).length,missing=productsList.filter(p=>!adminProductHasPhoto(p)||!adminProductHasDescription(p)).length;
  const summary="<div class='admin-catalog-summary'><span><strong>"+count+"</strong> ativos no catálogo</span><span><strong>"+out+"</strong> sem estoque</span><span><strong>"+missing+"</strong> com foto ou descrição faltando</span></div>";
  if(!rows.length){area.innerHTML=summary+"<p class='dashboard-empty'>Nenhum produto encontrado com esse filtro.</p>";return}
  area.innerHTML=summary+rows.map(p=>{
   const category=catalogCategories.find(c=>c.id===categorySlug(p.category||""))?.name||p.category||"Sem categoria";
   const price=isUnknownPrice(p)?"A definir":getProductPriceText(p).replace(/<[^>]*>/g,"");
-  return "<article class='dashboard-card admin-catalog-item'><div class='dashboard-heading'><div><h3>"+escapeHtml(p.name)+"</h3><p class='dashboard-muted'>"+escapeHtml(category)+" · "+escapeHtml(p.brand||"Sem marca")+"</p></div><span class='dashboard-status "+(p.outOfStock?"cancelled":"delivered")+"'>"+(p.outOfStock?"Sem estoque":"Disponível")+"</span></div><div class='admin-catalog-meta'><span><strong>Preço:</strong> "+escapeHtml(price)+"</span><span><strong>Foto:</strong> "+(p.photo?"OK":"Faltando")+"</span><span><strong>Descrição:</strong> "+(p.description?"OK":"Faltando")+"</span><span><strong>Garantia:</strong> "+escapeHtml(p.warranty||"Não informada")+"</span></div><div class='admin-catalog-actions'><button type='button' class='admin-action-edit' onclick='openCatalogProductEditor("+p.id+")'>Editar produto</button><button type='button' class='admin-action-stock' onclick='markCatalogProductOutOfStock("+p.id+","+(!p.outOfStock)+")'>"+(p.outOfStock?"Repor estoque":"Marcar em falta")+"</button><button type='button' class='admin-action-delete' onclick='removeCatalogProduct("+p.id+")'>Excluir</button></div></article>";
+  return "<article class='dashboard-card admin-catalog-item'><div class='dashboard-heading'><div><h3>"+escapeHtml(p.name)+"</h3><p class='dashboard-muted'>"+escapeHtml(category)+" · "+escapeHtml(p.brand||"Sem marca")+"</p></div><span class='dashboard-status "+(p.outOfStock?"cancelled":"delivered")+"'>"+(p.outOfStock?"Sem estoque":"Disponível")+"</span></div><div class='admin-catalog-meta'><span><strong>Preço:</strong> "+escapeHtml(price)+"</span><span><strong>Foto:</strong> "+(adminProductHasPhoto(p)?"OK":"Faltando")+"</span><span><strong>Descrição:</strong> "+(adminProductHasDescription(p)?"OK":"Faltando")+"</span><span><strong>Garantia:</strong> "+escapeHtml(p.warranty||"Não informada")+"</span></div><div class='admin-catalog-actions'><button type='button' class='admin-action-edit' onclick='openCatalogProductEditor("+p.id+")'>Editar produto</button><button type='button' class='admin-action-stock' onclick='markCatalogProductOutOfStock("+p.id+","+(!p.outOfStock)+")'>"+(p.outOfStock?"Repor estoque":"Marcar em falta")+"</button><button type='button' class='admin-action-delete' onclick='removeCatalogProduct("+p.id+")'>Excluir</button></div></article>";
  }).join("");
 }
 function renderAdminProductCategoryOptions(){
