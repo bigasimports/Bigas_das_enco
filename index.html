@@ -2692,7 +2692,7 @@ async function saveCatalogProductEditor(event){
  if(file)patch.image_url=await uploadAdminProductImage(file);
  const r=await supabaseClient.from("products").update(patch).eq("catalog_id",catalogId);
  if(r.error)throw r.error;
- closeCatalogProductEditor();await syncProductsFromDatabase();showToast("Produto atualizado no catálogo.");renderProducts();
+ closeCatalogProductEditor();await syncProductsFromDatabase();showToast("Produto atualizado no catálogo.");renderProducts();renderAdminCatalogManager();
  }catch(e){console.error(e);showToast(e.message||"Não foi possível atualizar o produto.","error")}
 }
 async function removeCatalogProduct(catalogId){
@@ -2701,7 +2701,7 @@ async function removeCatalogProduct(catalogId){
  const r=await supabaseClient.from("products").update({active:false}).eq("catalog_id",Number(catalogId)).select("id").maybeSingle();
  if(r.error){showToast("Não foi possível excluir: "+r.error.message,"error");return}
  if(!r.data){showToast("Não encontrei esse produto no cadastro.","error");return}
- await syncProductsFromDatabase();showToast("Produto removido do catálogo.");renderProducts();
+ await syncProductsFromDatabase();showToast("Produto removido do catálogo.");renderProducts();renderAdminCatalogManager();
 }
 async function markCatalogProductOutOfStock(catalogId,markOut=true){
  if(!isAdmin||!supabaseClient)return;
@@ -2722,7 +2722,7 @@ async function markCatalogProductOutOfStock(catalogId,markOut=true){
  const r=await supabaseClient.from("products").update(patch).eq("catalog_id",Number(catalogId)).select("id").maybeSingle();
  if(r.error){showToast("Não foi possível atualizar o estoque: "+r.error.message,"error");return}
  if(!r.data){showToast("Não foi possível confirmar a atualização.","error");return}
- await syncProductsFromDatabase();showToast(markOut?"Produto marcado em falta. Preço exibido como “A definir”.":"Estoque reposto e preço anterior restaurado.");renderProducts();
+ await syncProductsFromDatabase();showToast(markOut?"Produto marcado em falta. Preço exibido como “A definir”.":"Estoque reposto e preço anterior restaurado.");renderProducts();renderAdminCatalogManager();
 }
 async function previewAdminProductImage(event){const f=event.target.files?.[0],img=document.getElementById("new-product-preview");if(!f||!img)return;if(!f.type.startsWith("image/")||f.size>5242880){event.target.value="";showToast("Escolha uma imagem de até 5 MB.","error");return}img.src=URL.createObjectURL(f);img.hidden=false}
 function previewAdminCategoryImage(event){const f=event.target.files?.[0],img=document.getElementById("new-category-preview");if(!f||!img)return;if(!f.type.startsWith("image/")||f.size>5242880){event.target.value="";showToast("Escolha uma imagem de até 5 MB.","error");return}img.src=URL.createObjectURL(f);img.hidden=false}
