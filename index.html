@@ -897,6 +897,12 @@ body.admin-mode .floating-cart,body.admin-mode .cart-overlay,body.admin-mode .ca
 .admin-menu-header p{font-size:12px;color:#aaa;margin-top:5px}
 .admin-menu-header>button{background:#292929;color:#ddd;border:1px solid #444;border-radius:10px;width:36px;height:36px;font-size:24px;line-height:1}
 .admin-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.admin-menu-group-title{grid-column:1/-1;margin:8px 2px 0;padding-top:10px;border-top:1px solid #353535;color:#40DCCB;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.admin-menu-group-title:first-child{margin-top:0;padding-top:0;border-top:0}
+.dashboard-tabs{display:block}
+.dashboard-tab-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;padding:10px 0;border-top:1px solid #393939}
+.dashboard-tab-group>span{width:100%;color:#40DCCB;font-size:9px;font-weight:900;letter-spacing:1.6px}
+
 .admin-menu-grid>button{min-height:105px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:13px;border:1px solid #393939;border-radius:14px;background:#202020;color:#fff;text-align:left;transition:.18s}
 .admin-menu-grid>button:active{transform:scale(.97);border-color:#40DCCB}
 .admin-menu-grid>button>span{font-size:21px;color:#40DCCB;line-height:1}
@@ -998,7 +1004,11 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
 <section class="dashboard-section" id="admin-dashboard">
  <div class="dashboard-heading"><div><h2>Painel administrativo</h2><p>Pedidos, produtos, clientes e fidelidade.</p></div><button class="dashboard-close" type="button" onclick="closeAdminWorkspace()">Voltar à loja</button></div>
  <div id="admin-dashboard-stats" class="dashboard-grid"></div>
- <div class="dashboard-tabs"><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="categories" type="button" onclick="loadAdminDashboard('categories')">Categorias</button><button data-admin-tab="brands" type="button" onclick="loadAdminDashboard('brands')">Marcas</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button><button data-admin-tab="reports" type="button" onclick="loadAdminDashboard('reports')">Relatórios</button><button data-admin-tab="reviews" type="button" onclick="loadAdminDashboard('reviews')">Avaliações</button></div>
+ <div class="dashboard-tabs">
+ <div class="dashboard-tab-group"><span>OPERAÇÃO</span><button class="active" data-admin-tab="orders" type="button" onclick="loadAdminDashboard('orders')">Pedidos</button><button data-admin-tab="customers" type="button" onclick="loadAdminDashboard('customers')">Clientes</button><button data-admin-tab="reports" type="button" onclick="loadAdminDashboard('reports')">Relatórios</button></div>
+ <div class="dashboard-tab-group"><span>CATÁLOGO</span><button data-admin-tab="products" type="button" onclick="loadAdminDashboard('products')">Produtos</button><button data-admin-tab="categories" type="button" onclick="loadAdminDashboard('categories')">Categorias</button><button data-admin-tab="brands" type="button" onclick="loadAdminDashboard('brands')">Marcas</button></div>
+ <div class="dashboard-tab-group"><span>RELACIONAMENTO</span><button data-admin-tab="points" type="button" onclick="loadAdminDashboard('points')">Pontos</button><button data-admin-tab="redemptions" type="button" onclick="loadAdminDashboard('redemptions')">Resgates</button><button data-admin-tab="rewards" type="button" onclick="loadAdminDashboard('rewards')">Recompensas</button><button data-admin-tab="reviews" type="button" onclick="loadAdminDashboard('reviews')">Avaliações</button></div>
+ </div>
  <div id="admin-dashboard-content"><p class="dashboard-empty">Carregando...</p></div>
 </section>
 
@@ -1066,11 +1076,18 @@ body[data-theme="light"] .admin-search-hint{background:#e0f5ef;color:#12675a}
 <section class="admin-menu-panel" id="admin-menu-panel" aria-label="Menu administrativo">
  <div class="admin-menu-header"><div><span>BIGODE DAS ENCOMENDAS</span><h2>Área administrativa</h2><p>Escolha para onde deseja ir.</p></div><button type="button" onclick="closeAdminMenu()" aria-label="Fechar menu">×</button></div>
  <div class="admin-menu-grid">
+ <div class="admin-menu-group-title">OPERAÇÃO</div>
  <button type="button" onclick="goAdminSection('orders')"><span>▤</span><strong>Pedidos</strong><small>Solicitações e entregas</small></button>
- <button type="button" onclick="goAdminSection('products')"><span>▣</span><strong>Produtos</strong><small>Catálogo e preços</small></button>
  <button type="button" onclick="goAdminSection('customers')"><span>♙</span><strong>Clientes</strong><small>Cadastro e histórico</small></button>
- <button type="button" onclick="goAdminSection('reports')"><span>▥</span><strong>Relatórios</strong><small>Resumo das vendas</small></button>
- <button type="button" onclick="goAdminSection('points')"><span>✧</span><strong>Fidelidade</strong><small>Pontos e saldos</small></button>
+ <button type="button" onclick="goAdminSection('reports')"><span>▥</span><strong>Relatórios</strong><small>Resumo dos resultados</small></button>
+ <div class="admin-menu-group-title">CATÁLOGO</div>
+ <button type="button" onclick="goAdminSection('products')"><span>▣</span><strong>Produtos</strong><small>Cadastro, preços e estoque</small></button>
+ <button type="button" onclick="goAdminSection('categories')"><span>▦</span><strong>Categorias</strong><small>Organização da loja</small></button>
+ <button type="button" onclick="goAdminSection('brands')"><span>◉</span><strong>Marcas</strong><small>Nomes e logotipos</small></button>
+ <div class="admin-menu-group-title">RELACIONAMENTO</div>
+ <button type="button" onclick="goAdminSection('points')"><span>✧</span><strong>Pontos</strong><small>Saldo dos clientes</small></button>
+ <button type="button" onclick="goAdminSection('redemptions')"><span>↗</span><strong>Resgates</strong><small>Solicitações de recompensas</small></button>
+ <button type="button" onclick="goAdminSection('rewards')"><span>♢</span><strong>Recompensas</strong><small>Benefícios disponíveis</small></button>
  <button type="button" onclick="goAdminSection('reviews')"><span>☆</span><strong>Avaliações</strong><small>Opiniões dos clientes</small></button>
  </div>
  <button class="admin-menu-home" type="button" onclick="openAdminWorkspace()">Abrir painel completo <span>→</span></button>
