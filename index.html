@@ -2681,11 +2681,18 @@ function openCatalogProductEditor(catalogId){
  document.getElementById("edit-product-promo").checked=!!p.promoActive;
  document.getElementById("edit-product-promo-price").value=p.promoPrice??"";
  document.getElementById("edit-promo-price-wrap").hidden=!p.promoActive;
- const desc=document.getElementById("edit-product-description");if(desc)desc.value=p.description||"";const colors=document.getElementById("edit-product-colors");if(colors)colors.value=(p.availableColors||[]).join(", ");renderEditProductCategoryOptions(p.category||catalogCategories.find(c=>c.ids.includes(p.id))?.id||"acessorios");const img=document.getElementById("edit-product-image-preview");img.src=p.photo||"";img.hidden=!p.photo;
+ const desc=document.getElementById("edit-product-description");if(desc)desc.value=p.description||"";const colors=document.getElementById("edit-product-colors");if(colors)colors.value=(p.availableColors||[]).join(", ");renderEditProductCategoryOptions(p.category||catalogCategories.find(c=>c.ids.includes(p.id))?.id||"",p.id);const img=document.getElementById("edit-product-image-preview");img.src=p.photo||"";img.hidden=!p.photo;
  document.getElementById("edit-product-image").value="";
  document.getElementById("admin-edit-overlay").classList.add("open");
 }
-function renderEditProductCategoryOptions(selected,productId){const select=document.getElementById("edit-product-category");if(!select)return;select.innerHTML=catalogCategories.map(c=>"<option value=\'"+escapeHtml(c.id)+"\'>"+escapeHtml(c.name)+"</option>").join("");const normalized=categorySlug(String(selected||""));const match=catalogCategories.find(c=>c.id===selected||categorySlug(c.id)===normalized||categorySlug(c.name)===normalized||(productId!==undefined&&c.ids?.includes(Number(productId))));select.value=match?.id||catalogCategories[0]?.id||""}
+function renderEditProductCategoryOptions(selected,productId){
+ const select=document.getElementById("edit-product-category");if(!select)return;
+ const normalized=categorySlug(String(selected||""));
+ const match=catalogCategories.find(c=>c.id===selected||categorySlug(c.id)===normalized||categorySlug(c.name)===normalized||(productId!==undefined&&c.ids?.includes(Number(productId))));
+ select.innerHTML=catalogCategories.map(c=>"<option value='"+escapeHtml(c.id)+"'>"+escapeHtml(c.name)+"</option>").join("");
+ if(!match&&selected){select.insertAdjacentHTML("beforeend","<option value='"+escapeHtml(String(selected))+"'>Categoria atual: "+escapeHtml(String(selected))+"</option>");select.value=String(selected)}
+ else select.value=match?.id||"";
+}
 function closeCatalogProductEditor(){document.getElementById("admin-edit-overlay")?.classList.remove("open")}
 function previewCatalogProductImage(event){const f=event.target.files?.[0],img=document.getElementById("edit-product-image-preview");if(!f||!img)return;if(f.size>5242880){event.target.value="";showToast("A foto deve ter até 5 MB.","error");return}img.src=URL.createObjectURL(f);img.hidden=false}
 async function saveCatalogProductEditor(event){
