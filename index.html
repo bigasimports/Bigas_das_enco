@@ -2137,7 +2137,7 @@ function showProductInfo(id){
  <button type="button" class="cover-extra-link" onclick="requestOtherCoverColors()">Consultar outras cores com a loja</button>
  <p class="custom-price-note">iPhone: R$ 35,00; branco ou marrom: R$ 42,00. Outras marcas: R$ 25,00. Disponibilidade sujeita à confirmação.</p>`;
  }else{
- detailsArea.innerHTML="<p><strong>Compatibilidade:</strong><br>"+escapeHtml(details.compatibility)+"</p><p><strong>Garantia:</strong><br>"+escapeHtml(product.warranty)+"</p><p><strong>Detalhes:</strong><br>"+escapeHtml(details.extra)+"</p>"+(product.options&&product.options.length?renderProductVariantChoices(product.options):"")+renderAvailableProductColors(product.availableColors)+"<button type=\"button\" class=\"variant-cancel-button\" onclick=\"closeProductInfo()\">Cancelar</button>";;
+ detailsArea.innerHTML=(product.options&&product.options.length?renderProductVariantChoices(product.options):"")+renderAvailableProductColors(product.availableColors)+"<p><strong>Compatibilidade:</strong><br>"+escapeHtml(details.compatibility)+"</p><p><strong>Garantia:</strong><br>"+escapeHtml(product.warranty)+"</p><p><strong>Detalhes:</strong><br>"+escapeHtml(details.extra)+"</p><button type=\"button\" class=\"variant-cancel-button\" onclick=\"closeProductInfo()\">Cancelar</button>";;
  }
  const addButton=document.getElementById("product-info-add");
  if(isUnknownPrice(product)){addButton.disabled=true;addButton.textContent="Preço ainda não definido";addButton.style.opacity=".5"}
