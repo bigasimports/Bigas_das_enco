@@ -2102,7 +2102,7 @@ function selectProductVariant(i){
 }
 function showProductInfo(id){
  const product=productsList.find(item=>item.id===id);if(!product)return;
- currentInfoProduct=product;selectedCoverColor="";filmModalCoverColor="";selectedProductColor="";
+ currentInfoProduct=product;selectedCoverColor="";filmModalCoverColor="";selectedProductColor="";selectedProductVariantIndex=null;
  const details=productDescriptions[id]||{description:"Consulte a loja para mais informações.",compatibility:"Confirme a compatibilidade antes de encomendar.",extra:"Consulte a loja para detalhes adicionais."};if(product.description)details.description=product.description;
  document.getElementById("product-info-title").textContent=product.name;
  document.getElementById("product-info-price").textContent=product.screenProtector?money(product.price):getProductPriceText(product);
@@ -2137,7 +2137,7 @@ function showProductInfo(id){
  <button type="button" class="cover-extra-link" onclick="requestOtherCoverColors()">Consultar outras cores com a loja</button>
  <p class="custom-price-note">iPhone: R$ 35,00; branco ou marrom: R$ 42,00. Outras marcas: R$ 25,00. Disponibilidade sujeita à confirmação.</p>`;
  }else{
- detailsArea.innerHTML=`<p><strong>Compatibilidade:</strong><br>${escapeHtml(details.compatibility)}</p><p><strong>Garantia:</strong><br>${escapeHtml(product.warranty)}</p><p><strong>Detalhes:</strong><br>${escapeHtml(details.extra)}</p>${product.options?`<div class="custom-field"><label for="product-option">Escolha uma versão antes de adicionar ao carrinho</label><select id="product-option" onchange="updateProductOptionPrice(${product.id})"><option value="" selected disabled>Selecione uma opção</option>${product.options.map((option,index)=>`<option value="${index}">${escapeHtml(option.label)} — ${money(option.price)}</option>`).join("")}</select><small class="screen-film-help">O valor será atualizado conforme a versão escolhida.</small></div>`:""}${renderAvailableProductColors(product.availableColors)}`;
+ detailsArea.innerHTML="<p><strong>Compatibilidade:</strong><br>"+escapeHtml(details.compatibility)+"</p><p><strong>Garantia:</strong><br>"+escapeHtml(product.warranty)+"</p><p><strong>Detalhes:</strong><br>"+escapeHtml(details.extra)+"</p>"+(product.options&&product.options.length?renderProductVariantChoices(product.options):"")+renderAvailableProductColors(product.availableColors)+"<p class=\"variant-cancel-hint\">Se mudar de ideia, cancele sem adicionar ao carrinho.</p>";;
  }
  const addButton=document.getElementById("product-info-add");
  if(isUnknownPrice(product)){addButton.disabled=true;addButton.textContent="Preço ainda não definido";addButton.style.opacity=".5"}
@@ -2169,11 +2169,11 @@ function showProductInfo(id){
  }
  if(isUnknownPrice(product)){showToast("O preço deste produto ainda será definido.","error");return}
  if(product.availableColors?.length&&!selectedProductColor){showToast("Escolha uma cor para continuar.","error");return}
- if(product.options){
- const optionSelect=document.getElementById("product-option");
- const selected=optionSelect?.value!==""?product.options[Number(optionSelect.value)]:null;
- if(!selected){showToast("Escolha uma opção para continuar.","error");return}
- addToCart(product.id,{label:selected.label,price:selected.price,...(selectedProductColor?{color:selectedProductColor}:{})});
+ if(product.options&&product.options.length){
+ const selected=selectedProductVariantIndex!==null?product.options[selectedProductVariantIndex]:null;
+ if(!selected){showToast("Escolha uma versão para continuar.","error");return}
+ if(product.availableColors&&product.availableColors.length&&!selectedProductColor){showToast("Escolha uma cor para continuar.","error");return}
+ addToCart(product.id,{label:selected.label,price:Number(selected.price),photo:selected.image_url||selected.photo||product.photo,...(selectedProductColor?{color:selectedProductColor}:{})});
  closeProductInfo();return;
  }
  addToCart(product.id,product.availableColors?.length?{color:selectedProductColor,price:product.price}:null);closeProductInfo();
